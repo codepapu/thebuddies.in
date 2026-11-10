@@ -58,7 +58,7 @@ Agents **must Read the listed rules before the first edit.** If a listed file ca
 ✅ Stack locked (see thebuddies.mdc)
 ✅ Semgrep gate clean before push (0 findings)
 ✅ Never commit resource/ or secrets or semgrep-report.json
-❌ No app code until owner says start development
+✅ Development started — implement in `apps/api` + `apps/web` per P0→P1 in `docs/NEXT-STEPS.md`
 ```
 
 ## Git

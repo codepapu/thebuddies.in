@@ -12,6 +12,19 @@
 
 **Hard rule:** do not commit `resource/` (local bookmarks / OSS clones). See `.gitignore`.
 
-Build status: plan + agent skills/rules first — app code only when explicitly started.
+## Develop
 
-**Next:** see [`docs/NEXT-STEPS.md`](./docs/NEXT-STEPS.md) · architecture [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
+```bash
+# API (H2 local — no Docker required)
+./scripts/dev-api.sh
+# → http://localhost:8080/api/v1/health  ·  Swagger /swagger-ui.html
+
+# Web
+./scripts/dev-web.sh
+# → http://localhost:3000
+
+# Optional infra
+docker compose up -d
+```
+
+**Next:** [`docs/NEXT-STEPS.md`](./docs/NEXT-STEPS.md) · [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)

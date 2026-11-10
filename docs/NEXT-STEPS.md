@@ -1,7 +1,7 @@
 # The Buddies — next steps
 
 **Repo:** https://github.com/codepapu/thebuddies.in  
-**Status today:** plan + agent rules/skills + Semgrep tooling pushed. **No `apps/` yet.**
+**Status today:** **P0 scaffold in progress** — `apps/api`, `apps/web`, `docker-compose.yml` exist. Next = wire real email OTP + Google OAuth.
 
 ---
 

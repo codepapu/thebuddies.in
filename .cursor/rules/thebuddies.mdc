@@ -7,7 +7,7 @@ alwaysApply: true
 
 - Brand: **The Buddies** · domain **thebuddies.in**
 - Plan: `docs/` · Local clones: `resource/` (**gitignored — never commit/push**)
-- **No app code** until owner explicitly says start development
+- Development **started** — scaffold under `apps/`; still follow product locks in `docs/`
 - Stack: Next.js 15 + shadcn/Tailwind + Spring Boot 3 / Java 21 + Postgres + Redis + MinIO + LiveKit + OSM/Leaflet
 - Auth: email + Google + Telegram only (no SMS/call)
 - Maps: OpenStreetMap + Leaflet only

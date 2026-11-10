@@ -37,4 +37,4 @@ description: >-
 
 ## Build gate
 
-Do **not** implement app code until the owner explicitly says to start development. Plan and docs only unless told otherwise.
+Development has **started**. Implement in `apps/api` + `apps/web` following `docs/NEXT-STEPS.md`. Do not invent product outside `docs/`.

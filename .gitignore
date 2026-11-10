@@ -19,6 +19,8 @@ out/
 dist/
 build/
 target/
+apps/api/.mvn/wrapper/maven-wrapper.jar
+apps/web/.env.local
 *.class
 .gradle/
 bin/
