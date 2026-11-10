@@ -13,3 +13,5 @@
 **Hard rule:** do not commit `resource/` (local bookmarks / OSS clones). See `.gitignore`.
 
 Build status: plan + agent skills/rules first — app code only when explicitly started.
+
+**Next:** see [`docs/NEXT-STEPS.md`](./docs/NEXT-STEPS.md) · architecture [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)

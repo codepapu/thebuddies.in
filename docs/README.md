@@ -439,6 +439,9 @@ Kill switch: if sexual solicitation reports &gt; threshold → freeze offline, r
 | MASTER-CHECKLIST.md | Final covered list + second-pass fills + open owner decisions only |
 | TECH-STACK.md | Latest best OSS stack (from your README.md bookmarks) |
 | DOMAIN-NAME-IDEAS.md | The Buddies · thebuddies.in |
+| ARCHITECTURE.md | Target monorepo + modules (pre-code) |
+| NEXT-STEPS.md | What is done / missing / coding sequence |
+| SEMGREP.md | SAST gate before push |
 
 ---
 
