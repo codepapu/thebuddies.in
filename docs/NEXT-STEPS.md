@@ -1,7 +1,7 @@
 # The Buddies — next steps
 
 **Repo:** https://github.com/codepapu/thebuddies.in  
-**Status today:** **P0 scaffold in progress** — `apps/api`, `apps/web`, `docker-compose.yml` exist. Next = wire real email OTP + Google OAuth.
+**Status today:** **P1 auth live** — email OTP (+ JWT), profile submit, admin verify, 24h `deleteAfter`. Google OAuth ready when `APP_GOOGLE_ENABLED=true` + keys. Next = Telegram optional + booking/chat.
 
 ---
 

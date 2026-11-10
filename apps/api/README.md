@@ -14,7 +14,20 @@ mvn spring-boot:run
 - Health: http://localhost:8080/api/v1/health  
 - Swagger: http://localhost:8080/swagger-ui.html  
 
-Profile `local` (default): in-memory H2, Redis/Mail/OAuth autoconfig off.
+Profile `local` (default): in-memory H2 + in-memory OTP; OTP printed in API logs (no Mailpit required).
+
+Bootstrap admin email: `admin@thebuddies.in` (override `APP_BOOTSTRAP_ADMIN_EMAIL`).
+
+### Auth smoke
+
+1. `POST /api/v1/auth/email/request-otp` `{"email":"admin@thebuddies.in"}`  
+2. Copy OTP from API logs  
+3. `POST /api/v1/auth/email/verify-otp` → `accessToken`  
+4. `PUT /api/v1/me` with Bearer → set `displayName`  
+5. `POST /api/v1/me/submit-verification`  
+6. `POST /api/v1/admin/profiles/{id}/verify` (ADMIN)
+
+Google: set `APP_GOOGLE_ENABLED=true` + `GOOGLE_CLIENT_*` on **docker** profile → `/oauth2/authorization/google`.
 
 ## Run with Docker infra
 

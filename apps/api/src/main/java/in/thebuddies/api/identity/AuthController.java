@@ -13,8 +13,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Auth stubs — email OTP + OAuth wiring lands next.
- * v1 auth: email OTP + Google + Telegram only (no SMS).
+ * Auth: email OTP (+ Google OAuth via /oauth2/authorization/google when configured).
+ * No SMS / call OTP.
  *
  * @author code.papu
  */
@@ -23,8 +23,13 @@ import jakarta.validation.constraints.NotBlank;
 @Validated
 public class AuthController {
 
-	public record EmailOtpRequest(
-		@NotBlank @Email String email) {
+	private final AuthService authService;
+
+	public AuthController(AuthService authService) {
+		this.authService = authService;
+	}
+
+	public record EmailOtpRequest(@NotBlank @Email String email) {
 	}
 
 	public record EmailOtpVerifyRequest(
@@ -34,17 +39,11 @@ public class AuthController {
 
 	@PostMapping("/email/request-otp")
 	public ResponseEntity<Map<String, String>> requestOtp(@RequestBody @Validated EmailOtpRequest body) {
-		// Stub: real OTP → Redis + Mailpit in next slice
-		return ResponseEntity.accepted().body(Map.of(
-			"message", "OTP will be emailed when mailer is wired",
-			"email", body.email(),
-			"channel", "email"));
+		return ResponseEntity.accepted().body(authService.requestEmailOtp(body.email()));
 	}
 
 	@PostMapping("/email/verify-otp")
-	public ResponseEntity<Map<String, String>> verifyOtp(@RequestBody @Validated EmailOtpVerifyRequest body) {
-		return ResponseEntity.ok(Map.of(
-			"message", "OTP verify stub — not authenticated yet",
-			"email", body.email()));
+	public ResponseEntity<Map<String, Object>> verifyOtp(@RequestBody @Validated EmailOtpVerifyRequest body) {
+		return ResponseEntity.ok(authService.verifyEmailOtp(body.email(), body.code()));
 	}
 }

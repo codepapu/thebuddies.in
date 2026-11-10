@@ -3,6 +3,8 @@ package in.thebuddies.api.profile;
 import java.time.Instant;
 import java.util.UUID;
 
+import in.thebuddies.api.identity.AuthProvider;
+import in.thebuddies.api.identity.UserRole;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -34,6 +36,17 @@ public class UserAccount {
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 32)
 	private ProfileStatus status = ProfileStatus.DRAFT;
+
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 32)
+	private UserRole role = UserRole.USER;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "auth_provider", nullable = false, length = 32)
+	private AuthProvider authProvider = AuthProvider.EMAIL;
+
+	@Column(name = "google_sub", length = 128, unique = true)
+	private String googleSub;
 
 	@Column(name = "created_at", nullable = false)
 	private Instant createdAt = Instant.now();
@@ -70,6 +83,30 @@ public class UserAccount {
 
 	public void setStatus(ProfileStatus status) {
 		this.status = status;
+	}
+
+	public UserRole getRole() {
+		return role;
+	}
+
+	public void setRole(UserRole role) {
+		this.role = role;
+	}
+
+	public AuthProvider getAuthProvider() {
+		return authProvider;
+	}
+
+	public void setAuthProvider(AuthProvider authProvider) {
+		this.authProvider = authProvider;
+	}
+
+	public String getGoogleSub() {
+		return googleSub;
+	}
+
+	public void setGoogleSub(String googleSub) {
+		this.googleSub = googleSub;
 	}
 
 	public Instant getCreatedAt() {

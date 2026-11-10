@@ -20,10 +20,16 @@ export default async function HomePage() {
           </p>
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href="#nearby"
+              href="/login"
               className="inline-flex items-center justify-center bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[#1a1208] transition hover:brightness-110"
             >
-              See Nearby preview
+              Log in with email
+            </a>
+            <a
+              href="#nearby"
+              className="inline-flex items-center justify-center border border-[var(--line)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
+            >
+              Nearby preview
             </a>
             <span className="text-sm text-[var(--muted)]">
               API:{" "}

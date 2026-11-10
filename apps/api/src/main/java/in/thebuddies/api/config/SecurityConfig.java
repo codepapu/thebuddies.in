@@ -1,31 +1,43 @@
 package in.thebuddies.api.config;
 
+import java.util.Collection;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import in.thebuddies.api.identity.GoogleOAuthSuccessHandler;
+
 /**
- * Baseline security: public health/docs/auth stubs; everything else authenticated later.
+ * JWT API auth + optional Google OAuth login.
  *
  * @author code.papu
  */
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfig {
 
 	@Bean
-	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+	SecurityFilterChain securityFilterChain(
+		HttpSecurity http,
+		GoogleOAuthSuccessHandler googleOAuthSuccessHandler,
+		@Value("${app.auth.google.enabled:false}") boolean googleEnabled) throws Exception {
 		http
 			.csrf(csrf -> csrf.disable())
 			.cors(Customizer.withDefaults())
@@ -38,12 +50,33 @@ public class SecurityConfig {
 					"/swagger-ui/**",
 					"/swagger-ui.html",
 					"/api/v1/health",
-					"/api/v1/auth/**").permitAll()
+					"/api/v1/auth/**",
+					"/oauth2/**",
+					"/login/oauth2/**").permitAll()
 				.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 				.anyRequest().authenticated())
+			.oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter())))
 			.httpBasic(basic -> basic.disable())
 			.formLogin(form -> form.disable());
+
+		if (googleEnabled) {
+			http.oauth2Login(oauth -> oauth.successHandler(googleOAuthSuccessHandler));
+		}
 		return http.build();
+	}
+
+	@Bean
+	JwtAuthenticationConverter jwtAuthConverter() {
+		JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
+		converter.setJwtGrantedAuthoritiesConverter(jwt -> {
+			String role = jwt.getClaimAsString("role");
+			if (role == null || role.isBlank()) {
+				return List.of();
+			}
+			Collection<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + role));
+			return authorities;
+		});
+		return converter;
 	}
 
 	@Bean

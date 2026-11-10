@@ -24,9 +24,19 @@ springdoc:
 app:
   cors:
     allowed-origin: ${APP_CORS_ORIGIN:http://localhost:3000}
+  mail:
+    from: ${MAIL_FROM:noreply@thebuddies.in}
   profile:
     unverified-ttl-hours: 24
     cleanup-interval-ms: 900000
+  auth:
+    jwt-secret: ${APP_JWT_SECRET:thebuddies-dev-secret-change-me-32b}
+    jwt-ttl-seconds: 86400
+    otp-ttl-minutes: 10
+    bootstrap-admin-email: ${APP_BOOTSTRAP_ADMIN_EMAIL:admin@thebuddies.in}
+    web-callback: ${APP_WEB_CALLBACK:http://localhost:3000/auth/callback}
+    google:
+      enabled: ${APP_GOOGLE_ENABLED:false}
 
 ---
 spring:
@@ -95,3 +105,19 @@ spring:
           auth: false
           starttls:
             enable: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:}
+            client-secret: ${GOOGLE_CLIENT_SECRET:}
+            scope: openid, profile, email
+        provider:
+          google:
+            issuer-uri: https://accounts.google.com
+
+app:
+  auth:
+    google:
+      enabled: ${APP_GOOGLE_ENABLED:false}
