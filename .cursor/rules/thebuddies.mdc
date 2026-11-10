@@ -8,7 +8,7 @@ alwaysApply: true
 - Brand: **The Buddies** · domain **thebuddies.in**
 - Plan: `docs/` · Local clones: `resource/` (**gitignored — never commit/push**)
 - Development **started** — scaffold under `apps/`; still follow product locks in `docs/`
-- **Phase gate:** finish one checklist phase; **triple-check (3×)** even if it looks done; only then push phase work to GitHub — see `thebuddies-phase-gate.mdc`
+- **Phase gate:** finish one checklist phase; **triple-check (3×)** even if it looks done; **functionally test all APIs + update Postman** (`thebuddies-postman-api.mdc`); only then push — see `thebuddies-phase-gate.mdc`
 - Stack: Next.js 15 + shadcn/Tailwind + Spring Boot 3 / Java 21 + Postgres + Redis + MinIO + LiveKit + OSM/Leaflet
 - Auth: email + Google + Telegram only (no SMS/call)
 - Maps: OpenStreetMap + Leaflet only

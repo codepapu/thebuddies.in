@@ -6,15 +6,18 @@ alwaysApply: false
 
 # The Buddies API contracts
 
-Missing from Peopleboards port (they used Postman+Vulcan) — Spring Boot equivalent.
+Peopleboards used **Postman + Vulcan**; The Buddies uses **Postman + springdoc** (JWT Spring Boot).
+
+Also obey **`thebuddies-postman-api.mdc`**: same change must update `postman/` flow collection; phase push requires full functional test + Postman.
 
 ## Same change when you touch REST
 
 1. Update controller + DTO + Bean Validation.
 2. Ensure **springdoc-openapi** reflects the change (annotations / schema).
-3. Update web API client / types under `apps/web` if present.
-4. Note breaking changes in `docs/` if product-facing.
-5. Add/adjust a test or smoke checklist item.
+3. Update **Postman** via `python3 postman/scripts/generate-thebuddies-collection.py` (phase/flow folder).
+4. Update web API client / types under `apps/web` if present.
+5. Note breaking changes in `docs/` if product-facing.
+6. Add/adjust a test or smoke checklist item.
 
 ## Envelope
 

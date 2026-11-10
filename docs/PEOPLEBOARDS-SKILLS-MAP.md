@@ -17,6 +17,8 @@ Source (local, gitignored): `../resource/peopleboards/.cursor/rules/`
 | `../.cursor/rules/thebuddies-frontend-architecture.mdc` | web globs |
 | `../.cursor/rules/thebuddies-sast.mdc` | **SAST Semgrep gate** (implemented) |
 | `../.cursor/rules/thebuddies-api-contracts.mdc` | springdoc / client sync |
+| `../.cursor/rules/thebuddies-postman-api.mdc` | Postman flows + functional test before phase push (`postman/`) |
+| `../.cursor/rules/thebuddies-phase-gate.mdc` | Triple-check before GitHub push |
 | `../.cursor/rules/thebuddies-testing.mdc` | AuthZ twin tests |
 | `../.cursor/rules/thebuddies-docs-sync.mdc` | docs same-task |
 

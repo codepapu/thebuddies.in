@@ -1,15 +1,15 @@
 ---
-description: Triple-check each phase before any GitHub push — hard gate
+description: Triple-check + functional test + Postman before any phase GitHub push
 alwaysApply: true
 ---
 
-# The Buddies — phase completion gate (triple-check)
+# The Buddies — phase completion gate (triple-check + Postman)
 
 ## Hard rule
 
-**Do not `git push` to GitHub** for a phase until that phase has passed **3 independent completion checks** — even if every checkbox already looks `[x]`.
+**Do not `git push` to GitHub** for a phase until that phase has passed **3 independent completion checks** **and** the **Postman + full functional test** gate — even if every checkbox already looks `[x]`.
 
-Until the active phase is **fully complete + triple-checked**, keep working that phase only. Do not start the next phase file.
+Until the active phase is **fully complete + triple-checked + Postman-covered**, keep working that phase only. Do not start the next phase file.
 
 ## When a phase looks “done”
 
@@ -18,18 +18,29 @@ Run **Check 1 → Check 2 → Check 3** (separate passes; do not rubber-stamp).
 | Pass | Who / what | Must confirm |
 |------|------------|--------------|
 | **Check 1** | Agent vs code | Every **Must** (and shipped audit items claimed done) matches real API/UI/AuthZ; no false `[x]` |
-| **Check 2** | Agent vs checklist + docs | Phase exit criteria met; OUT items not silently built; Semgrep 0; tests for AuthZ gates green |
-| **Check 3** | Owner or fresh re-verify | End-to-end smoke on a clean run (login → profile → verify path for that phase); owner agrees phase closed |
+| **Check 2** | Agent vs checklist + docs + **Postman** | Exit criteria; Semgrep 0; AuthZ tests green; **all phase APIs functionally tested**; **Postman collection updated** for this phase (`thebuddies-postman-api.mdc`) |
+| **Check 3** | Owner or fresh re-verify | End-to-end smoke on a clean run; owner agrees phase closed |
 
-Record all three in the phase file under **`## Triple-check before GitHub push`** (date + result). Only when all three are `[x]` may you push phase completion work.
+### Check 2 — Postman + functional test (mandatory)
+
+Before marking Check 2 `[x]`:
+
+1. Exercise **every Must API** for this phase (happy path + key AuthZ/validation failures).
+2. Update `postman/collections/TheBuddies-REST-Flows.postman_collection.json` (via generator) so the phase folder covers those endpoints.
+3. Confirm `postman/flows/README.md` lists the phase folder.
+4. Do **not** treat springdoc alone as enough — Postman flow suite is required (Peopleboards pattern).
+
+Record all three checks in the phase file under **`## Triple-check before GitHub push`**. Only when all three are `[x]` may you push phase completion work.
 
 ## Push policy
 
 ```text
 ✅ Local commits OK when the owner asks (WIP on an open phase)
-✅ git push to GitHub for phase completion ONLY after Check 1+2+3 = pass
+✅ git push for phase completion ONLY after Check 1+2+3 = pass
+✅ Check 2 includes functional test of all phase endpoints + Postman update
 ✅ Semgrep gate still mandatory before every push (0 findings)
-❌ Push “phase done” or merge-ready main updates while any Must is open
+❌ Push “phase done” while any Must is open
+❌ Push without Postman coverage for that phase’s new/changed APIs
 ❌ Skip a check because “it looks finished”
 ❌ Start P(n+1) before P(n) triple-check is recorded
 ```
@@ -38,8 +49,8 @@ Mid-phase pushes of WIP are allowed **only if the owner explicitly asks** — an
 
 ## Checklist file requirement
 
-Every `docs/checklist/P0*.md` … `P08*.md` must keep a **Triple-check before GitHub push** section with three empty boxes until filled.
+Every `docs/checklist/P0*.md` … `P08*.md` must keep a **Triple-check before GitHub push** section with three empty boxes until filled. Check 2 text must mention Postman + functional test.
 
 ## Conflict
 
-Stricter of this rule vs “push when asked”: if the owner asks to push while checks are incomplete, **warn once** and list open Must / missing checks; push only if they still explicitly insist after the warning.
+Stricter of this rule vs “push when asked”: if the owner asks to push while checks are incomplete, **warn once** and list open Must / missing checks / missing Postman; push only if they still explicitly insist after the warning.

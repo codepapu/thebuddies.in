@@ -1,0 +1,26 @@
+# The Buddies — Postman flow index
+
+Regenerate collection after API changes:
+
+```bash
+python3 postman/scripts/generate-thebuddies-collection.py
+```
+
+| Folder | Phase | Covers |
+|--------|-------|--------|
+| P01 — Auth | P01 | providers, email OTP request/verify, health |
+| P01 — Profile | P01 | `/me` update, 18+ gate, media, vibe, quiz, submit, sessions |
+| P01 — Admin verify | P01 | pending, verify, reject, extend-24h |
+| P01 — Discovery | P01 | companions VERIFIED-only |
+
+## Run order (P01)
+
+1. **Request email OTP** → copy 6-digit code from API logs (`LoggingOtpMailer`) into env `otpCode`
+2. **Verify email OTP** → saves `accessToken`
+3. Profile PUTs → upload ID → training + background → submit
+4. Admin pending → verify
+5. Companions list
+
+## Later phases
+
+Add folders `P02 — Chat/Booking`, `P03 — Voice/Video`, … in the generator when those phases ship — before GitHub push of that phase.

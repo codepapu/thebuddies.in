@@ -74,10 +74,11 @@
 Do **not** push this phase's completion to GitHub until all three pass — even if every Must looks `[x]`.
 
 - [x] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`) — agent verified 2026-11-10
-- [x] **Check 2 — checklist/docs:** Exit criteria + Semgrep 0 + AuthZ tests (`AuthFlowTest`) — agent verified 2026-11-10
+- [ ] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + AuthZ tests (`AuthFlowTest`) + **functional test all P01 APIs** + Postman `P01 — *` folders — collection generated; **re-run in Postman against live API before marking `[x]`**
 - [ ] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed (Google live keys optional)
 
-**Push allowed only when all three are `[x]`.** (Rule: `.cursor/rules/thebuddies-phase-gate.mdc`)
+**Push allowed only when all three are `[x]`.** (Rules: `thebuddies-phase-gate.mdc` · `thebuddies-postman-api.mdc`)  
+**Postman:** import [`postman/`](../../postman/) — regenerate with `python3 postman/scripts/generate-thebuddies-collection.py`
 
 ## OUT this phase
 
