@@ -76,6 +76,20 @@
 - [ ] ~~Paid UPI / SMS OTP~~ → P07  
 - [ ] ~~AI companion~~ → P08  
 
+## Added from coverage audit
+
+- [ ] Soft vibe / intent onboarding questions (DPDP-honest; not clinical therapy)
+- [ ] Companion **go-live training quiz** (platonic rules) before Companion role active
+- [ ] Verification reminders at ~6h and ~20h (email/Telegram/in-app)
+- [ ] Admin **extend 24h once** (optional grace)
+- [ ] Preference: modes offered — chat / voice / video / all (stored on profile)
+- [ ] Avatar option (face optional / privacy)
+- [ ] Intro **voice note or 15–30s video** (moderated)
+- [ ] Portfolio link (optional; no off-platform payment asks)
+- [ ] Terms version accept on signup + re-accept on major policy change
+- [ ] Seeker vs Companion role toggles on one account (clear UX)
+- [ ] Woman-safety **optional prefer filter** (not a ban on male earners)
+
 ## DONE so far (re-verify)
 
 Local email OTP + JWT + submit/verify APIs + 24h `deleteAfter` + web login/me — confirm on your machine with `admin@thebuddies.in`.

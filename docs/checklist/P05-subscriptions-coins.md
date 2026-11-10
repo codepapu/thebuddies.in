@@ -40,6 +40,20 @@
 - [ ] Tests for upgrade unlock + downgrade clamp
 - [ ] Semgrep clean
 
+## Added from coverage audit
+
+- [ ] Online coin price matrix (chat/voice/video minutes per APPROVAL §2.2)
+- [ ] Coin rules: not cash, not transferable, expiry (e.g. 6 months), wiped on account delete
+- [ ] Order / recharge history UI
+- [ ] Host credits / “Yellow Roses”-style earn → payout later (ledger stub)
+- [ ] Featured profiles (admin) — labeled, not dark pattern
+- [ ] Premium profile cosmetics (frames etc.) — optional later within this phase
+- [ ] Instant Book entitlement (Diamond+) wired to booking API
+- [ ] New-companion time-boxed boost then quality ranking
+- [ ] Surge/festival: notify high demand — **no silent gouge** beyond city bands
+- [ ] Loyalty points → coin bonus (optional; don’t add 3rd confusing currency early)
+- [ ] Recurring book / session packages / gift-a-session (Diamond/Business or later)
+
 ## OUT this phase
 
 - [ ] ~~Real Razorpay UPI capture~~ → P07  

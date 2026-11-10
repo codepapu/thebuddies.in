@@ -51,6 +51,19 @@
 - [ ] Semgrep clean
 - [ ] Mobile + desktop map usable
 
+## Added from coverage audit
+
+- [ ] “Near me now” = online + available next 2h + within radius
+- [ ] Nearby availability notifications (email/Telegram/in-app — no SMS)
+- [ ] Locality boost config (+10–20% premium localities)
+- [ ] Suggested rate UX (“Dinner · Koramangala · Gold → ₹X–₹Y”)
+- [ ] Multi-city / visitor mode (Diamond/Business)
+- [ ] Cross-city “cities I serve” on companion profile
+- [ ] Food bill separate default on dinner bookings
+- [ ] Airport meet-and-greet / temple-fair / event guest on **whitelist** only if public
+- [ ] QR profile exchange (app profile, not phone number)
+- [ ] Trust ladder: online completed sessions before first offline unlock (configurable)
+
 ## OUT this phase
 
 - [ ] ~~Full Silver→Business paywall enforcement~~ → P05 (radius may stub)  

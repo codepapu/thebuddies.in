@@ -61,6 +61,33 @@
 - [ ] Semgrep clean
 - [ ] Docs updated if behaviour differs from GAPS defaults
 
+## Added from coverage audit
+
+- [ ] Language-first matching (Hindi + English first; more Indic languages phased)
+- [ ] Instant match / “connect” style online (optional MVP+)
+- [ ] Icebreaker prompts (light get-to-know — not therapy)
+- [ ] Favorites / shortlist companions
+- [ ] Waitlist when companion slot full
+- [ ] Alternate match offers on decline
+- [ ] Overtime “extend 30/60 min?” both must accept
+- [ ] Who pays food/tickets flag (default each pays own)
+- [ ] Dress code / dietary / fitness notes on request
+- [ ] Rain check (one free reschedule outdoor)
+- [ ] Max bookings/day + soft max hours/week (companion wellbeing)
+- [ ] Screenshot warning banner in chat
+- [ ] Companion auto-reply / busy (“in session — back at …”)
+- [ ] Last-seen privacy toggle
+- [ ] Deep link `/b/:id` for booking; `/c/:id` for profile
+- [ ] Admin-approved reviews before public (when ratings ship — or with P06)
+
+### FRND rooms (phase this carefully — do not block P02 core)
+
+- [ ] Connect Rooms (1:1 match) — after basic 1:1 chat works
+- [ ] Making Rooms / group intro — later in P02+ or P06
+- [ ] Radio / live audio rooms — later
+- [ ] Mini games (1 OSS game max early) — later
+- [ ] Celeb/Creator Connect — much later
+
 ## OUT this phase
 
 - [ ] ~~Voice/video LiveKit~~ → P03  
@@ -68,3 +95,4 @@
 - [ ] ~~Silver→Business paid unlocks / coins ledger full~~ → P05 (stub limits OK)  
 - [ ] ~~Razorpay~~ → P07  
 - [ ] ~~AI talk~~ → P08  
+- [ ] ~~Recurring book / session packages / gift a session~~ → P05+ / later  

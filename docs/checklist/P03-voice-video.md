@@ -36,6 +36,14 @@
 - [ ] AuthZ test: stranger token rejected
 - [ ] Semgrep clean
 
+## Added from coverage audit
+
+- [ ] Respect profile preference (user who is chat-only cannot be forced into video)
+- [ ] Low-bandwidth **audio-only fallback**
+- [ ] Captions later (note; not blocking)
+- [ ] Coin/minute metering hooks (wire to P05 entitlements; no Razorpay yet)
+- [ ] In-call mini-game slot optional — defer if unstable
+
 ## OUT this phase
 
 - [ ] ~~AI video-call talk / AI voice~~ → P08  

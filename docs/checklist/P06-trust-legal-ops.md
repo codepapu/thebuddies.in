@@ -57,6 +57,29 @@
 - [ ] No caste/religion matching filters anywhere
 - [ ] No body/height marketplace filters
 
+## Added from coverage audit
+
+- [ ] Companion Code of Conduct page
+- [ ] Seeker Code of Conduct page
+- [ ] Device / ban-evasion signals (best effort)
+- [ ] City waitlist (email capture)
+- [ ] Campus ambassador codes / lightweight dashboard
+- [ ] Influencer / promo codes (admin-issued)
+- [ ] Demo profiles labeled DEMO
+- [ ] Press/FAQ “Is this dating?” platonic answer
+- [ ] Status / downtime page when hosted
+- [ ] PwD-friendly meetup tags (opt-in)
+- [ ] Large font / contrast / `prefers-reduced-motion`
+- [ ] Feature kill switches per city (offline off, video off, …)
+- [ ] Maintenance mode flag
+- [ ] Backup retention policy defined
+- [ ] PWA install before Play Store
+- [ ] Bug report + feedback widget
+- [ ] What’s new / changelog
+- [ ] Admin analytics basics (funnel, report rate, verify SLA)
+- [ ] Notification matrix: email + Telegram + in-app (channels per event)
+- [ ] Translate chat — later Indic (explicit defer OK)
+
 ## OUT this phase
 
 - [ ] ~~SMS / DigiLocker / Razorpay~~ → P07  

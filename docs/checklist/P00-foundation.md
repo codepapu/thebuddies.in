@@ -47,6 +47,17 @@
 - [ ] ~~Razorpay / SMS~~ → P07  
 - [ ] ~~AI~~ → P08  
 
+## Added from coverage audit — owner decisions (track here)
+
+- [ ] Commission % locked (draft 15–20%)
+- [ ] Free browse before Silver? (yes/no)
+- [ ] Nearby radii numbers confirmed
+- [ ] Night curfew clock
+- [ ] Instant Book from Diamond only?
+- [ ] Tips on in v1?
+- [ ] Supply: campus vs open signup
+- [ ] Exact S1–S5 INR for City 1
+
 ## Notes
 
-Owner decisions still open: INR tables, commission %, Nearby radii confirm — may stay draft until P04/P05.
+Until decisions above are picked, implement **defaults from APPROVAL-AND-PRICING.md** — do not invent new product rules.

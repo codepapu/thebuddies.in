@@ -25,8 +25,13 @@
 | 6 | [`P06-trust-legal-ops.md`](./P06-trust-legal-ops.md) | Disputes, ratings, legal pages, admin ops pack |
 | 7 | [`P07-money-sms-kyc.md`](./P07-money-sms-kyc.md) | Razorpay UPI, SMS OTP, DigiLocker (**funded**) |
 | 8 | [`P08-ai-later.md`](./P08-ai-later.md) | Ollama AI chat / AI video talk (**after core**) |
+| — | [`COVERAGE-AUDIT.md`](./COVERAGE-AUDIT.md) | Did we miss any plan function? |
 
 ## Current pointer
 
 **Active phase:** finish remaining items in **P01**, then start **P02**.  
 Do not start P05 money or P08 AI before P02–P04 core works.
+
+## Coverage
+
+Full plan vs checklists: [`COVERAGE-AUDIT.md`](./COVERAGE-AUDIT.md) — gaps found were folded into each phase under **“Added from coverage audit”**.
