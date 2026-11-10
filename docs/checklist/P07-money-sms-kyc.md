@@ -48,6 +48,19 @@
 - [ ] Semgrep clean
 - [ ] Lawyer review before public paid launch
 
+## Added from coverage audit
+
+- [ ] Tips after session (near-100% to companion; small fee optional)
+- [ ] “Who pays venue” flag: each pays own (default) vs seeker treats (explicit)
+- [ ] Show companion “You earn ₹X after fee” before accept
+- [ ] Referral credits after first completed paid booking
+- [ ] Spending limits (daily/weekly coin/INR cap — opt-in)
+- [ ] SMS booking/payment receipts (only if SMS vendor funded)
+- [ ] Wallet / PPI compliance note with CA before stored-value coins at scale
+- [ ] Refund policy page tied to cancel windows (public)
+- [ ] Partial refund outcomes from disputes wired to Razorpay
+- [ ] Companion payout statement / tax export CSV
+
 ## OUT this phase
 
 - [ ] ~~AI features~~ → P08  

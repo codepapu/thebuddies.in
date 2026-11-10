@@ -36,9 +36,19 @@
 - [ ] Semgrep clean
 - [ ] Docs updated (P-AI section)
 
+## Added from coverage audit
+
+- [ ] Stronger AI personas (clearly fictional / paid coin burn optional)
+- [ ] AI video moderation / face blur assist (optional; human still primary)
+- [ ] Practice “hi” icebreaker before first human booking (soft gate, not hard block)
+- [ ] Rate-limit AI to control infra cost
+- [ ] Separate retention policy for AI transcripts vs human chat
+- [ ] No AI substituting admin verify or dispute decisions
+
 ## OUT forever
 
 - [ ] Escort / intimate AI  
 - [ ] Under-18 anything  
 - [ ] Silent call recording  
 - [ ] Cloning FRND / RentAFriend brands  
+- [ ] AI as therapist / medical claims  
