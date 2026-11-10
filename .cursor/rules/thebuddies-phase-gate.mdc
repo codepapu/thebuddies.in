@@ -1,0 +1,45 @@
+---
+description: Triple-check each phase before any GitHub push — hard gate
+alwaysApply: true
+---
+
+# The Buddies — phase completion gate (triple-check)
+
+## Hard rule
+
+**Do not `git push` to GitHub** for a phase until that phase has passed **3 independent completion checks** — even if every checkbox already looks `[x]`.
+
+Until the active phase is **fully complete + triple-checked**, keep working that phase only. Do not start the next phase file.
+
+## When a phase looks “done”
+
+Run **Check 1 → Check 2 → Check 3** (separate passes; do not rubber-stamp).
+
+| Pass | Who / what | Must confirm |
+|------|------------|--------------|
+| **Check 1** | Agent vs code | Every **Must** (and shipped audit items claimed done) matches real API/UI/AuthZ; no false `[x]` |
+| **Check 2** | Agent vs checklist + docs | Phase exit criteria met; OUT items not silently built; Semgrep 0; tests for AuthZ gates green |
+| **Check 3** | Owner or fresh re-verify | End-to-end smoke on a clean run (login → profile → verify path for that phase); owner agrees phase closed |
+
+Record all three in the phase file under **`## Triple-check before GitHub push`** (date + result). Only when all three are `[x]` may you push phase completion work.
+
+## Push policy
+
+```text
+✅ Local commits OK when the owner asks (WIP on an open phase)
+✅ git push to GitHub for phase completion ONLY after Check 1+2+3 = pass
+✅ Semgrep gate still mandatory before every push (0 findings)
+❌ Push “phase done” or merge-ready main updates while any Must is open
+❌ Skip a check because “it looks finished”
+❌ Start P(n+1) before P(n) triple-check is recorded
+```
+
+Mid-phase pushes of WIP are allowed **only if the owner explicitly asks** — and the phase file must still show unfinished Must items (honest status). Prefer holding the GitHub push until the triple-check when the owner wants a clean phase boundary.
+
+## Checklist file requirement
+
+Every `docs/checklist/P0*.md` … `P08*.md` must keep a **Triple-check before GitHub push** section with three empty boxes until filled.
+
+## Conflict
+
+Stricter of this rule vs “push when asked”: if the owner asks to push while checks are incomplete, **warn once** and list open Must / missing checks; push only if they still explicitly insist after the warning.

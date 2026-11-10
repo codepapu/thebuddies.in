@@ -20,7 +20,7 @@ import com.nimbusds.jose.util.Base64;
 import in.thebuddies.api.profile.UserAccount;
 
 /**
- * Issues HS256 JWTs after email/Google auth.
+ * Issues HS256 JWTs after email/Google/Telegram auth.
  *
  * @author code.papu
  */
@@ -29,6 +29,7 @@ public class TokenService {
 
 	private final JwtEncoder encoder;
 	private final long ttlSeconds;
+	private final ThreadLocal<String> lastJti = new ThreadLocal<>();
 
 	public TokenService(
 		@Value("${app.auth.jwt-secret:thebuddies-dev-secret-change-me-32b}") String secret,
@@ -44,17 +45,24 @@ public class TokenService {
 
 	public String issue(UserAccount account) {
 		Instant now = Instant.now();
+		String jti = UUID.randomUUID().toString();
+		lastJti.set(jti);
 		JwtClaimsSet claims = JwtClaimsSet.builder()
 			.issuer("thebuddies.in")
 			.issuedAt(now)
 			.expiresAt(now.plusSeconds(ttlSeconds))
 			.subject(account.getId().toString())
+			.id(jti)
 			.claim("email", account.getEmail())
 			.claim("role", account.getRole().name())
 			.claim("status", account.getStatus().name())
 			.build();
 		JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
 		return encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
+	}
+
+	public String lastIssuedJti() {
+		return lastJti.get();
 	}
 
 	public UUID requireUserId(org.springframework.security.oauth2.jwt.Jwt jwt) {

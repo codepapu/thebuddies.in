@@ -5,6 +5,10 @@ spring:
     default: local
   jackson:
     default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
 
 server:
   port: ${SERVER_PORT:8080}
@@ -26,9 +30,17 @@ app:
     allowed-origin: ${APP_CORS_ORIGIN:http://localhost:3000}
   mail:
     from: ${MAIL_FROM:noreply@thebuddies.in}
+  media:
+    local-root: ${APP_MEDIA_LOCAL_ROOT:./data/media}
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY:minioadmin}
+      secret-key: ${MINIO_SECRET_KEY:minioadmin}
+      bucket: ${MINIO_BUCKET:thebuddies}
   profile:
     unverified-ttl-hours: 24
     cleanup-interval-ms: 900000
+    reminder-interval-ms: 600000
   auth:
     jwt-secret: ${APP_JWT_SECRET:thebuddies-dev-secret-change-me-32b}
     jwt-ttl-seconds: 86400
@@ -37,6 +49,10 @@ app:
     web-callback: ${APP_WEB_CALLBACK:http://localhost:3000/auth/callback}
     google:
       enabled: ${APP_GOOGLE_ENABLED:false}
+    telegram:
+      enabled: ${APP_TELEGRAM_ENABLED:false}
+      bot-token: ${TELEGRAM_BOT_TOKEN:}
+      bot-username: ${TELEGRAM_BOT_USERNAME:}
 
 ---
 spring:
@@ -121,3 +137,13 @@ app:
   auth:
     google:
       enabled: ${APP_GOOGLE_ENABLED:false}
+    telegram:
+      enabled: ${APP_TELEGRAM_ENABLED:false}
+      bot-token: ${TELEGRAM_BOT_TOKEN:}
+      bot-username: ${TELEGRAM_BOT_USERNAME:}
+  media:
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY:minioadmin}
+      secret-key: ${MINIO_SECRET_KEY:minioadmin}
+      bucket: ${MINIO_BUCKET:thebuddies}

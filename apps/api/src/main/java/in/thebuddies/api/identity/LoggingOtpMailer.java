@@ -20,4 +20,9 @@ public class LoggingOtpMailer implements OtpMailer {
 	public void sendOtp(String email, String code) {
 		log.info("DEV OTP for {} is {} (email channel — check logs or Mailpit when enabled)", email, code);
 	}
+
+	@Override
+	public void sendNotice(String email, String subject, String body) {
+		log.info("DEV notice to {} | {} | {}", email, subject, body);
+	}
 }

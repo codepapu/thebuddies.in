@@ -2,7 +2,8 @@
 
 **Rule:** Finish one phase file before starting the next. Do **not** skip checkboxes.  
 **Brand:** The Buddies · `thebuddies.in`  
-**Sources:** `docs/README.md` · `FEATURES-*.md` · `APPROVAL-AND-PRICING.md` · `GAPS-AND-MISSING.md` · `MASTER-CHECKLIST.md`
+**Sources:** `docs/README.md` · `FEATURES-*.md` · `APPROVAL-AND-PRICING.md` · `GAPS-AND-MISSING.md` · `MASTER-CHECKLIST.md`  
+**GitHub push gate:** [`.cursor/rules/thebuddies-phase-gate.mdc`](../../.cursor/rules/thebuddies-phase-gate.mdc) — **3 checks** on a finished phase before push.
 
 ## How to use
 
@@ -10,7 +11,23 @@
 2. Tick `[x]` only when the item works end-to-end (API + UI + AuthZ where needed).  
 3. Items marked **DONE** are already shipped in repo — re-verify, don’t re-build blindly.  
 4. Items marked **OUT** belong to a later phase — do not implement early.  
-5. When every **Must** box in a phase is `[x]`, move to the next file.
+5. When every **Must** box in a phase is `[x]`, run the **triple-check** (below) — even if it already looks complete.  
+6. Only after Check 1 + 2 + 3 are `[x]` → Semgrep 0 → `git push` phase work to GitHub.  
+7. Then move to the next phase file.
+
+## Triple-check before GitHub push (every phase)
+
+Copy into each phase file (already present on P01+; add if missing):
+
+```markdown
+## Triple-check before GitHub push
+
+- [ ] **Check 1 — code:** Must items match real API/UI/AuthZ (no false [x])
+- [ ] **Check 2 — checklist/docs:** Exit criteria + Semgrep 0 + AuthZ tests
+- [ ] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed
+
+**Push allowed only when all three are [x].**
+```
 
 ## Phase order (do in sequence)
 

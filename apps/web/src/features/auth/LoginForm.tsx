@@ -1,18 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { requestEmailOtp, verifyEmailOtp } from "@/lib/api";
+import {
+  apiBase,
+  fetchAuthProviders,
+  requestEmailOtp,
+  verifyEmailOtp,
+} from "@/lib/api";
 import { saveAccessToken } from "@/lib/auth";
+import { Locale, t } from "@/lib/i18n";
 
 export function LoginForm() {
   const router = useRouter();
+  const [locale, setLocale] = useState<Locale>("en");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
+  const [captchaStub, setCaptchaStub] = useState("");
   const [step, setStep] = useState<"email" | "otp">("email");
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [providers, setProviders] = useState<{
+    google: boolean;
+    telegram: boolean;
+    googleAuthUrl: string;
+  } | null>(null);
+
+  useEffect(() => {
+    fetchAuthProviders()
+      .then((p) =>
+        setProviders({
+          google: p.google,
+          telegram: p.telegram,
+          googleAuthUrl: p.googleAuthUrl,
+        }),
+      )
+      .catch(() => setProviders({ google: false, telegram: false, googleAuthUrl: "" }));
+  }, []);
 
   async function onRequestOtp(e: React.FormEvent) {
     e.preventDefault();
@@ -34,7 +59,7 @@ export function LoginForm() {
     setBusy(true);
     setError(null);
     try {
-      const res = await verifyEmailOtp(email, code);
+      const res = await verifyEmailOtp(email, code, captchaStub || undefined);
       saveAccessToken(res.accessToken);
       router.push("/me");
     } catch (err) {
@@ -46,17 +71,48 @@ export function LoginForm() {
 
   return (
     <div className="mx-auto w-full max-w-md">
+      <div className="mb-4 flex gap-2 text-xs">
+        <button
+          type="button"
+          className={locale === "en" ? "underline" : "text-[var(--muted)]"}
+          onClick={() => setLocale("en")}
+        >
+          English
+        </button>
+        <button
+          type="button"
+          className={locale === "hi" ? "underline" : "text-[var(--muted)]"}
+          onClick={() => setLocale("hi")}
+        >
+          हिन्दी
+        </button>
+      </div>
       <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
-        Log in
+        {t(locale, "loginTitle")}
       </h1>
       <p className="mt-3 text-sm text-[var(--muted)]">
-        Email OTP only — no SMS. Google comes next when OAuth keys are set.
+        {t(locale, "loginSubtitle")}
       </p>
+
+      {!providers ? (
+        <p className="mt-6 text-sm text-[var(--muted)]">
+          {t(locale, "loadingProviders")}
+        </p>
+      ) : null}
+
+      {providers?.google ? (
+        <a
+          href={`${apiBase()}${providers.googleAuthUrl}`}
+          className="mt-6 block w-full border border-[var(--line)] px-4 py-3 text-center text-sm"
+        >
+          {t(locale, "google")}
+        </a>
+      ) : null}
 
       {step === "email" ? (
         <form onSubmit={onRequestOtp} className="mt-8 space-y-4">
           <label className="block text-sm">
-            Email
+            {t(locale, "email")}
             <input
               type="email"
               required
@@ -71,14 +127,16 @@ export function LoginForm() {
             disabled={busy}
             className="w-full bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[#1a1208] disabled:opacity-60"
           >
-            {busy ? "Sending…" : "Send email code"}
+            {busy ? t(locale, "sending") : t(locale, "sendCode")}
           </button>
         </form>
       ) : (
         <form onSubmit={onVerify} className="mt-8 space-y-4">
-          <p className="text-sm text-[var(--muted)]">{message}</p>
+          {message ? (
+            <p className="text-sm text-[var(--muted)]">{message}</p>
+          ) : null}
           <label className="block text-sm">
-            6-digit code
+            {t(locale, "code")}
             <input
               inputMode="numeric"
               pattern="[0-9]{6}"
@@ -89,24 +147,37 @@ export function LoginForm() {
               placeholder="123456"
             />
           </label>
+          <label className="block text-sm">
+            {t(locale, "captcha")}
+            <input
+              value={captchaStub}
+              onChange={(e) => setCaptchaStub(e.target.value)}
+              className="mt-2 w-full border border-[var(--line)] bg-transparent px-3 py-3 outline-none focus:border-[var(--accent)]"
+              placeholder="pass"
+            />
+          </label>
+          <p className="text-xs text-[var(--muted)]">{t(locale, "captchaHint")}</p>
           <button
             type="submit"
             disabled={busy}
             className="w-full bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[#1a1208] disabled:opacity-60"
           >
-            {busy ? "Checking…" : "Verify & continue"}
+            {busy ? t(locale, "checking") : t(locale, "verify")}
           </button>
           <button
             type="button"
             className="w-full text-sm text-[var(--muted)] underline"
             onClick={() => setStep("email")}
           >
-            Use a different email
+            {t(locale, "differentEmail")}
           </button>
         </form>
       )}
 
       {error ? <p className="mt-4 text-sm text-red-300">{error}</p> : null}
+      {error && !email ? (
+        <p className="mt-2 text-sm text-[var(--muted)]">Empty state — enter an email to begin.</p>
+      ) : null}
     </div>
   );
 }

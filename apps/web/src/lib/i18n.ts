@@ -1,0 +1,86 @@
+export type Locale = "en" | "hi";
+
+const strings = {
+  en: {
+    brand: "The Buddies",
+    loginTitle: "Log in",
+    loginSubtitle:
+      "Email OTP only — no SMS. Google and Telegram when configured.",
+    email: "Email",
+    sendCode: "Send email code",
+    sending: "Sending…",
+    code: "6-digit code",
+    verify: "Verify & continue",
+    checking: "Checking…",
+    differentEmail: "Use a different email",
+    captchaHint: "After failed attempts, enter captcha stub: pass",
+    captcha: "Captcha stub",
+    google: "Continue with Google",
+    loadingProviders: "Loading sign-in options…",
+    profileTitle: "Your profile",
+    verifyBy: "Verify within",
+    orDeleted: "or profile auto-deletes",
+    hoursLeft: "hours left",
+    completeness: "Profile completeness",
+    save: "Save profile",
+    submitVerify: "Submit for verification",
+    logout: "Log out",
+    logoutAll: "Log out all devices",
+    rejectReason: "Rejection reason",
+    adminTitle: "Verify queue",
+    verifyBtn: "Verify",
+    rejectBtn: "Reject",
+    extendBtn: "Extend 24h once",
+    emptyQueue: "No pending profiles",
+    personalize:
+      "We personalize matches from your answers — see Privacy Policy. Not a clinical test.",
+    trainingQuiz: "I passed the platonic companion training quiz",
+    backgroundDecl: "I self-declare background honesty (police verify later)",
+    loading: "Loading…",
+    forbidden: "You need an admin account",
+  },
+  hi: {
+    brand: "The Buddies",
+    loginTitle: "लॉग इन",
+    loginSubtitle:
+      "केवल ईमेल OTP — SMS नहीं। Google और Telegram जब सेट हों।",
+    email: "ईमेल",
+    sendCode: "ईमेल कोड भेजें",
+    sending: "भेजा जा रहा है…",
+    code: "6 अंकों का कोड",
+    verify: "सत्यापित करें",
+    checking: "जाँच…",
+    differentEmail: "दूसरा ईमेल उपयोग करें",
+    captchaHint: "असफल प्रयासों के बाद captcha stub: pass",
+    captcha: "Captcha stub",
+    google: "Google से जारी रखें",
+    loadingProviders: "विकल्प लोड…",
+    profileTitle: "आपकी प्रोफ़ाइल",
+    verifyBy: "सत्यापित करें",
+    orDeleted: "वरना प्रोफ़ाइल हट जाएगी",
+    hoursLeft: "घंटे बचे",
+    completeness: "प्रोफ़ाइल पूर्णता",
+    save: "सेव करें",
+    submitVerify: "सत्यापन के लिए भेजें",
+    logout: "लॉग आउट",
+    logoutAll: "सभी डिवाइस से लॉग आउट",
+    rejectReason: "अस्वीकृति कारण",
+    adminTitle: "सत्यापन कतार",
+    verifyBtn: "स्वीकृत",
+    rejectBtn: "अस्वीकृत",
+    extendBtn: "24 घंटे बढ़ाएँ",
+    emptyQueue: "कोई लंबित प्रोफ़ाइल नहीं",
+    personalize:
+      "हम आपके उत्तरों से मैच पसंद करते हैं — गोपनीयता नीति देखें। यह चिकित्सकीय परीक्षण नहीं है।",
+    trainingQuiz: "मैंने प्लेटोनिक प्रशिक्षण क्विज़ पास की",
+    backgroundDecl: "मैं पृष्ठभूमि ईमानदारी घोषित करता/करती हूँ",
+    loading: "लोड…",
+    forbidden: "एडमिन खाता चाहिए",
+  },
+} as const;
+
+export type MessageKey = keyof typeof strings.en;
+
+export function t(locale: Locale, key: MessageKey): string {
+  return strings[locale][key] ?? strings.en[key];
+}

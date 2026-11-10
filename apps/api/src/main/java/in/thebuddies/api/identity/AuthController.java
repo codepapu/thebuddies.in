@@ -1,11 +1,15 @@
 package in.thebuddies.api.identity;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,7 +17,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 /**
- * Auth: email OTP (+ Google OAuth via /oauth2/authorization/google when configured).
+ * Auth: email OTP + Telegram (+ Google via /oauth2/authorization/google).
  * No SMS / call OTP.
  *
  * @author code.papu
@@ -24,9 +28,19 @@ import jakarta.validation.constraints.NotBlank;
 public class AuthController {
 
 	private final AuthService authService;
+	private final TelegramAuthService telegramAuth;
+	private final boolean googleEnabled;
+	private final String telegramBotUsername;
 
-	public AuthController(AuthService authService) {
+	public AuthController(
+		AuthService authService,
+		TelegramAuthService telegramAuth,
+		@Value("${app.auth.google.enabled:false}") boolean googleEnabled,
+		@Value("${app.auth.telegram.bot-username:}") String telegramBotUsername) {
 		this.authService = authService;
+		this.telegramAuth = telegramAuth;
+		this.googleEnabled = googleEnabled;
+		this.telegramBotUsername = telegramBotUsername == null ? "" : telegramBotUsername;
 	}
 
 	public record EmailOtpRequest(@NotBlank @Email String email) {
@@ -34,7 +48,30 @@ public class AuthController {
 
 	public record EmailOtpVerifyRequest(
 		@NotBlank @Email String email,
-		@NotBlank String code) {
+		@NotBlank String code,
+		String captchaStub) {
+	}
+
+	public record TelegramLoginRequest(
+		@NotBlank String id,
+		String firstName,
+		String lastName,
+		String username,
+		String photoUrl,
+		String authDate,
+		@NotBlank String hash) {
+	}
+
+	@GetMapping("/providers")
+	public Map<String, Object> providers() {
+		Map<String, Object> body = new LinkedHashMap<>();
+		body.put("emailOtp", true);
+		body.put("google", googleEnabled);
+		body.put("telegram", telegramAuth.isEnabled());
+		body.put("telegramBotUsername", telegramBotUsername);
+		body.put("googleAuthUrl", googleEnabled ? "/oauth2/authorization/google" : "");
+		body.put("sms", false);
+		return body;
 	}
 
 	@PostMapping("/email/request-otp")
@@ -43,7 +80,38 @@ public class AuthController {
 	}
 
 	@PostMapping("/email/verify-otp")
-	public ResponseEntity<Map<String, Object>> verifyOtp(@RequestBody @Validated EmailOtpVerifyRequest body) {
-		return ResponseEntity.ok(authService.verifyEmailOtp(body.email(), body.code()));
+	public ResponseEntity<Map<String, Object>> verifyOtp(
+		@RequestBody @Validated EmailOtpVerifyRequest body,
+		@RequestHeader(value = "User-Agent", required = false) String userAgent) {
+		return ResponseEntity.ok(authService.verifyEmailOtp(body.email(), body.code(), body.captchaStub(), userAgent));
+	}
+
+	@PostMapping("/telegram")
+	public ResponseEntity<Map<String, Object>> telegram(
+		@RequestBody @Validated TelegramLoginRequest body,
+		@RequestHeader(value = "User-Agent", required = false) String userAgent) {
+		Map<String, String> fields = new LinkedHashMap<>();
+		fields.put("id", body.id());
+		if (body.firstName() != null) {
+			fields.put("first_name", body.firstName());
+		}
+		if (body.lastName() != null) {
+			fields.put("last_name", body.lastName());
+		}
+		if (body.username() != null) {
+			fields.put("username", body.username());
+		}
+		if (body.photoUrl() != null) {
+			fields.put("photo_url", body.photoUrl());
+		}
+		if (body.authDate() != null) {
+			fields.put("auth_date", body.authDate());
+		}
+		fields.put("hash", body.hash());
+		telegramAuth.verify(fields);
+		String display = body.username() != null && !body.username().isBlank()
+			? body.username()
+			: (body.firstName() == null ? "Telegram user" : body.firstName());
+		return ResponseEntity.ok(authService.loginTelegram(body.id(), display, userAgent));
 	}
 }

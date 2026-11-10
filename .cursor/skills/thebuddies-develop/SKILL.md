@@ -47,6 +47,7 @@ New/                          # git root
 - Do not use `--no-verify` unless owner asks
 - Keep commits focused; message explains **why**
 - **Before push:** `./scripts/git/semgrep-gate.sh` (0 findings) — see `docs/SEMGREP.md`
+- **Phase completion push:** all Must `[x]` **and** triple-check Check 1+2+3 recorded on the phase file — see `.cursor/rules/thebuddies-phase-gate.mdc`. Do not start the next phase until then.
 
 ## Update local OSS clones
 

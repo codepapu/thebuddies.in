@@ -1,6 +1,6 @@
 # Semgrep scan report — The Buddies
 
-- **When (UTC):** 2026-11-10 06:01:57
+- **When (UTC):** 2026-11-10 08:16:59
 - **Config:** `.semgrep/`
 - **Targets:** `apps/api/`, `apps/web/` (or `scripts/` until apps exist)
 - **Total findings:** 0

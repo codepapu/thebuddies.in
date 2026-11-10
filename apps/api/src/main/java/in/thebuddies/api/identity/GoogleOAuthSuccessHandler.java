@@ -3,6 +3,7 @@ package in.thebuddies.api.identity;
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
@@ -23,15 +24,12 @@ import jakarta.servlet.http.HttpServletResponse;
 public class GoogleOAuthSuccessHandler implements AuthenticationSuccessHandler {
 
 	private final AuthService authService;
-	private final TokenService tokenService;
 	private final String webCallback;
 
 	public GoogleOAuthSuccessHandler(
 		AuthService authService,
-		TokenService tokenService,
 		@Value("${app.auth.web-callback:http://localhost:3000/auth/callback}") String webCallback) {
 		this.authService = authService;
-		this.tokenService = tokenService;
 		this.webCallback = webCallback;
 	}
 
@@ -49,7 +47,8 @@ public class GoogleOAuthSuccessHandler implements AuthenticationSuccessHandler {
 			return;
 		}
 		UserAccount account = authService.upsertGoogleUser(email, sub, name);
-		String token = tokenService.issue(account);
+		Map<String, Object> auth = authService.issueAuth(account, request.getHeader("User-Agent"));
+		String token = (String) auth.get("accessToken");
 		String redirect = webCallback + "?accessToken=" + URLEncoder.encode(token, StandardCharsets.UTF_8);
 		response.sendRedirect(redirect);
 	}

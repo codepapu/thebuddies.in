@@ -39,4 +39,15 @@ public class SmtpOtpMailer implements OtpMailer {
 		mailSender.send(message);
 		log.info("OTP emailed to {}", email);
 	}
+
+	@Override
+	public void sendNotice(String email, String subject, String body) {
+		SimpleMailMessage message = new SimpleMailMessage();
+		message.setFrom(from);
+		message.setTo(email);
+		message.setSubject(subject);
+		message.setText(body);
+		mailSender.send(message);
+		log.info("Notice emailed to {} ({})", email, subject);
+	}
 }

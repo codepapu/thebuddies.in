@@ -111,6 +111,17 @@
 - [ ] Icebreaker routing: high loneliness → Making Room / human icebreakers first
 - [ ] Mask phone forever in v1 (in-app only)
 
+
+## Triple-check before GitHub push
+
+Do **not** push this phase's completion to GitHub until all three pass — even if every Must looks `[x]`.
+
+- [ ] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`)
+- [ ] **Check 2 — checklist/docs:** Exit criteria + Semgrep 0 + AuthZ tests
+- [ ] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed
+
+**Push allowed only when all three are `[x]`.** (Rule: `.cursor/rules/thebuddies-phase-gate.mdc`)
+
 ## OUT this phase
 
 - [ ] ~~Voice/video LiveKit~~ → P03  

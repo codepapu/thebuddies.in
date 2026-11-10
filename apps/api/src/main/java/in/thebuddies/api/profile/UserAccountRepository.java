@@ -14,7 +14,11 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, UUID> 
 
 	Optional<UserAccount> findByEmailIgnoreCase(String email);
 
+	Optional<UserAccount> findByTelegramId(String telegramId);
+
 	List<UserAccount> findByStatusInAndDeleteAfterBefore(
 		List<ProfileStatus> statuses,
 		Instant cutoff);
+
+	List<UserAccount> findByStatusInAndDeleteAfterIsNotNull(List<ProfileStatus> statuses);
 }

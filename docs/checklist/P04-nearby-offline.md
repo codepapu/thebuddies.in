@@ -73,6 +73,17 @@
 - [ ] Whitelist expansions (public + platonic only): library/coworking · language practice · photography walk · sports/court · pet walk in park · airport public meet-and-greet
 - [ ] Still never: home cook, hotel, overnight, couple roleplay, “make my ex jealous” private stunts
 
+
+## Triple-check before GitHub push
+
+Do **not** push this phase's completion to GitHub until all three pass — even if every Must looks `[x]`.
+
+- [ ] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`)
+- [ ] **Check 2 — checklist/docs:** Exit criteria + Semgrep 0 + AuthZ tests
+- [ ] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed
+
+**Push allowed only when all three are `[x]`.** (Rule: `.cursor/rules/thebuddies-phase-gate.mdc`)
+
 ## OUT this phase
 
 - [ ] ~~Full Silver→Business paywall enforcement~~ → P05 (radius may stub)  

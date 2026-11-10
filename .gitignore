@@ -11,6 +11,9 @@ resource/
 credentials.json
 secrets/
 
+# Local media uploads (P01 local profile storage)
+apps/api/data/
+
 # Dependencies & build
 node_modules/
 .pnpm-store/
