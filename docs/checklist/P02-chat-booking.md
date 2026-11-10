@@ -87,6 +87,29 @@
 - [ ] Radio / live audio rooms — later
 - [ ] Mini games (1 OSS game max early) — later
 - [ ] Celeb/Creator Connect — much later
+- [ ] Damsharas / dumb charades — later with rooms
+- [ ] Room rules pinned (platonic + language)
+- [ ] Kick / mute by host + appeal
+- [ ] Blind match cooldown (anti-harassment loops)
+
+## Second-pass (line-level — do not skip)
+
+- [ ] Home tabs: **Online playground** | **In-person companions**
+- [ ] Recently viewed companions (quick rebook)
+- [ ] Repeat book / post-session “book again?”
+- [ ] Matching score: simple “why recommended” (language, activity, vibe)
+- [ ] Response-time badge (“Usually replies in &lt;30 min”)
+- [ ] Read receipts / typing indicators (optional + privacy toggle)
+- [ ] Media in chat (images moderated; no ID docs; size limit)
+- [ ] Rate-limit new chats/day on Free/Silver
+- [ ] Safe-word / either party **end session early** (reason logged)
+- [ ] Live session timer on active booking
+- [ ] Optional **5-min video verify** before first offline (when LiveKit ready — stub OK)
+- [ ] Same-day first booking *possible* — show honestly (not guaranteed)
+- [ ] Negotiable fee / “waive if activity covers cost” flag (optional, explicit)
+- [ ] First **N bookings capped** (e.g. 2/week) until rating threshold
+- [ ] Icebreaker routing: high loneliness → Making Room / human icebreakers first
+- [ ] Mask phone forever in v1 (in-app only)
 
 ## OUT this phase
 

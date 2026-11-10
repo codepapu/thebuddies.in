@@ -64,6 +64,15 @@
 - [ ] QR profile exchange (app profile, not phone number)
 - [ ] Trust ladder: online completed sessions before first offline unlock (configurable)
 
+## Second-pass (line-level — do not skip)
+
+- [ ] First-meet rules: max **2h**, public place, daytime preferred
+- [ ] Overnight window block (e.g. no new in-person **1am–5am**) in addition to night curfew
+- [ ] Seeker **emergency / compassion cancel** (admin) — beside force majeure / illness
+- [ ] Optional photo of meetup pin (never private address)
+- [ ] Whitelist expansions (public + platonic only): library/coworking · language practice · photography walk · sports/court · pet walk in park · airport public meet-and-greet
+- [ ] Still never: home cook, hotel, overnight, couple roleplay, “make my ex jealous” private stunts
+
 ## OUT this phase
 
 - [ ] ~~Full Silver→Business paywall enforcement~~ → P05 (radius may stub)  

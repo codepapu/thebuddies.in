@@ -54,6 +54,16 @@
 - [ ] Loyalty points → coin bonus (optional; don’t add 3rd confusing currency early)
 - [ ] Recurring book / session packages / gift-a-session (Diamond/Business or later)
 
+## Second-pass (line-level — do not skip)
+
+- [ ] Proration = optional later; v1 = full month charge on upgrade (document rule)
+- [ ] Premium badge on companion/seeker card when sub active
+- [ ] Earnings calculator (illustrative only — **no income promise**)
+- [ ] Coin uses matrix: gifts · blind/random match · exclusive rooms · games/digital goods
+- [ ] S5 elite only with rating gate + admin flag
+- [ ] Companion downgrade → rate auto-clamp into new max band + notify
+- [ ] Business lead form → admin custom quote (not self-serve slider only)
+
 ## OUT this phase
 
 - [ ] ~~Real Razorpay UPI capture~~ → P07  

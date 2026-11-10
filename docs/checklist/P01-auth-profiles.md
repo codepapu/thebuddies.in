@@ -90,6 +90,25 @@
 - [ ] Seeker vs Companion role toggles on one account (clear UX)
 - [ ] Woman-safety **optional prefer filter** (not a ban on male earners)
 
+## Second-pass (line-level — do not skip)
+
+- [ ] Liveness selfie / face-match spot check (manual v1; DigiLocker later)
+- [ ] Background **self-declaration** on Companion go-live (police-verify = v2 cities only)
+- [ ] Re-take vibe quiz every **90 days** (or after major preference change)
+- [ ] Soft copy: “We personalize matches from your answers” + Privacy Policy link
+- [ ] Safety hold: high risk score → ID required before any chat
+- [ ] Companion fitness gate: low boundary score → cannot enable Companion role
+- [ ] No clinical labels ever (“depression score” never shown)
+- [ ] Romance-intent → stricter platonic interstitial + limited rental unlock
+- [ ] Aggression / boundary-reject answers → slower unlock / manual review
+- [ ] Hide / **ghost mode** (appear offline; only favorites can see — optional)
+- [ ] Photo visibility controls: public / members-only / after-match
+- [ ] Session security: list active sessions + **logout all devices**
+- [ ] Consent logs stored (18+, marketing, vibe personalization)
+- [ ] Verification badge taxonomy: Email ✓ · Google ✓ · ID ✓ · Training ✓ · Face match ✓ (later)
+- [ ] Skills / interest tags (chess, photography, cricket — **not** caste/religion)
+- [ ] Avatar “real verified person” concept without forcing face on all calls
+
 ## DONE so far (re-verify)
 
 Local email OTP + JWT + submit/verify APIs + 24h `deleteAfter` + web login/me — confirm on your machine with `admin@thebuddies.in`.

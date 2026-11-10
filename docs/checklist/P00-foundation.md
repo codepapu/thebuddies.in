@@ -57,6 +57,9 @@
 - [ ] Tips on in v1?
 - [ ] Supply: campus vs open signup
 - [ ] Exact S1–S5 INR for City 1
+- [ ] Dinner always “bill separate” default? (recommend yes)
+- [ ] Auto-publish reviews vs always admin approve? (recommend **admin approve**)
+- [ ] Business: self-serve request form only vs sales email?
 
 ## Notes
 

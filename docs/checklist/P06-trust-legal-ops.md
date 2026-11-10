@@ -80,6 +80,31 @@
 - [ ] Notification matrix: email + Telegram + in-app (channels per event)
 - [ ] Translate chat — later Indic (explicit defer OK)
 
+## Second-pass (line-level — do not skip)
+
+- [ ] Fake-profile reporting reward (optional credits; anti-abuse carefully)
+- [ ] Content CMS for Help articles + city launch notes
+- [ ] Company entity needed before real UPI (track; blocks P07 public pay)
+- [ ] Trademark: never clone “FRND” / “RentAFriend” brand names
+- [ ] Play Store / App Store later — web first; 18+ rating questionnaire when mobile
+- [ ] Insurance disclaimer: marketplace not employer; no venue liability
+- [ ] Insurance partner + panic-button integration = **v2** (explicit)
+- [ ] Streaks / soft badges (sessions completed — no dark patterns)
+- [ ] Companion quality school tips after low ratings
+- [ ] NPS micro-survey after session (“felt safe?” Y/N)
+- [ ] Image virus / NSFW scan later; **manual first**
+- [ ] SEO city landing pages (“Gym partner in Bengaluru”) — marketing later
+- [ ] Success stories only with **written consent**
+- [ ] Rating outliers / revenge-review review (manual adjust/hide)
+- [ ] Minor detection: chat implies under-18 → freeze + review
+- [ ] Offline graceful UX (“You’re offline”) on booking actions
+- [ ] Multi-country later — **ignore until India works** (explicit OUT note)
+- [ ] Group hangouts (2–4) = **v2**
+- [ ] University / office campus “study hour” vertical = **v2**
+- [ ] Woman-safety mode v1.1 option: female companions first / delayed male unlock (does **not** block male earners listing)
+- [ ] Star trainers / friendship coaches (growth — phased)
+- [ ] Quizzes & short engagement videos (growth — phased)
+
 ## OUT this phase
 
 - [ ] ~~SMS / DigiLocker / Razorpay~~ → P07  

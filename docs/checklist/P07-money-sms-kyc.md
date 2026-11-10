@@ -61,6 +61,12 @@
 - [ ] Partial refund outcomes from disputes wired to Razorpay
 - [ ] Companion payout statement / tax export CSV
 
+## Second-pass (line-level — do not skip)
+
+- [ ] Payment methods when funded: UPI · cards · net banking · wallets
+- [ ] Company entity + lawyer + CA sign-off before public paid launch
+- [ ] Instant UPI payout after dual confirm (same rules all genders)
+
 ## OUT this phase
 
 - [ ] ~~AI features~~ → P08  

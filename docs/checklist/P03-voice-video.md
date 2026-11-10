@@ -44,6 +44,12 @@
 - [ ] Coin/minute metering hooks (wire to P05 entitlements; no Razorpay yet)
 - [ ] In-call mini-game slot optional — defer if unstable
 
+## Second-pass (line-level — do not skip)
+
+- [ ] Report mid-call ends call + opens report
+- [ ] Captions for calls — later (explicit defer OK)
+- [ ] Noise / NSFW AI mod on call — later (report button first)
+
 ## OUT this phase
 
 - [ ] ~~AI video-call talk / AI voice~~ → P08  
