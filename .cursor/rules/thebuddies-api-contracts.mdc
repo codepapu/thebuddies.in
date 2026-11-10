@@ -1,0 +1,30 @@
+---
+description: Keep OpenAPI / springdoc and client types in sync with API changes
+globs: "**/apps/api/**/*.{java,yml,yaml},**/apps/web/**/api/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# The Buddies API contracts
+
+Missing from Peopleboards port (they used Postman+Vulcan) — Spring Boot equivalent.
+
+## Same change when you touch REST
+
+1. Update controller + DTO + Bean Validation.
+2. Ensure **springdoc-openapi** reflects the change (annotations / schema).
+3. Update web API client / types under `apps/web` if present.
+4. Note breaking changes in `docs/` if product-facing.
+5. Add/adjust a test or smoke checklist item.
+
+## Envelope
+
+Prefer consistent JSON:
+
+- Success: resource body or `{ data, meta }`
+- Errors: Problem-style `{ title, detail, status, code }` — never leak stack traces to clients
+
+## Do not
+
+- Ship a new endpoint without docs annotation
+- Change field names without migrating client
+- Return password / OTP / raw ID URLs in list payloads

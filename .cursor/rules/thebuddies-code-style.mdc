@@ -1,0 +1,51 @@
+---
+description: Code style, format gate, file size, git hygiene (from Peopleboards)
+alwaysApply: true
+---
+
+# The Buddies code style & format gate
+
+Adapted from Peopleboards `peopleboards-code-style.mdc`.
+
+## Format before share
+
+| Surface | Format / check |
+|---------|----------------|
+| Next.js (`apps/web`) | Prettier + ESLint on touched files |
+| Spring (`apps/api`) | Spotless or project formatter — touched files only |
+| Docs / MD | Keep existing markdown style |
+
+Do **not** reformat unrelated files.
+
+## Style
+
+**Java (Spring Boot 3 / Java 21)**
+
+- Spaces indent (Spring Boot default); match the file.
+- No wildcard imports.
+- `@author code.papu` on new types.
+- Prefer existing package layout: `identity`, `profile`, `booking`, `nearby`, `billing`, `chat`, `media`, `admin`.
+
+**TypeScript / React (Next.js)**
+
+- Prettier defaults of the repo; single style across app.
+- Feature folders over flat dumps; keep `components/ui` flat for shadcn.
+
+## File size (mandatory)
+
+Hand-written product source **≤ 8000 lines** (`wc -l`). If already over — peel first, then change.
+
+## Git gates
+
+- Commit only when the user asks. Do not push unless asked.
+- Do not advise `--no-verify` unless the user explicitly requests it.
+- **Never commit `resource/`**, `.env`, credentials, bulky clones.
+
+## Checklist
+
+```text
+✅ Format only files this change touches
+✅ @author code.papu on new Java types
+✅ ≤ 8000 lines; peel mega-files
+❌ Mass-reformat / skip hooks / commit resource/
+```

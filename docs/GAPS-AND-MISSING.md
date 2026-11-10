@@ -1,5 +1,6 @@
-# Gaps & missing pieces — fill-beyond checklist
+# The Buddies — Gaps & missing pieces
 
+**Brand:** **The Buddies** · **`thebuddies.in`**  
 **Status:** plan / understanding only — **DO NOT CODE** until owner says start.  
 **Purpose:** Everything easy to miss after FRND + rental + pricing + approval.  
 **Related:** [Build plan](./README.md) · [Features](./FEATURES-FROM-FRND-AND-RENTAFRIEND.md) · [Approval & pricing](./APPROVAL-AND-PRICING.md)

@@ -1,5 +1,6 @@
-# Approval process + price segments + subscription
+# The Buddies — Approval process + price segments + subscription
 
+**Brand:** **The Buddies** · **`thebuddies.in`**  
 **Status:** plan / understanding only — **DO NOT CODE** until owner says start.  
 **Related:** [Build plan](./README.md) · [Features](./FEATURES-FROM-FRND-AND-RENTAFRIEND.md)
 
@@ -134,7 +135,7 @@ Admin maintains: `City → Segment → min/max INR` and optional `Locality → m
 | **“Near me now”** | Online + available in next 2h + within radius |
 | **Radius by subscription** | Silver e.g. 5 km · Gold 10 km · Platinum 15 km · Diamond 25 km · Business custom / city-wide |
 | **Activity nearby** | “Gym partners near this gym pin” / “Dinner partners near this restaurant area” |
-| **Map** | OpenStreetMap + Leaflet; show cluster pins of **approx area** only |
+| **Map** | **OpenStreetMap + Leaflet (locked)**; show cluster pins of **approx area** only — no Google/Delhivery |
 | **Privacy** | Companion shares **service areas** (localities), not home address; seeker shares meetup pin only when booking |
 | **Empty nearby** | Expand radius one step + suggest next tier or adjacent locality |
 | **Notifications** | “A Gold gym partner is available nearby in 1h” (email/Telegram/in-app — no SMS v1) |

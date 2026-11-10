@@ -1,0 +1,26 @@
+---
+description: All The Buddies agent rules are mandatory — never optional
+alwaysApply: true
+---
+
+# Agent rules — follow strictly
+
+Every file in `.cursor/rules/*.mdc` and every skill under `.cursor/skills/thebuddies-*/` is a **hard constraint**, not a hint.
+
+Source pattern adapted from Peopleboards (`resource/peopleboards/.cursor/rules`) — **without** Liferay / Vulcan / Peabo locks.
+
+```text
+✅ Read matching rules before editing that surface
+✅ Stricter rule wins on conflict
+✅ Stop and ask rather than violate AuthZ, secrets, or product locks
+❌ Skip security rules for speed
+❌ Invent Spring shortcuts that skip AuthZ or age gates
+❌ Commit or push resource/
+```
+
+**Always-on:** `thebuddies.mdc`, this file, engineering-standard, code-style, java21, security, sast, testing, docs-sync.
+
+**When editing UI:** `thebuddies-ui-ux.mdc` + skill `thebuddies-frontend`.  
+**When editing API:** `thebuddies-java21.mdc` + skill `thebuddies-backend`.
+
+Product docs in `docs/` win on *what* to ship. These rules win on *how*.

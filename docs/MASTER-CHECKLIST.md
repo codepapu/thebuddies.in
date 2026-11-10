@@ -1,15 +1,17 @@
-# Master checklist — covered + second-pass fills
+# The Buddies — Master checklist
 
+**Brand:** **The Buddies** · **`thebuddies.in`**  
 **Status:** plan / understanding only — **DO NOT CODE** until owner says start.  
 **Use:** Final “did we miss anything?” list. If it is not here or in linked docs, add it before build.
 
-**Linked docs:** [Build plan](./README.md) · [Features](./FEATURES-FROM-FRND-AND-RENTAFRIEND.md) · [Approval & pricing](./APPROVAL-AND-PRICING.md) · [Gaps](./GAPS-AND-MISSING.md)
+**Linked docs:** [Build plan](./README.md) · [Features](./FEATURES-FROM-FRND-AND-RENTAFRIEND.md) · [Approval & pricing](./APPROVAL-AND-PRICING.md) · [Gaps](./GAPS-AND-MISSING.md) · [Domain](./DOMAIN-NAME-IDEAS.md)
 
 ---
 
 ## A. Already in plan (tick mentally)
 
 ### Product core
+- [x] Brand **The Buddies** · domain **`thebuddies.in`**
 - [x] Platonic companion marketplace (not escort/dating-for-sex)
 - [x] 18+ only · India law frame
 - [x] Gender equality — men, women, all genders seek **and** earn
@@ -175,7 +177,7 @@
 ## D. Owner decisions still open (only these block “complete plan”)
 
 1. City 1 for launch  
-2. Brand name + tone  
+2. Brand — **locked: The Buddies / thebuddies.in** (done)  
 3. Exact INR tables per city  
 4. Commission %  
 5. Free browse before Silver?  

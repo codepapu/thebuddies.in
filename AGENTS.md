@@ -1,0 +1,66 @@
+# The Buddies — agent instructions
+
+This file is the **loader** (same pattern as Peopleboards `AGENTS.md`).  
+**Source of truth for how:** `.cursor/rules/*.mdc` + `.cursor/skills/thebuddies-*/SKILL.md`  
+**Source of truth for what:** `docs/`
+
+Native loaders:
+
+| Tool | Loader |
+|------|--------|
+| Cursor | `.cursor/rules/*.mdc` + `.cursor/skills/` |
+| Codex / AGENTS.md agents | this file |
+
+Agents **must Read the listed rules before the first edit.** If a listed file cannot be read, **stop**.
+
+## Mandatory — read now (always-on)
+
+1. `.cursor/rules/thebuddies.mdc`
+2. `.cursor/rules/thebuddies-rules-strict.mdc`
+3. `.cursor/rules/thebuddies-engineering-standard.mdc`
+4. `.cursor/rules/thebuddies-code-style.mdc`
+5. `.cursor/rules/thebuddies-java21.mdc`
+6. `.cursor/rules/thebuddies-security.mdc`
+7. `.cursor/rules/thebuddies-sast.mdc`
+8. `.cursor/rules/thebuddies-testing.mdc`
+9. `.cursor/rules/thebuddies-docs-sync.mdc`
+10. `.cursor/skills/thebuddies-core/SKILL.md`
+
+## Read when those surfaces are in the change
+
+| Surface | Also read |
+|---------|-----------|
+| UI / Next / CSS | `.cursor/rules/thebuddies-ui-ux.mdc` · `thebuddies-frontend-architecture.mdc` · skill `thebuddies-frontend` |
+| API / Java | skill `thebuddies-backend` · `thebuddies-java21.mdc` · `thebuddies-api-contracts.mdc` |
+| Scaffold / git / Docker | skill `thebuddies-develop` |
+| Before push | `./scripts/git/semgrep-gate.sh` (see `docs/SEMGREP.md`) |
+
+## From Peopleboards — kept vs skipped
+
+| Peopleboards | The Buddies |
+|--------------|-------------|
+| rules-strict | `thebuddies-rules-strict` |
+| engineering-standard | `thebuddies-engineering-standard` |
+| code-style | `thebuddies-code-style` |
+| java21 | `thebuddies-java21` (Spring form) |
+| security + no-hardcoded-authz | `thebuddies-security` |
+| ui-ux / frontend-architecture | `thebuddies-ui-ux` / `thebuddies-frontend-architecture` |
+| **semgrep** | **`thebuddies-sast` + `scripts/git/semgrep-*` + `.semgrep/`** |
+| postman-api | `thebuddies-api-contracts` (springdoc) |
+| *(gap)* | `thebuddies-testing` · `thebuddies-docs-sync` |
+
+**Skipped:** Liferay DXP, Vulcan, Peabo, wire-constants, DEV SPEED TEMP.
+
+## Hard locks
+
+```text
+✅ AuthZ on the API, not only the UI
+✅ Stack locked (see thebuddies.mdc)
+✅ Semgrep gate clean before push (0 findings)
+✅ Never commit resource/ or secrets or semgrep-report.json
+❌ No app code until owner says start development
+```
+
+## Git
+
+Commit only when the user asks. Do not push unless asked. Do not skip hooks unless the user explicitly requests.

@@ -1,0 +1,36 @@
+---
+description: The Buddies UI/UX — Next.js + shadcn; align with product design rules
+globs: "**/*.{tsx,ts,css}"
+alwaysApply: false
+---
+
+# The Buddies UI / UX
+
+Adapted from Peopleboards `peopleboards-ui-ux.mdc` + frontend design rules for The Buddies.
+
+## Align with product
+
+- Brand **The Buddies** is hero-level on marketing surfaces.
+- Reuse shadcn/`components/ui` primitives; keep that folder flat.
+- Prefer clarity: one primary action per view; readable empty states.
+- Study (local, gitignored): `resource/thebuddies-resources/07-ui-ux-references/` — Origin UI, shadcn-admin, cal.com.
+
+## Design hard rules
+
+- One composition in first viewport (not a dashboard dump).
+- Expressive fonts — avoid Inter/Roboto/Arial/system default stacks.
+- Avoid purple SaaS / cream+terracotta / broadsheet clichés.
+- Full-bleed hero when promotional; no cards in hero; no floating promo chips on media.
+- 2–3 intentional motions max (`motion` / react-bits lightly).
+- Maps: **Leaflet + OSM** only.
+
+## New pages
+
+1. Confirm page in `docs/` (or update docs same change).
+2. Wire loading / empty / error / forbidden.
+3. AuthZ twin on API for gated routes.
+4. Mobile + desktop usable.
+
+## Accessibility
+
+- Keyboard focus, labels, contrast matching existing components.

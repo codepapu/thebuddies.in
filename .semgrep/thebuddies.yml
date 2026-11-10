@@ -1,0 +1,121 @@
+# The Buddies Semgrep rules (OSS — no account / token).
+# Run: ./scripts/git/semgrep-gate.sh
+rules:
+  - id: thebuddies.java-system-out
+    languages: [java]
+    severity: WARNING
+    message: Use SLF4J logger, not System.out/err.
+    pattern-either:
+      - pattern: System.out.$METHOD(...)
+      - pattern: System.err.$METHOD(...)
+    paths:
+      include:
+        - "**/apps/api/**/*.java"
+      exclude:
+        - "**/test/**"
+        - "**/*Test.java"
+
+  - id: thebuddies.java-empty-catch
+    languages: [java]
+    severity: WARNING
+    message: Empty catch swallows errors — log or document intentional no-op.
+    pattern: |
+      catch ($TYPE $E) {
+      }
+    paths:
+      include:
+        - "**/apps/api/**/*.java"
+      exclude:
+        - "**/test/**"
+
+  - id: thebuddies.java-sql-string-concat
+    languages: [java]
+    severity: ERROR
+    message: Do not build SQL with string concatenation — use parameterized queries / JPA.
+    pattern-either:
+      - pattern: '"SELECT " + ...'
+      - pattern: '"select " + ...'
+      - pattern: '"INSERT " + ...'
+      - pattern: '"UPDATE " + ...'
+      - pattern: '"DELETE " + ...'
+      - pattern: String.format("SELECT %s", ...)
+    paths:
+      include:
+        - "**/apps/api/**/*.java"
+      exclude:
+        - "**/test/**"
+        - "**/db/migration/**"
+
+  - id: thebuddies.java-hardcoded-secret-assign
+    languages: [java]
+    severity: ERROR
+    message: Hardcoded secret-like assignment — use env / Spring config.
+    patterns:
+      - pattern-either:
+          - pattern: $X = "password"
+          - pattern: $X = "secret"
+          - pattern: $X = "api_key"
+          - pattern: $X = "apikey"
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*(password|secret|apikey|api_key|token|otp).*
+    paths:
+      include:
+        - "**/apps/api/**/*.java"
+      exclude:
+        - "**/test/**"
+
+  - id: thebuddies.ts-dangerously-set-inner-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: dangerouslySetInnerHTML needs sanitization — avoid unless justified.
+    pattern: |
+      { dangerouslySetInnerHTML: ... }
+    paths:
+      include:
+        - "**/apps/web/**/*.{ts,tsx,js,jsx}"
+
+  - id: thebuddies.ts-eval
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Do not use eval / new Function in product code.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+    paths:
+      include:
+        - "**/apps/web/**/*.{ts,tsx,js,jsx}"
+      exclude:
+        - "**/node_modules/**"
+
+  - id: thebuddies.ts-sms-otp-vendor
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: SMS/call OTP vendors are banned in v1 (email/Google/Telegram only).
+    patterns:
+      - pattern-either:
+          - pattern: '"twilio"'
+          - pattern: '"msg91"'
+          - pattern: '"vonage"'
+          - pattern: '"nexmo"'
+          - pattern: twilio
+          - pattern: msg91
+    paths:
+      include:
+        - "**/apps/web/**/*.{ts,tsx}"
+        - "**/apps/api/**/*.{java,ts}"
+
+  - id: thebuddies.ts-google-maps-key
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Google Maps / Mapbox paid keys banned in v1 — use OSM + Leaflet.
+    patterns:
+      - pattern-either:
+          - pattern: '"AIza"'
+          - pattern: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+          - pattern: process.env.GOOGLE_MAPS_API_KEY
+          - pattern: process.env.NEXT_PUBLIC_MAPBOX_TOKEN
+          - pattern: mapboxgl
+    paths:
+      include:
+        - "**/apps/web/**/*.{ts,tsx}"

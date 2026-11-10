@@ -1,0 +1,22 @@
+---
+description: Keep docs/ in sync when product or stack behaviour changes
+alwaysApply: true
+---
+
+# The Buddies docs sync
+
+## Same task (or before push)
+
+| You change… | Also update… |
+|-------------|--------------|
+| Subscription / Nearby / pricing | `docs/APPROVAL-AND-PRICING.md` |
+| Stack / integrations | `docs/TECH-STACK.md` |
+| New product capability | `docs/README.md` + `MASTER-CHECKLIST.md` |
+| Gap fill | `docs/GAPS-AND-MISSING.md` |
+| Agent rules / SAST | `AGENTS.md` + `docs/PEOPLEBOARDS-SKILLS-MAP.md` / `docs/SEMGREP.md` |
+
+Small bugfixes may defer docs to end of slice, but **before push/merge**.
+
+## Freeze
+
+Do not invent product behaviour only in code — update `docs/` first when scope is new.

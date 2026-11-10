@@ -1,10 +1,11 @@
-# Full feature inventory — FRND + RentAFriend + our rental layer
+# The Buddies — Full feature inventory (FRND + RentAFriend + rental)
 
+**Brand:** **The Buddies** · **`thebuddies.in`**  
 **Status:** understanding / plan only — **DO NOT CODE** until owner says start.  
 **Sources:** [frnd.app](https://frnd.app/), [frnd.app/about](https://frnd.app/about), [frnd.app/packages](https://frnd.app/packages), [frnd.app/payment-policy](https://frnd.app/payment-policy), Play Store listing, [rentafriend.rent](https://rentafriend.rent/), plus RentAFriend.com membership model (global reference).  
 **Our hard locks (unchanged):** 18+ · platonic only · India-law-first · login = Email OTP + Google + optional Telegram only (no SMS/call verify) · ₹0 build until funded.
 
-This file lists **every capability to adapt**, without dropping points. Product name TBD (Saath / DostHour / etc.).
+This file lists **every capability to adapt**, without dropping points.
 
 ---
 
@@ -154,7 +155,7 @@ User can **seek company online (FRND-style)** and/or **book a rental companion f
 34. In-platform messaging for members  
 35. Clear “not a dating site” rule  
 
-**Our rename rule:** never market “rental boyfriend jobs” as sexual; use **Companion / Saathi / Activity partner**. Keep rental **booking mechanics**, drop illegal/intimate framing.
+**Our rename rule:** never market “rental boyfriend jobs” as sexual; use **The Buddies** + companion / buddy / activity partner. Keep rental **booking mechanics**, drop illegal/intimate framing.
 
 ---
 
