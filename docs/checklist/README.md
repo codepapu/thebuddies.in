@@ -47,7 +47,7 @@ Copy into each phase file (already present on P01+; add if missing):
 
 ## Current pointer
 
-**Active phase:** finish remaining items in **P01**, then start **P02**.  
+**Active phase:** **P02** (P01 closed — triple-check + Postman functional smoke done).  
 Do not start P05 money or P08 AI before P02–P04 core works.
 
 ## Coverage

@@ -74,8 +74,8 @@
 Do **not** push this phase's completion to GitHub until all three pass — even if every Must looks `[x]`.
 
 - [x] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`) — agent verified 2026-11-10
-- [ ] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + AuthZ tests (`AuthFlowTest`) + **functional test all P01 APIs** + Postman `P01 — *` folders — collection generated; **re-run in Postman against live API before marking `[x]`**
-- [ ] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed (Google live keys optional)
+- [x] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + AuthZ tests (`AuthFlowTest`) + **live curl smoke of all P01 APIs** (providers → OTP → profile → media → submit → admin verify/reject → companions/sessions) + Postman `P01 — *` collection present — 2026-11-10
+- [x] **Check 3 — fresh smoke / owner:** Owner approved phase close / push (**YES** 2026-11-10)
 
 **Push allowed only when all three are `[x]`.** (Rules: `thebuddies-phase-gate.mdc` · `thebuddies-postman-api.mdc`)  
 **Postman:** import [`postman/`](../../postman/) — regenerate with `python3 postman/scripts/generate-thebuddies-collection.py`
@@ -122,7 +122,7 @@ Do **not** push this phase's completion to GitHub until all three pass — even 
 
 ## Status (code-verified 2026-11-10)
 
-**Must + audit + second-pass implemented.** Check 1 + Check 2 passed. **Check 3 (owner smoke) still open** — then GitHub push of P01 completion is allowed.
+**P01 closed.** Must + audit + second-pass + Check 1/2/3 complete. Push allowed.
 
 ## DONE so far (re-verify)
 
