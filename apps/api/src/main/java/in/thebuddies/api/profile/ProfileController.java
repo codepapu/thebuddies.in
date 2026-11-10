@@ -60,7 +60,10 @@ public class ProfileController {
 		@Size(max = 512) String portfolioUrl,
 		Boolean termsAccepted,
 		Boolean consentMarketing,
-		Boolean consentVibe) {
+		Boolean consentVibe,
+		@Size(max = 250) String languages,
+		Boolean lastSeenVisible,
+		@Size(max = 250) String autoReplyMessage) {
 	}
 
 	public record VibeRequest(
@@ -103,7 +106,10 @@ public class ProfileController {
 			body.portfolioUrl(),
 			body.termsAccepted(),
 			body.consentMarketing(),
-			body.consentVibe());
+			body.consentVibe(),
+			body.languages(),
+			body.lastSeenVisible(),
+			body.autoReplyMessage());
 		return profiles.toView(profiles.updateProfile(id, cmd));
 	}
 
@@ -123,7 +129,8 @@ public class ProfileController {
 		if (Boolean.TRUE.equals(body.consentVibe())) {
 			profiles.updateProfile(id, new ProfileUpdateCommand(
 				null, null, null, null, null, null, null, null, null,
-				null, null, null, null, null, null, null, null, null, true));
+				null, null, null, null, null, null, null, null, null, true,
+				null, null, null));
 		}
 		return profiles.toView(profiles.saveVibe(
 			id,

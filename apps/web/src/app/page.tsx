@@ -26,6 +26,12 @@ export default async function HomePage() {
               Log in with email
             </a>
             <a
+              href="/companions"
+              className="inline-flex items-center justify-center border border-[var(--line)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
+            >
+              Browse companions
+            </a>
+            <a
               href="#nearby"
               className="inline-flex items-center justify-center border border-[var(--line)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
             >

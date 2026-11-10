@@ -282,6 +282,179 @@ if (arr.length) { pm.environment.set("pendingUserId", arr[0].id); }
         ),
     ]
 
+    p02_discovery = [
+        req(
+            "Companions filtered",
+            "GET",
+            "/api/v1/companions?city=Bengaluru&activity=GYM&language=hi",
+            tests=STATUS_OK
+            + """
+var arr = pm.response.json();
+if (arr.length) { pm.environment.set("companionId", arr[0].id); }
+""",
+        ),
+        req(
+            "Companion detail",
+            "GET",
+            "/api/v1/companions/{{companionId}}",
+            tests=STATUS_OK,
+        ),
+        req("Icebreakers", "GET", "/api/v1/icebreakers", tests=STATUS_OK),
+        req(
+            "Favorite companion",
+            "POST",
+            "/api/v1/favorites/{{companionId}}",
+            tests=STATUS_OK,
+        ),
+    ]
+
+    p02_booking = [
+        req(
+            "Create booking request",
+            "POST",
+            "/api/v1/bookings",
+            body={
+                "companionId": "{{companionId}}",
+                "activity": "GYM",
+                "startsAt": "{{bookingStartsAt}}",
+                "durationHours": 1,
+                "mode": "ONLINE",
+                "platonicAck": True,
+                "whoPays": "EACH_OWN",
+                "notes": "Postman smoke",
+            },
+            description="Set bookingStartsAt ISO future time; platonicAck required",
+            tests=STATUS_OK
+            + """
+var j = pm.response.json();
+pm.environment.set("bookingId", j.id);
+pm.test("pending", function () { pm.expect(j.status).to.eql("PENDING"); });
+""",
+        ),
+        req("List bookings", "GET", "/api/v1/bookings", tests=STATUS_OK),
+        req(
+            "Get booking",
+            "GET",
+            "/api/v1/bookings/{{bookingId}}",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Accept booking (as companion)",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/accept",
+            description="Switch accessToken to companion JWT first",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Decline booking (alt flow)",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/decline",
+            description="Use on a separate PENDING booking; returns alternates",
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+        ),
+        req(
+            "Propose reschedule",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/reschedule",
+            body={"startsAt": "{{bookingStartsAt}}", "rainCheck": False},
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+        ),
+        req(
+            "Start session",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/start",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Propose overtime",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/overtime",
+            body={"minutes": 30},
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+        ),
+        req(
+            "Complete session",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/complete",
+            tests=STATUS_OK,
+        ),
+        req(
+            "End early",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/end-early",
+            body={"reason": "Safety — ending early"},
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+        ),
+        req(
+            "Cancel with reason",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/cancel",
+            body={"reason": "Changed plans", "safety": False},
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+        ),
+        req(
+            "No-show",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/no-show",
+            body={"against": "COMPANION"},
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+        ),
+    ]
+
+    p02_chat = [
+        req(
+            "Send chat message",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/messages",
+            body={"body": "Hi buddy — gym at 7?"},
+            description="Only after ACCEPTED/IN_PROGRESS; stranger gets 403",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Chat history",
+            "GET",
+            "/api/v1/bookings/{{bookingId}}/messages",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Leak soft-warn",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/messages",
+            body={"body": "Call me on 9876543210 via WhatsApp"},
+            description="Phone masked; leakWarned true",
+            tests=STATUS_OK
+            + """
+var j = pm.response.json();
+pm.test("leak warned", function () { pm.expect(j.leakWarned).to.eql(true); });
+""",
+        ),
+        req(
+            "Block user",
+            "POST",
+            "/api/v1/blocks",
+            body={"userId": "{{companionId}}"},
+            tests=STATUS_OK,
+        ),
+        req(
+            "Report from chat",
+            "POST",
+            "/api/v1/reports",
+            body={
+                "bookingId": "{{bookingId}}",
+                "reason": "OTHER",
+                "details": "Postman report smoke",
+            },
+            tests=STATUS_OK,
+        ),
+        req("Notifications", "GET", "/api/v1/notifications", tests=STATUS_OK),
+        req(
+            "Presence heartbeat",
+            "POST",
+            "/api/v1/me/presence",
+            tests=STATUS_OK,
+        ),
+    ]
+
     return {
         "info": {
             "name": "The Buddies REST Flows",
@@ -313,6 +486,21 @@ if (arr.length) { pm.environment.set("pendingUserId", arr[0].id); }
                 "P01 — Discovery",
                 p01_discovery,
                 "Verified companions only (prep for Nearby).",
+            ),
+            folder(
+                "P02 — Discovery",
+                p02_discovery,
+                "Filtered companions, detail, icebreakers, favorites.",
+            ),
+            folder(
+                "P02 — Booking",
+                p02_booking,
+                "Request → accept → start/complete/cancel. Credits stub, platonic ack.",
+            ),
+            folder(
+                "P02 — Chat",
+                p02_chat,
+                "Participant-only messages, leak soft-warn, reports, notifications.",
             ),
         ],
         "variable": [

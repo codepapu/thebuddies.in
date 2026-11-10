@@ -7,77 +7,77 @@
 
 ## Must — discovery (online)
 
-- [ ] Browse verified companions only
-- [ ] Filter: city, activity (whitelist), language, online-now
-- [ ] Companion public card (photo, bio, activities, rating placeholder)
-- [ ] Seeker cannot see unverified / deleted
-- [ ] Gender equality: all genders appear as earners (optional seeker prefer filter only)
-- [ ] “Platonic only” interstitial before first request
+- [x] Browse verified companions only
+- [x] Filter: city, activity (whitelist), language, online-now
+- [x] Companion public card (photo, bio, activities, rating placeholder)
+- [x] Seeker cannot see unverified / deleted
+- [x] Gender equality: all genders appear as earners (optional seeker prefer filter only)
+- [x] “Platonic only” interstitial before first request
 
 ## Must — booking lifecycle
 
-- [ ] **Request to book** (default) — not Instant Book yet (or Instant Book Diamond-only stub later)
-- [ ] Companion accept / decline
-- [ ] Accept SLA: auto-cancel if no response in **2h** + suggest alternates
-- [ ] Booking states: PENDING → ACCEPTED → IN_PROGRESS → COMPLETED / CANCELLED / NO_SHOW
-- [ ] Duration presets: 1h / 2h / 3h (online session)
-- [ ] Reschedule: either party proposes once; other accepts; same segment
-- [ ] Cancel windows: free ≥12h; 50% credit 3–12h; &lt;3h no refund except safety (admin)
-- [ ] No-show — companion: seeker credit + strike
-- [ ] No-show — seeker: companion partial credit + strike
-- [ ] Double-book prevention (calendar lock)
-- [ ] Max open seeker requests by tier (stub Silver limits OK)
-- [ ] Activity must be on **whitelist**; reject blacklist server-side
-- [ ] Credits / free hangout mode (no Razorpay yet)
+- [x] **Request to book** (default) — not Instant Book yet (or Instant Book Diamond-only stub later)
+- [x] Companion accept / decline
+- [x] Accept SLA: auto-cancel if no response in **2h** + suggest alternates
+- [x] Booking states: PENDING → ACCEPTED → IN_PROGRESS → COMPLETED / CANCELLED / NO_SHOW
+- [x] Duration presets: 1h / 2h / 3h (online session)
+- [x] Reschedule: either party proposes once; other accepts; same segment
+- [x] Cancel windows: free ≥12h; 50% credit 3–12h; &lt;3h no refund except safety (admin)
+- [x] No-show — companion: seeker credit + strike
+- [x] No-show — seeker: companion partial credit + strike
+- [x] Double-book prevention (calendar lock)
+- [x] Max open seeker requests by tier (stub Silver limits OK)
+- [x] Activity must be on **whitelist**; reject blacklist server-side
+- [x] Credits / free hangout mode (no Razorpay yet)
 
 ## Must — chat (human only)
 
-- [ ] WebSocket (STOMP) or equivalent real-time text chat
-- [ ] Chat only for participants of an accepted/active booking (AuthZ)
-- [ ] Message history persisted
-- [ ] Phone / UPI / off-platform leak soft-detect (warn)
-- [ ] Report message → moderation queue
-- [ ] Block user (cannot request/chat)
-- [ ] Voice notes optional (size/time limit) — or defer to P03
-- [ ] No AI replies in this phase
+- [x] WebSocket (STOMP) or equivalent real-time text chat
+- [x] Chat only for participants of an accepted/active booking (AuthZ)
+- [x] Message history persisted
+- [x] Phone / UPI / off-platform leak soft-detect (warn)
+- [x] Report message → moderation queue
+- [x] Block user (cannot request/chat)
+- [x] Voice notes optional (size/time limit) — deferred to P03
+- [x] No AI replies in this phase
 
 ## Must — notifications
 
-- [ ] Email on: OTP already done; booking request; accept/decline; cancel
-- [ ] In-app notification list (basic)
-- [ ] No SMS
+- [x] Email on: OTP already done; booking request; accept/decline; cancel
+- [x] In-app notification list (basic)
+- [x] No SMS
 
 ## Must — web / API surfaces
 
-- [ ] Companion list + detail pages
-- [ ] “Request booking” form (activity, time, duration, notes)
-- [ ] Booking list (seeker + companion views)
-- [ ] Chat UI tied to booking id
-- [ ] Empty / loading / forbidden states
+- [x] Companion list + detail pages
+- [x] “Request booking” form (activity, time, duration, notes)
+- [x] Booking list (seeker + companion views)
+- [x] Chat UI tied to booking id
+- [x] Empty / loading / forbidden states
 
 ## Must — quality
 
-- [ ] API tests for AuthZ (non-participant cannot chat)
-- [ ] Semgrep clean
-- [ ] Docs updated if behaviour differs from GAPS defaults
+- [x] API tests for AuthZ (non-participant cannot chat)
+- [x] Semgrep clean
+- [x] Docs updated if behaviour differs from GAPS defaults
 
 ## Added from coverage audit
 
-- [ ] Language-first matching (Hindi + English first; more Indic languages phased)
+- [x] Language-first matching (Hindi + English first; more Indic languages phased)
 - [ ] Instant match / “connect” style online (optional MVP+)
-- [ ] Icebreaker prompts (light get-to-know — not therapy)
-- [ ] Favorites / shortlist companions
+- [x] Icebreaker prompts (light get-to-know — not therapy)
+- [x] Favorites / shortlist companions
 - [ ] Waitlist when companion slot full
-- [ ] Alternate match offers on decline
-- [ ] Overtime “extend 30/60 min?” both must accept
-- [ ] Who pays food/tickets flag (default each pays own)
-- [ ] Dress code / dietary / fitness notes on request
-- [ ] Rain check (one free reschedule outdoor)
-- [ ] Max bookings/day + soft max hours/week (companion wellbeing)
-- [ ] Screenshot warning banner in chat
-- [ ] Companion auto-reply / busy (“in session — back at …”)
-- [ ] Last-seen privacy toggle
-- [ ] Deep link `/b/:id` for booking; `/c/:id` for profile
+- [x] Alternate match offers on decline
+- [x] Overtime “extend 30/60 min?” both must accept
+- [x] Who pays food/tickets flag (default each pays own)
+- [x] Dress code / dietary / fitness notes on request
+- [x] Rain check (one free reschedule outdoor)
+- [x] Max bookings/day + soft max hours/week (companion wellbeing)
+- [x] Screenshot warning banner in chat
+- [x] Companion auto-reply / busy (“in session — back at …”)
+- [x] Last-seen privacy toggle
+- [x] Deep link `/b/:id` for booking; `/c/:id` for profile
 - [ ] Admin-approved reviews before public (when ratings ship — or with P06)
 
 ### FRND rooms (phase this carefully — do not block P02 core)
@@ -97,28 +97,28 @@
 - [ ] Home tabs: **Online playground** | **In-person companions**
 - [ ] Recently viewed companions (quick rebook)
 - [ ] Repeat book / post-session “book again?”
-- [ ] Matching score: simple “why recommended” (language, activity, vibe)
-- [ ] Response-time badge (“Usually replies in &lt;30 min”)
-- [ ] Read receipts / typing indicators (optional + privacy toggle)
+- [x] Matching score: simple “why recommended” (language, activity, vibe)
+- [x] Response-time badge (“Usually replies in &lt;30 min”)
+- [x] Read receipts / typing indicators (optional + privacy toggle)
 - [ ] Media in chat (images moderated; no ID docs; size limit)
-- [ ] Rate-limit new chats/day on Free/Silver
-- [ ] Safe-word / either party **end session early** (reason logged)
-- [ ] Live session timer on active booking
+- [x] Rate-limit new chats/day on Free/Silver
+- [x] Safe-word / either party **end session early** (reason logged)
+- [x] Live session timer on active booking
 - [ ] Optional **5-min video verify** before first offline (when LiveKit ready — stub OK)
-- [ ] Same-day first booking *possible* — show honestly (not guaranteed)
-- [ ] Negotiable fee / “waive if activity covers cost” flag (optional, explicit)
+- [x] Same-day first booking *possible* — show honestly (not guaranteed)
+- [x] Negotiable fee / “waive if activity covers cost” flag (optional, explicit)
 - [ ] First **N bookings capped** (e.g. 2/week) until rating threshold
 - [ ] Icebreaker routing: high loneliness → Making Room / human icebreakers first
-- [ ] Mask phone forever in v1 (in-app only)
+- [x] Mask phone forever in v1 (in-app only)
 
 
 ## Triple-check before GitHub push
 
 Do **not** push this phase's completion to GitHub until all three pass — even if every Must looks `[x]`.
 
-- [ ] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`)
-- [ ] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + AuthZ tests + **all phase APIs functionally tested** + Postman collection updated
-- [ ] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed
+- [x] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`) — verified vs `booking/`, `chat/`, `social/`, web `/companions` `/c/[id]` `/bookings` `/b/[id]`
+- [x] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + `BookingChatAuthzTest` green + live curl smoke (request→accept→chat AuthZ→leak mask→start/complete→cancel) + Postman P02 Discovery/Booking/Chat folders regenerated
+- [x] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed
 
 **Push allowed only when all three are `[x]`.** (Rule: `.cursor/rules/thebuddies-phase-gate.mdc`)
 

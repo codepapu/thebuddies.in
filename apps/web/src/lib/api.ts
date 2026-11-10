@@ -281,3 +281,145 @@ export async function adminExtend(token: string, id: string) {
   }
   return res.json() as Promise<MeProfile>;
 }
+
+export type CompanionCard = {
+  id: string;
+  displayName: string;
+  city: string;
+  activities: string;
+  bio?: string;
+  languages?: string;
+  onlineNow?: boolean;
+  whyRecommended?: string;
+  responseTimeBadge?: string;
+  sameDayHonestCopy?: string;
+};
+
+export type Booking = {
+  id: string;
+  seekerId: string;
+  companionId: string;
+  activity: string;
+  status: string;
+  startsAt: string;
+  endsAt: string;
+  durationHours: number;
+  sameDayHonest?: boolean;
+};
+
+async function authJson(token: string, path: string, init?: RequestInit) {
+  const res = await fetch(`${API_URL}${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      ...(init?.body instanceof FormData
+        ? {}
+        : { "Content-Type": "application/json" }),
+      ...(init?.headers || {}),
+    },
+  });
+  if (!res.ok) {
+    await parseError(res);
+  }
+  if (res.status === 204) {
+    return null;
+  }
+  return res.json();
+}
+
+export async function fetchCompanions(
+  token: string,
+  q: { city?: string; activity?: string; language?: string; onlineNow?: boolean },
+) {
+  const params = new URLSearchParams();
+  if (q.city) params.set("city", q.city);
+  if (q.activity) params.set("activity", q.activity);
+  if (q.language) params.set("language", q.language);
+  if (q.onlineNow) params.set("onlineNow", "true");
+  const qs = params.toString();
+  return authJson(token, `/api/v1/companions${qs ? `?${qs}` : ""}`) as Promise<
+    CompanionCard[]
+  >;
+}
+
+export async function fetchCompanion(token: string, id: string) {
+  return authJson(token, `/api/v1/companions/${id}`) as Promise<CompanionCard>;
+}
+
+export async function createBooking(
+  token: string,
+  body: Record<string, unknown>,
+) {
+  return authJson(token, "/api/v1/bookings", {
+    method: "POST",
+    body: JSON.stringify(body),
+  }) as Promise<Booking>;
+}
+
+export async function fetchBookings(token: string) {
+  return authJson(token, "/api/v1/bookings") as Promise<Booking[]>;
+}
+
+export async function fetchBooking(token: string, id: string) {
+  return authJson(token, `/api/v1/bookings/${id}`) as Promise<Booking>;
+}
+
+export async function bookingAction(
+  token: string,
+  id: string,
+  action: string,
+  body?: Record<string, unknown>,
+) {
+  return authJson(token, `/api/v1/bookings/${id}/${action}`, {
+    method: "POST",
+    body: body ? JSON.stringify(body) : undefined,
+  }) as Promise<Booking & { alternates?: CompanionCard[] }>;
+}
+
+export async function fetchMessages(token: string, bookingId: string) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/messages`) as Promise<
+    { id: string; body: string; senderId: string; leakWarned: boolean; warning?: string }[]
+  >;
+}
+
+export async function sendMessage(
+  token: string,
+  bookingId: string,
+  body: string,
+) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/messages`, {
+    method: "POST",
+    body: JSON.stringify({ body }),
+  });
+}
+
+export async function fetchIcebreakers(token: string) {
+  return authJson(token, "/api/v1/icebreakers") as Promise<string[]>;
+}
+
+export async function fetchNotifications(token: string) {
+  return authJson(token, "/api/v1/notifications") as Promise<
+    { id: string; title: string; body: string; read: boolean }[]
+  >;
+}
+
+export async function blockUser(token: string, userId: string) {
+  return authJson(token, "/api/v1/blocks", {
+    method: "POST",
+    body: JSON.stringify({ userId }),
+  });
+}
+
+export async function reportUser(
+  token: string,
+  payload: Record<string, unknown>,
+) {
+  return authJson(token, "/api/v1/reports", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function favoriteCompanion(token: string, companionId: string) {
+  return authJson(token, `/api/v1/favorites/${companionId}`, { method: "POST" });
+}

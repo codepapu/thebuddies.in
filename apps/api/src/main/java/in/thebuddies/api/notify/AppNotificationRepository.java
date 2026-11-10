@@ -1,0 +1,14 @@
+package in.thebuddies.api.notify;
+
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+/**
+ * @author code.papu
+ */
+public interface AppNotificationRepository extends JpaRepository<AppNotification, UUID> {
+
+	List<AppNotification> findByUserIdOrderByCreatedAtDesc(UUID userId);
+}

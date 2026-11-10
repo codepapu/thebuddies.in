@@ -91,6 +91,11 @@ public class ProfileService {
 			"face", account.isBadgeFace()));
 		view.put("completenessPercent", completenessPercent(account));
 		view.put("allowedActivities", ActivityWhitelist.all());
+		view.put("languages", nullToEmpty(account.getLanguages()));
+		view.put("onlineNow", account.isOnlineNow());
+		view.put("lastSeenVisible", account.isLastSeenVisible());
+		view.put("creditBalance", account.getCreditBalance());
+		view.put("bookingsCompleted", account.getBookingsCompleted());
 		return view;
 	}
 
@@ -195,6 +200,15 @@ public class ProfileService {
 		}
 		if (cmd.consentVibe() != null) {
 			account.setConsentVibe(cmd.consentVibe());
+		}
+		if (cmd.languages() != null) {
+			account.setLanguages(cmd.languages().trim());
+		}
+		if (cmd.lastSeenVisible() != null) {
+			account.setLastSeenVisible(cmd.lastSeenVisible());
+		}
+		if (cmd.autoReplyMessage() != null) {
+			account.setAutoReplyMessage(cmd.autoReplyMessage().trim());
 		}
 		return users.save(account);
 	}
@@ -510,6 +524,9 @@ public class ProfileService {
 		String portfolioUrl,
 		Boolean termsAccepted,
 		Boolean consentMarketing,
-		Boolean consentVibe) {
+		Boolean consentVibe,
+		String languages,
+		Boolean lastSeenVisible,
+		String autoReplyMessage) {
 	}
 }

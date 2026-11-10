@@ -12,6 +12,9 @@ python3 postman/scripts/generate-thebuddies-collection.py
 | P01 — Profile | P01 | `/me` update, 18+ gate, media, vibe, quiz, submit, sessions |
 | P01 — Admin verify | P01 | pending, verify, reject, extend-24h |
 | P01 — Discovery | P01 | companions VERIFIED-only |
+| P02 — Discovery | P02 | filters, detail, icebreakers, favorites |
+| P02 — Booking | P02 | request / accept / start / complete / cancel |
+| P02 — Chat | P02 | messages AuthZ, report, notifications |
 
 ## Run order (P01)
 

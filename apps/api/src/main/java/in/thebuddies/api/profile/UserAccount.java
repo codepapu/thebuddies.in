@@ -184,6 +184,36 @@ public class UserAccount {
 	@Column(name = "delete_after")
 	private Instant deleteAfter;
 
+	@Column(length = 250)
+	private String languages = "en,hi";
+
+	@Column(name = "online_now", nullable = false)
+	private boolean onlineNow;
+
+	@Column(name = "last_seen_at")
+	private Instant lastSeenAt;
+
+	@Column(name = "last_seen_visible", nullable = false)
+	private boolean lastSeenVisible = true;
+
+	@Column(name = "auto_reply_until")
+	private Instant autoReplyUntil;
+
+	@Column(name = "auto_reply_message", length = 250)
+	private String autoReplyMessage;
+
+	@Column(name = "credit_balance", nullable = false)
+	private int creditBalance = 100;
+
+	@Column(name = "seeker_strikes", nullable = false)
+	private int seekerStrikes;
+
+	@Column(name = "companion_strikes", nullable = false)
+	private int companionStrikes;
+
+	@Column(name = "bookings_completed", nullable = false)
+	private int bookingsCompleted;
+
 	public UUID getId() {
 		return id;
 	}
@@ -594,5 +624,85 @@ public class UserAccount {
 
 	public void setDeleteAfter(Instant deleteAfter) {
 		this.deleteAfter = deleteAfter;
+	}
+
+	public String getLanguages() {
+		return languages;
+	}
+
+	public void setLanguages(String languages) {
+		this.languages = languages;
+	}
+
+	public boolean isOnlineNow() {
+		return onlineNow;
+	}
+
+	public void setOnlineNow(boolean onlineNow) {
+		this.onlineNow = onlineNow;
+	}
+
+	public Instant getLastSeenAt() {
+		return lastSeenAt;
+	}
+
+	public void setLastSeenAt(Instant lastSeenAt) {
+		this.lastSeenAt = lastSeenAt;
+	}
+
+	public boolean isLastSeenVisible() {
+		return lastSeenVisible;
+	}
+
+	public void setLastSeenVisible(boolean lastSeenVisible) {
+		this.lastSeenVisible = lastSeenVisible;
+	}
+
+	public Instant getAutoReplyUntil() {
+		return autoReplyUntil;
+	}
+
+	public void setAutoReplyUntil(Instant autoReplyUntil) {
+		this.autoReplyUntil = autoReplyUntil;
+	}
+
+	public String getAutoReplyMessage() {
+		return autoReplyMessage;
+	}
+
+	public void setAutoReplyMessage(String autoReplyMessage) {
+		this.autoReplyMessage = autoReplyMessage;
+	}
+
+	public int getCreditBalance() {
+		return creditBalance;
+	}
+
+	public void setCreditBalance(int creditBalance) {
+		this.creditBalance = creditBalance;
+	}
+
+	public int getSeekerStrikes() {
+		return seekerStrikes;
+	}
+
+	public void setSeekerStrikes(int seekerStrikes) {
+		this.seekerStrikes = seekerStrikes;
+	}
+
+	public int getCompanionStrikes() {
+		return companionStrikes;
+	}
+
+	public void setCompanionStrikes(int companionStrikes) {
+		this.companionStrikes = companionStrikes;
+	}
+
+	public int getBookingsCompleted() {
+		return bookingsCompleted;
+	}
+
+	public void setBookingsCompleted(int bookingsCompleted) {
+		this.bookingsCompleted = bookingsCompleted;
 	}
 }

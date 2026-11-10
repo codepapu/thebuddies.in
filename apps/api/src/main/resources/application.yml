@@ -41,6 +41,8 @@ app:
     unverified-ttl-hours: 24
     cleanup-interval-ms: 900000
     reminder-interval-ms: 600000
+  booking:
+    sla-interval-ms: 120000
   auth:
     jwt-secret: ${APP_JWT_SECRET:thebuddies-dev-secret-change-me-32b}
     jwt-ttl-seconds: 86400
