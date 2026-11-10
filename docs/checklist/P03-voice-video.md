@@ -1,0 +1,43 @@
+# P03 — Voice / video (LiveKit) + safety controls
+
+**Goal:** Human↔human voice/video on accepted bookings. **No AI talk.**  
+**Exit when:** Both parties can join a LiveKit room; report/block works; recording never silent.
+
+---
+
+## Must — LiveKit
+
+- [ ] LiveKit server in docker-compose (already listed) **running**
+- [ ] API issues room tokens (participant AuthZ = booking members only)
+- [ ] Web join voice room
+- [ ] Web join video room
+- [ ] Mute / camera off controls
+- [ ] Room closes at booking end (+ grace)
+- [ ] Reconnect handling
+- [ ] No Agora / Twilio in v1
+
+## Must — safety on calls
+
+- [ ] Report user from call UI
+- [ ] Block user from call UI
+- [ ] In-call “platonic reminder” banner
+- [ ] Explicit consent if any recording feature ever added (default **off / never**)
+- [ ] Crisis redirect links if self-harm language flagged (Tele-MANAS / iCall) — soft
+
+## Must — booking integration
+
+- [ ] Only ACCEPTED / IN_PROGRESS bookings can create rooms
+- [ ] Companion + seeker both must be Verified
+- [ ] Audit log: who joined / left (no media content stored)
+
+## Must — quality
+
+- [ ] Manual test checklist: 2 browsers join same room
+- [ ] AuthZ test: stranger token rejected
+- [ ] Semgrep clean
+
+## OUT this phase
+
+- [ ] ~~AI video-call talk / AI voice~~ → P08  
+- [ ] ~~Offline GPS share~~ → P04  
+- [ ] ~~Paid minutes billing~~ → P07  

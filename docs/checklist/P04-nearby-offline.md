@@ -1,0 +1,58 @@
+# P04 — Nearby + city pricing + offline public meetups
+
+**Goal:** Approx Nearby discovery; city/S-band prices; safe **public** offline meets + SOS.  
+**Exit when:** Verified companions appear by radius; meetup pin is public venue; SOS works.
+
+---
+
+## Must — maps / Nearby (locked stack)
+
+- [x] OSM + Leaflet (no Google / Delhivery)
+- [ ] Store companion **service-area** lat/long (not home GPS public)
+- [ ] Seeker meetup pin (mall/gym/metro) per booking
+- [ ] Nearby query by subscription radius (Silver 5 / Gold 10 / Platinum 15 / Diamond 25 / Business custom — confirm numbers)
+- [ ] Cluster **approx** pins only
+- [ ] Empty Nearby: expand radius one step + suggest upgrade
+- [ ] Activity nearby (“gym partners near this gym”)
+- [ ] Unverified excluded from Nearby
+- [ ] Privacy: no exact home address on map
+
+## Must — city & price segments
+
+- [ ] City 1 config table
+- [ ] Locality suggestions
+- [ ] S1–S5 INR bands for City 1 (draft OK, locked later)
+- [ ] Companion rate must stay inside unlocked S-bands
+- [ ] UI shows “you earn after fee” placeholder (commission % draft)
+
+## Must — offline meetup safety
+
+- [ ] Default meetup = **public venue** only
+- [ ] Ban private residence as meetup type (server reject)
+- [ ] Check-in / check-out (“I’ve arrived” / “Session ended”)
+- [ ] Optional coarse geo at check-in (public place)
+- [ ] Share-trip / live location **only** during active booking + consent
+- [ ] SOS button → trusted contacts + in-app alert
+- [ ] Night curfew rule (configurable clock) for new offline meets
+- [ ] Buffer time on calendar (e.g. 30 min before/after)
+- [ ] Force majeure / illness cancel paths (per GAPS)
+
+## Must — calendar / availability
+
+- [ ] Weekly availability grid (companion)
+- [ ] Vacation / pause mode (hide from search)
+- [ ] Blackout dates
+- [ ] Timezone IST only
+- [ ] `.ics` download for booking
+
+## Must — quality
+
+- [ ] AuthZ: cannot read another user’s live location except consent window
+- [ ] Semgrep clean
+- [ ] Mobile + desktop map usable
+
+## OUT this phase
+
+- [ ] ~~Full Silver→Business paywall enforcement~~ → P05 (radius may stub)  
+- [ ] ~~UPI escrow~~ → P07  
+- [ ] ~~GraphHopper turn-by-turn~~ later optional  

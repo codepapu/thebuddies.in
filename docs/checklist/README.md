@@ -1,0 +1,32 @@
+# The Buddies — phase checklists
+
+**Rule:** Finish one phase file before starting the next. Do **not** skip checkboxes.  
+**Brand:** The Buddies · `thebuddies.in`  
+**Sources:** `docs/README.md` · `FEATURES-*.md` · `APPROVAL-AND-PRICING.md` · `GAPS-AND-MISSING.md` · `MASTER-CHECKLIST.md`
+
+## How to use
+
+1. Open the **current** phase file only.  
+2. Tick `[x]` only when the item works end-to-end (API + UI + AuthZ where needed).  
+3. Items marked **DONE** are already shipped in repo — re-verify, don’t re-build blindly.  
+4. Items marked **OUT** belong to a later phase — do not implement early.  
+5. When every **Must** box in a phase is `[x]`, move to the next file.
+
+## Phase order (do in sequence)
+
+| # | File | Outcome |
+|---|------|---------|
+| 0 | [`P00-foundation.md`](./P00-foundation.md) | Spec, brand, stack, repo scaffold, Semgrep |
+| 1 | [`P01-auth-profiles.md`](./P01-auth-profiles.md) | Email/Google/Telegram auth, 18+, verify, 24h delete |
+| 2 | [`P02-chat-booking.md`](./P02-chat-booking.md) | Human text chat + request-to-book (online) |
+| 3 | [`P03-voice-video.md`](./P03-voice-video.md) | LiveKit voice/video + report/block |
+| 4 | [`P04-nearby-offline.md`](./P04-nearby-offline.md) | Nearby map, city/S-bands, public meetup + SOS |
+| 5 | [`P05-subscriptions-coins.md`](./P05-subscriptions-coins.md) | Silver→Business entitlements + coins (credits) |
+| 6 | [`P06-trust-legal-ops.md`](./P06-trust-legal-ops.md) | Disputes, ratings, legal pages, admin ops pack |
+| 7 | [`P07-money-sms-kyc.md`](./P07-money-sms-kyc.md) | Razorpay UPI, SMS OTP, DigiLocker (**funded**) |
+| 8 | [`P08-ai-later.md`](./P08-ai-later.md) | Ollama AI chat / AI video talk (**after core**) |
+
+## Current pointer
+
+**Active phase:** finish remaining items in **P01**, then start **P02**.  
+Do not start P05 money or P08 AI before P02–P04 core works.

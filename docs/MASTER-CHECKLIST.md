@@ -4,7 +4,7 @@
 **Status:** plan / understanding only — **DO NOT CODE** until owner says start.  
 **Use:** Final “did we miss anything?” list. If it is not here or in linked docs, add it before build.
 
-**Linked docs:** [Build plan](./README.md) · [Features](./FEATURES-FROM-FRND-AND-RENTAFRIEND.md) · [Approval & pricing](./APPROVAL-AND-PRICING.md) · [Gaps](./GAPS-AND-MISSING.md) · [Domain](./DOMAIN-NAME-IDEAS.md)
+**Linked docs:** [Build plan](./README.md) · [Features](./FEATURES-FROM-FRND-AND-RENTAFRIEND.md) · [Approval & pricing](./APPROVAL-AND-PRICING.md) · [Gaps](./GAPS-AND-MISSING.md) · [Domain](./DOMAIN-NAME-IDEAS.md) · **[Phase checklists](./checklist/)**
 
 ---
 

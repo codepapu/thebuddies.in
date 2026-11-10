@@ -442,6 +442,7 @@ Kill switch: if sexual solicitation reports &gt; threshold → freeze offline, r
 | ARCHITECTURE.md | Target monorepo + modules (pre-code) |
 | NEXT-STEPS.md | What is done / missing / coding sequence |
 | SEMGREP.md | SAST gate before push |
+| **[checklist/](./checklist/)** | **Phase-by-phase must-do checklists (do not skip functions)** |
 
 ---
 

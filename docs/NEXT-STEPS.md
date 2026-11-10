@@ -1,7 +1,9 @@
 # The Buddies — next steps
 
 **Repo:** https://github.com/codepapu/thebuddies.in  
-**Status today:** **P1 auth live** — email OTP (+ JWT), profile submit, admin verify, 24h `deleteAfter`. Google OAuth ready when `APP_GOOGLE_ENABLED=true` + keys. Next = Telegram optional + booking/chat.
+**Status today:** **P1 auth live** — email OTP (+ JWT), profile submit, admin verify, 24h `deleteAfter`. Google OAuth ready when `APP_GOOGLE_ENABLED=true` + keys.  
+
+**Phase checklists (do not miss a function):** [`checklist/`](./checklist/) — finish **P01**, then **P02**.
 
 ---
 

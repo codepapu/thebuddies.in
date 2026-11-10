@@ -1,0 +1,44 @@
+# P08 — AI pack (later — after core works)
+
+**Goal:** Optional AI icebreaker / chat / video-talk via **Ollama** — clearly labeled AI, not therapy.  
+**Do not start** until human chat/calls and bookings are stable (P02–P03+).  
+**Exit when:** AI features are opt-in, labeled, and cannot replace safety/moderation.
+
+---
+
+## Must — principles
+
+- [ ] Every AI surface labeled **“AI — not a human, not a therapist”**
+- [ ] No medical / “cure depression” claims
+- [ ] Human report/block still works
+- [ ] Opt-in only; default off
+- [ ] Ollama (or self-hosted) — no forced paid OpenAI in v1 AI pack
+
+## Must — features
+
+- [ ] Soft icebreaker practice chat
+- [ ] AI chat companion (platonic, SFW)
+- [ ] AI assist on video call (talk coach) — optional
+- [ ] Quiet-hours companion mode
+- [ ] Optional AI assist for moderation (secondary to humans)
+
+## Must — safety
+
+- [ ] Crisis redirect (Tele-MANAS / iCall) on self-harm signals
+- [ ] No sexual/romantic roleplay for hire
+- [ ] Age 18+ still required
+- [ ] Logs redacted; no training on private chats without consent policy
+
+## Must — quality
+
+- [ ] Feature flags per env
+- [ ] Kill switch to disable AI globally
+- [ ] Semgrep clean
+- [ ] Docs updated (P-AI section)
+
+## OUT forever
+
+- [ ] Escort / intimate AI  
+- [ ] Under-18 anything  
+- [ ] Silent call recording  
+- [ ] Cloning FRND / RentAFriend brands  
