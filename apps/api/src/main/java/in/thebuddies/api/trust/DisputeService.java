@@ -17,6 +17,8 @@ import in.thebuddies.api.billing.CoinWalletService;
 import in.thebuddies.api.booking.Booking;
 import in.thebuddies.api.booking.BookingRepository;
 import in.thebuddies.api.notify.NotificationService;
+import in.thebuddies.api.pay.EscrowService;
+import in.thebuddies.api.pay.PaymentService;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -32,6 +34,8 @@ public class DisputeService {
 	private final BookingRepository bookings;
 	private final CoinWalletService coins;
 	private final NotificationService notifications;
+	private final EscrowService escrow;
+	private final PaymentService payments;
 
 	@Transactional
 	public Map<String, Object> open(UUID openerId, UUID bookingId, String reasonCode, String details, String evidenceKey) {
@@ -54,9 +58,10 @@ public class DisputeService {
 		d.setCreditsFrozen(true);
 		d.setCreatedAt(Instant.now());
 		disputes.save(d);
+		escrow.freezeForDispute(bookingId);
 		UUID other = openerId.equals(b.getSeekerId()) ? b.getCompanionId() : b.getSeekerId();
 		notifications.notifyUser(other, "DISPUTE", "Dispute opened",
-			"Peer resolve window ~36h. Credits frozen until resolved.", bookingId);
+			"Peer resolve window ~36h. Credits + escrow frozen until resolved.", bookingId);
 		return view(d);
 	}
 
@@ -78,6 +83,7 @@ public class DisputeService {
 			d.setResolvedAt(Instant.now());
 			disputes.save(d);
 			coins.releaseHold(b.getSeekerId(), b.getId(), "Dispute peer-resolved — credits unfrozen");
+			escrow.unfreezeAfterDispute(b.getId(), true);
 		} else {
 			d.setStatus("ADMIN");
 			disputes.save(d);
@@ -103,6 +109,7 @@ public class DisputeService {
 		if ("FULL".equals(dec) || "PARTIAL".equals(dec)) {
 			coins.credit(b.getSeekerId(), 1, "RELEASE", "Dispute " + dec + " credit", b.getId(), false);
 		}
+		payments.applyDisputeRefund(b.getId(), dec);
 		notifications.notifyUser(b.getSeekerId(), "DISPUTE_RESOLVED", "Dispute resolved: " + dec,
 			note == null ? "" : note, b.getId());
 		notifications.notifyUser(b.getCompanionId(), "DISPUTE_RESOLVED", "Dispute resolved: " + dec,

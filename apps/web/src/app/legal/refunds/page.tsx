@@ -4,27 +4,30 @@ export default function RefundsPage() {
   return (
     <LegalDoc title="Refunds & cancellations">
       <p>
-        Coins live inside the app. Cash refunds over UPI aren’t live yet — that
-        waits on company setup and payouts work. Until then we adjust credits
-        inside The Buddies when a booking or dispute calls for it.
+        Cancel windows below apply to bookings. Coins stay closed-loop inside
+        the app. INR escrow refunds go through Razorpay once the company entity
+        and lawyer/CA gates are open — until then we queue stub refunds and
+        adjust credits when a dispute calls for it.
       </p>
-      <h2>Cancelling</h2>
+      <h2>Cancel windows</h2>
+      <ul>
+        <li>Free cancel ≥ 12 hours before start.</li>
+        <li>50% credit if you cancel 3–12 hours before.</li>
+        <li>
+          No refund under 3 hours, except safety emergencies decided by admin.
+        </li>
+      </ul>
+      <h2>Escrow & disputes</h2>
       <p>
-        Cancel as early as you can. Skipping a meetup without notice can earn a
-        strike. If you’re sick or something outside your control hits, write to
-        support — we look at those case by case.
-      </p>
-      <h2>Disputes</h2>
-      <p>
-        Starting a dispute freezes the related credits. You get a short window
-        to agree with the other person; after that we decide. Outcomes are full
-        credit, partial, none, warning, or ban.
+        Paid sessions hold INR in escrow until both people check out, or for 72
+        hours with no dispute. Opening a dispute freezes payout. Admin outcomes
+        are full, partial, or none — partial/full wire to Razorpay when live.
       </p>
       <h2>Subscriptions</h2>
       <p>
         Upgrades kick in right away. Downgrades wait until the end of your
         current period. If you cancel, you keep what you paid for until that
-        period ends (unless a grace rule says otherwise).
+        period ends.
       </p>
     </LegalDoc>
   );

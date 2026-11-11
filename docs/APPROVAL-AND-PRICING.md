@@ -317,13 +317,14 @@ No companion goes to **Featured** or **S4+** without admin.
 
 ## 7. Money vs ₹0 launch
 
-| Now (₹0) | Later (funded) |
+| Now (stub / ₹0 keys) | Later (funded + company entity) |
 |----------|----------------|
-| Segments + subscriptions exist as **logic + UI** | Real Razorpay for sub + coins |
-| “Prices” = **credits** or display-only INR | Real INR escrow |
-| Admin approval still fully required | Same + DigiLocker |
+| Segments + subscriptions exist as **logic + UI** | Live Razorpay for sub + coins |
+| Closed-loop coins + **stub INR escrow** (P07) | Live UPI/cards + webhook + payouts |
+| DigiLocker / SMS env-gated stubs | DigiLocker + Msg91/DLT when budgeted |
+| Admin approval still fully required | Same |
 
-Do **not** skip approval just because payments are fake credits.
+Do **not** skip approval just because payments are stub credits / stub Razorpay.
 
 ---
 

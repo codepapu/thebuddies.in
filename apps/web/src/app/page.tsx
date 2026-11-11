@@ -43,6 +43,12 @@ export default async function HomePage() {
             >
               Plans & coins
             </a>
+            <a
+              href="/money"
+              className="inline-flex items-center justify-center border border-[var(--line)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
+            >
+              Money & KYC
+            </a>
             <span className="text-sm text-[var(--muted)]">
               API:{" "}
               {health

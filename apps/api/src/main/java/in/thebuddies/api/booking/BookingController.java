@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import in.thebuddies.api.identity.TokenService;
 import in.thebuddies.api.booking.BookingService.CreateCommand;
+import in.thebuddies.api.pay.EarningsPreviewService;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -36,6 +37,7 @@ public class BookingController {
 
 	private final BookingService bookings;
 	private final TokenService tokens;
+	private final EarningsPreviewService earnings;
 
 	public record CreateBody(
 		@NotNull UUID companionId,
@@ -114,7 +116,13 @@ public class BookingController {
 
 	@PostMapping("/{id}/accept")
 	public Map<String, Object> accept(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
-		return bookings.toView(bookings.accept(tokens.requireUserId(jwt), id));
+		Map<String, Object> view = bookings.toView(bookings.accept(tokens.requireUserId(jwt), id));
+		Object amount = view.get("amountPaise");
+		int paise = amount instanceof Number n ? n.intValue() : 0;
+		if (paise >= 100) {
+			view.put("youEarn", earnings.preview(paise, String.valueOf(view.get("whoPays"))));
+		}
+		return view;
 	}
 
 	@PostMapping("/{id}/decline")

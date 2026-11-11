@@ -742,6 +742,86 @@ pm.test("gold", function () { pm.expect(j.tier).to.eql("GOLD"); });
         ),
     ]
 
+    p07_money = [
+        req(
+            "Payment status (public)",
+            "GET",
+            "/api/v1/payments/status",
+            bearer=False,
+            tests=STATUS_OK
+            + """
+pm.test('inr', function () { pm.expect(pm.response.json().currency).to.eql('INR'); });
+""",
+        ),
+        req(
+            "Earnings preview (public)",
+            "GET",
+            "/api/v1/payments/earnings-preview?amountPaise=50000&whoPays=EACH_OWN",
+            bearer=False,
+            tests=STATUS_OK
+            + """
+pm.test('earn', function () { pm.expect(pm.response.json().youEarnPaise).to.be.a('number'); });
+""",
+        ),
+        req("SMS status (public)", "GET", "/api/v1/payments/sms/status", bearer=False, tests=STATUS_OK),
+        req("Payout me", "GET", "/api/v1/payouts/me", tests=STATUS_OK),
+        req(
+            "Payout KYC",
+            "POST",
+            "/api/v1/payouts/me/kyc",
+            body={"pan": "ABCDE1234F", "upi": "buddy@upi", "schedule": "WEEKLY"},
+            tests=STATUS_OK,
+        ),
+        req(
+            "Create booking payment (needs {{bookingId}})",
+            "POST",
+            "/api/v1/payments/booking",
+            body={
+                "bookingId": "{{bookingId}}",
+                "amountPaise": 50000,
+                "idempotencyKey": "postman-{{bookingId}}",
+            },
+            tests="""
+pm.test('pay', function () { pm.expect(pm.response.code).to.be.oneOf([200,400,403,404]); });
+if (pm.response.code === 200) {
+  var j = pm.response.json();
+  pm.collectionVariables.set('paymentIntentId', j.id);
+}
+""",
+        ),
+        req(
+            "Confirm stub payment",
+            "POST",
+            "/api/v1/payments/intents/{{paymentIntentId}}/confirm",
+            body={},
+            tests="pm.test('confirm', function () { pm.expect(pm.response.code).to.be.oneOf([200,400,404]); });",
+        ),
+        req("List invoices", "GET", "/api/v1/payments/invoices", tests=STATUS_OK),
+        req(
+            "DigiLocker stub",
+            "POST",
+            "/api/v1/payments/me/digilocker",
+            body={"ref": "postman-stub"},
+            tests=STATUS_OK,
+        ),
+        req(
+            "INR spend caps",
+            "POST",
+            "/api/v1/payments/me/inr-caps",
+            body={"dailyInrCapPaise": 200000, "weeklyInrCapPaise": 1000000},
+            tests=STATUS_OK,
+        ),
+        req("Payout statement", "GET", "/api/v1/payouts/me/statement", tests=STATUS_OK),
+        req(
+            "Razorpay webhook stub",
+            "POST",
+            "/api/v1/public/payments/razorpay/webhook",
+            bearer=False,
+            body={"event": "payment.failed", "payload": {"payment": {"entity": {"id": "pay_x", "order_id": "order_x"}}}},
+            tests=STATUS_OK,
+        ),
+    ]
+
     return {
         "info": {
             "name": "The Buddies REST Flows",
@@ -808,6 +888,11 @@ pm.test("gold", function () { pm.expect(j.tier).to.eql("GOLD"); });
                 "P06 — Trust / legal / ops",
                 p06_trust,
                 "Public help/status/legal, DPDP export, ratings/disputes, admin moderation + flags.",
+            ),
+            folder(
+                "P07 — Money / SMS / KYC",
+                p07_money,
+                "INR stub/live Razorpay, escrow, payout KYC, DigiLocker stub, optional SMS status.",
             ),
         ],
         "variable": [

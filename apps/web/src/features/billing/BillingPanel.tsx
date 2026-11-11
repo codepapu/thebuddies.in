@@ -63,11 +63,16 @@ export function BillingPanel() {
           Plans & coins
         </h1>
         <p className="mt-2 text-[var(--muted)]">
-          Silver→Business entitlements · closed-loop coins (not cash) · Razorpay in P07
+          Silver→Business entitlements · closed-loop coins (not cash)
         </p>
-        <Link href="/me" className="mt-2 inline-block text-sm underline">
-          Back to profile
-        </Link>
+        <div className="mt-2 flex flex-wrap gap-4 text-sm">
+          <Link href="/money" className="underline">
+            Money & KYC (INR)
+          </Link>
+          <Link href="/me" className="underline">
+            Back to profile
+          </Link>
+        </div>
       </div>
 
       {error ? <p className="text-sm text-red-300">{error}</p> : null}

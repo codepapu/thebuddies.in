@@ -32,7 +32,7 @@
 | **Run locally** | **Docker Compose** | Postgres + Redis + MinIO + LiveKit + API |
 | **Mobile later** | **Expo** (React Native) | In your mobile bookmarks; reuse API |
 | **AI later** | **Ollama** | Local LLMs; AI chat/video talk deferred |
-| **Pay later** | **Razorpay** | UPI when you have money |
+| **Pay (P07)** | **Razorpay** (env-gated) | Stub default; live UPI/cards when `APP_RAZORPAY_ENABLED` + company entity |
 | **Automations later** | **n8n** (self-hosted) | From self-hosted-oss bookmarks |
 
 ### Optional fast path (also in your bookmarks)
@@ -112,5 +112,5 @@ Your bookmarks: `resource/README.md/spring-boot/` · `spring/` · `microservices
 **API = Spring Boot only** (not NestJS)  
 **Maps = OpenStreetMap + Leaflet only** (locked — no Google / Delhivery / paid Mapbox in v1)  
 **Nearby = Postgres lat/long + radius by subscription tier** (not full routing)  
-**AI = later (Ollama)** · **Payments = later (Razorpay)** · **SMS OTP = never in v1**  
+**AI = later (Ollama / P08)** · **Payments = P07 stub (Razorpay live when funded)** · **SMS OTP = optional add-on (email/Google/Telegram stay)**  
 **Maps later (optional):** GraphHopper (Java) if self-hosted directions are ever needed

@@ -87,6 +87,11 @@ public class BookingService {
 		m.put("meetupLng", b.getMeetupLng());
 		m.put("checkInAt", b.getCheckInAt() == null ? "" : b.getCheckInAt().toString());
 		m.put("checkOutAt", b.getCheckOutAt() == null ? "" : b.getCheckOutAt().toString());
+		m.put("seekerCheckoutAt", b.getSeekerCheckoutAt() == null ? "" : b.getSeekerCheckoutAt().toString());
+		m.put("companionCheckoutAt", b.getCompanionCheckoutAt() == null ? "" : b.getCompanionCheckoutAt().toString());
+		m.put("amountPaise", b.getAmountPaise() == null ? 0 : b.getAmountPaise());
+		m.put("currency", b.getCurrency() == null ? "INR" : b.getCurrency());
+		m.put("paymentRequired", b.isPaymentRequired());
 		m.put("shareTripConsent", b.isShareTripConsent());
 		m.put("firstMeet", b.isFirstMeet());
 		m.put("bufferMinutes", b.getBufferMinutes());

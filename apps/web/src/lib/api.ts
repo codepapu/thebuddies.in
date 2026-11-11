@@ -618,6 +618,97 @@ export async function postEarningsCalc(
   }) as Promise<Record<string, unknown>>;
 }
 
+export async function fetchPaymentStatus() {
+  const res = await fetch(`${API_URL}/api/v1/payments/status`);
+  if (!res.ok) await parseError(res);
+  return res.json() as Promise<Record<string, unknown>>;
+}
+
+export async function fetchEarningsPreview(
+  amountPaise: number,
+  whoPays?: string,
+) {
+  const q = new URLSearchParams({ amountPaise: String(amountPaise) });
+  if (whoPays) q.set("whoPays", whoPays);
+  const res = await fetch(
+    `${API_URL}/api/v1/payments/earnings-preview?${q.toString()}`,
+  );
+  if (!res.ok) await parseError(res);
+  return res.json() as Promise<Record<string, unknown>>;
+}
+
+export async function fetchPayoutMe(token: string) {
+  return authJson(token, "/api/v1/payouts/me") as Promise<
+    Record<string, unknown>
+  >;
+}
+
+export async function submitPayoutKyc(
+  token: string,
+  body: { pan: string; upi: string; ifsc?: string; schedule?: string },
+) {
+  return authJson(token, "/api/v1/payouts/me/kyc", {
+    method: "POST",
+    body: JSON.stringify(body),
+  }) as Promise<Record<string, unknown>>;
+}
+
+export async function requestPayout(token: string) {
+  return authJson(token, "/api/v1/payouts/me/request", {
+    method: "POST",
+  }) as Promise<Record<string, unknown>>;
+}
+
+export async function fetchPayoutStatement(token: string) {
+  return authJson(token, "/api/v1/payouts/me/statement") as Promise<
+    Record<string, unknown>[]
+  >;
+}
+
+export async function createBookingPayment(
+  token: string,
+  body: { bookingId: string; amountPaise: number; idempotencyKey?: string },
+) {
+  return authJson(token, "/api/v1/payments/booking", {
+    method: "POST",
+    body: JSON.stringify(body),
+  }) as Promise<Record<string, unknown>>;
+}
+
+export async function confirmPayment(
+  token: string,
+  intentId: string,
+  body?: { razorpayPaymentId?: string; razorpaySignature?: string },
+) {
+  return authJson(token, `/api/v1/payments/intents/${intentId}/confirm`, {
+    method: "POST",
+    body: JSON.stringify(body ?? {}),
+  }) as Promise<Record<string, unknown>>;
+}
+
+export async function fetchInvoices(token: string) {
+  return authJson(token, "/api/v1/payments/invoices") as Promise<
+    Record<string, unknown>[]
+  >;
+}
+
+export async function markDigilocker(token: string, ref?: string) {
+  return authJson(token, "/api/v1/payments/me/digilocker", {
+    method: "POST",
+    body: JSON.stringify({ ref: ref ?? "stub" }),
+  }) as Promise<Record<string, unknown>>;
+}
+
+export async function setInrCaps(
+  token: string,
+  body: { dailyInrCapPaise?: number | null; weeklyInrCapPaise?: number | null },
+) {
+  return authJson(token, "/api/v1/payments/me/inr-caps", {
+    method: "POST",
+    body: JSON.stringify(body),
+  }) as Promise<Record<string, unknown>>;
+}
+
 export type HelpArticle = {
   slug: string;
   title: string;

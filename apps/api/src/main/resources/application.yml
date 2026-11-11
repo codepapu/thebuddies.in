@@ -69,6 +69,19 @@ app:
       enabled: ${APP_TELEGRAM_ENABLED:false}
       bot-token: ${TELEGRAM_BOT_TOKEN:}
       bot-username: ${TELEGRAM_BOT_USERNAME:}
+  payments:
+    razorpay-enabled: ${APP_RAZORPAY_ENABLED:false}
+    razorpay-key-id: ${RAZORPAY_KEY_ID:}
+    razorpay-key-secret: ${RAZORPAY_KEY_SECRET:}
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    commission-percent: ${APP_COMMISSION_PERCENT:18}
+    min-payout-paise: ${APP_MIN_PAYOUT_PAISE:50000}
+    company-entity-ready: ${APP_COMPANY_ENTITY_READY:false}
+    sms-enabled: ${APP_SMS_ENABLED:false}
+    sms-provider: ${APP_SMS_PROVIDER:NONE}
+    sms-budget-cap-per-day: ${APP_SMS_BUDGET_CAP:0}
+    digilocker-enabled: ${APP_DIGILOCKER_ENABLED:false}
+    job-interval-ms: 120000
 
 ---
 spring:

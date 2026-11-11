@@ -164,4 +164,19 @@ public class Booking {
 
 	@Column(name = "buffer_minutes", nullable = false)
 	private int bufferMinutes = 30;
+
+	@Column(name = "seeker_checkout_at")
+	private Instant seekerCheckoutAt;
+
+	@Column(name = "companion_checkout_at")
+	private Instant companionCheckoutAt;
+
+	@Column(name = "amount_paise")
+	private Integer amountPaise;
+
+	@Column(nullable = false, length = 3)
+	private String currency = "INR";
+
+	@Column(name = "payment_required", nullable = false)
+	private boolean paymentRequired;
 }

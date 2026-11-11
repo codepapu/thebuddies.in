@@ -331,4 +331,49 @@ public class UserAccount {
 
 	@Column(name = "ban_appeal_used", nullable = false)
 	private boolean banAppealUsed;
+
+	@Column(name = "pan_last4", length = 4)
+	private String panLast4;
+
+	@Column(name = "payout_upi", length = 120)
+	private String payoutUpi;
+
+	@Column(name = "payout_account_verified", nullable = false)
+	private boolean payoutAccountVerified;
+
+	@Column(name = "payout_schedule", nullable = false, length = 16)
+	private String payoutSchedule = "WEEKLY";
+
+	@Column(name = "strong_kyc_verified", nullable = false)
+	private boolean strongKycVerified;
+
+	@Column(name = "digilocker_ref", length = 128)
+	private String digilockerRef;
+
+	@Column(name = "phone_e164", length = 20)
+	private String phoneE164;
+
+	@Column(name = "phone_verified", nullable = false)
+	private boolean phoneVerified;
+
+	@Column(name = "inr_spend_today", nullable = false)
+	private int inrSpendToday;
+
+	@Column(name = "inr_spend_week", nullable = false)
+	private int inrSpendWeek;
+
+	@Column(name = "inr_spend_day_key", length = 16)
+	private String inrSpendDayKey;
+
+	@Column(name = "inr_spend_week_key", length = 16)
+	private String inrSpendWeekKey;
+
+	@Column(name = "daily_inr_cap")
+	private Integer dailyInrCap;
+
+	@Column(name = "weekly_inr_cap")
+	private Integer weeklyInrCap;
+
+	@Column(name = "payout_balance_paise", nullable = false)
+	private long payoutBalancePaise;
 }

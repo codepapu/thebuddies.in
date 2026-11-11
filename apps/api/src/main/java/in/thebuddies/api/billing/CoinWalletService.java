@@ -157,7 +157,7 @@ public class CoinWalletService {
 		credit(toUserId, amount, "TIP_EARN", "Tip received (host credits — payout later)", null, false);
 		return Map.of(
 			"status", "stub_ok",
-			"note", "Tips are closed-loop host credits for now — cash payout in P07",
+			"note", "Coin tips stay closed-loop. For INR tips use POST /api/v1/payments/tips",
 			"amount", amount);
 	}
 

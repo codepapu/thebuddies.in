@@ -18,6 +18,7 @@ import in.thebuddies.api.booking.BookingStatus;
 import in.thebuddies.api.identity.OtpMailer;
 import in.thebuddies.api.nearby.GeoMath;
 import in.thebuddies.api.notify.NotificationService;
+import in.thebuddies.api.pay.EscrowService;
 import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
 import lombok.RequiredArgsConstructor;
@@ -37,6 +38,7 @@ public class OfflineSafetyService {
 	private final SosAlertRepository sos;
 	private final NotificationService notifications;
 	private final OtpMailer mailer;
+	private final EscrowService escrow;
 
 	@Transactional
 	public Map<String, Object> checkIn(UUID userId, UUID bookingId, Double lat, Double lng) {
@@ -62,22 +64,41 @@ public class OfflineSafetyService {
 	public Map<String, Object> checkOut(UUID userId, UUID bookingId) {
 		Booking b = bookings.requireParticipant(userId, bookingId);
 		requireOffline(b);
-		b.setCheckOutAt(Instant.now());
+		Instant now = Instant.now();
+		if (userId.equals(b.getSeekerId())) {
+			b.setSeekerCheckoutAt(now);
+		}
+		if (userId.equals(b.getCompanionId())) {
+			b.setCompanionCheckoutAt(now);
+		}
+		b.setCheckOutAt(now);
 		b.setLiveLat(null);
 		b.setLiveLng(null);
 		b.setLiveUntil(null);
 		b.setShareTripConsent(false);
-		b.setStatus(BookingStatus.COMPLETED);
-		b.setUpdatedAt(Instant.now());
-		users.findById(b.getSeekerId()).ifPresent(u -> {
-			u.setOfflineSessionsCompleted(u.getOfflineSessionsCompleted() + 1);
-			users.save(u);
-		});
-		users.findById(b.getCompanionId()).ifPresent(u -> {
-			u.setOfflineSessionsCompleted(u.getOfflineSessionsCompleted() + 1);
-			users.save(u);
-		});
-		return bookings.toView(b);
+		b.setUpdatedAt(now);
+		Map<String, Object> view = bookings.toView(b);
+		if (b.getSeekerCheckoutAt() != null && b.getCompanionCheckoutAt() != null) {
+			b.setStatus(BookingStatus.COMPLETED);
+			b.setUpdatedAt(Instant.now());
+			users.findById(b.getSeekerId()).ifPresent(u -> {
+				u.setOfflineSessionsCompleted(u.getOfflineSessionsCompleted() + 1);
+				users.save(u);
+			});
+			users.findById(b.getCompanionId()).ifPresent(u -> {
+				u.setOfflineSessionsCompleted(u.getOfflineSessionsCompleted() + 1);
+				users.save(u);
+			});
+			view = bookings.toView(b);
+			try {
+				view.put("escrow", escrow.tryReleaseAfterDualCheckout(bookingId));
+			} catch (ResponseStatusException ex) {
+				view.put("escrow", Map.of("status", "skipped", "detail", ex.getReason() == null ? "" : ex.getReason()));
+			}
+		} else {
+			view.put("escrow", Map.of("status", "waiting_dual_checkout"));
+		}
+		return view;
 	}
 
 	@Transactional

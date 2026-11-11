@@ -52,6 +52,9 @@ public class SecurityConfig {
 					"/api/v1/health",
 					"/api/v1/auth/**",
 					"/api/v1/public/**",
+					"/api/v1/payments/status",
+					"/api/v1/payments/earnings-preview",
+					"/api/v1/payments/sms/status",
 					"/ws/**",
 					"/oauth2/**",
 					"/login/oauth2/**").permitAll()
