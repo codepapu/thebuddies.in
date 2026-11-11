@@ -244,4 +244,67 @@ public class UserAccount {
 
 	@Column(name = "visitor_mode", nullable = false)
 	private boolean visitorMode;
+
+	@Column(name = "pending_subscription_tier", length = 32)
+	private String pendingSubscriptionTier;
+
+	@Column(name = "subscription_period_end")
+	private Instant subscriptionPeriodEnd;
+
+	@Column(name = "subscription_cancel_at_period_end", nullable = false)
+	private boolean subscriptionCancelAtPeriodEnd;
+
+	@Column(name = "subscription_grace_until")
+	private Instant subscriptionGraceUntil;
+
+	@Column(name = "coin_spend_today", nullable = false)
+	private int coinSpendToday;
+
+	@Column(name = "coin_spend_week", nullable = false)
+	private int coinSpendWeek;
+
+	@Column(name = "coin_spend_day_key", length = 16)
+	private String coinSpendDayKey;
+
+	@Column(name = "coin_spend_week_key", length = 16)
+	private String coinSpendWeekKey;
+
+	@Column(name = "daily_coin_cap")
+	private Integer dailyCoinCap;
+
+	@Column(name = "weekly_coin_cap")
+	private Integer weeklyCoinCap;
+
+	@Column(name = "referred_by_user_id")
+	private UUID referredByUserId;
+
+	@Column(name = "referral_code", length = 32)
+	private String referralCode;
+
+	@Column(name = "referral_rewarded", nullable = false)
+	private boolean referralRewarded;
+
+	@Column(name = "featured_until")
+	private Instant featuredUntil;
+
+	@Column(name = "new_companion_boost_until")
+	private Instant newCompanionBoostUntil;
+
+	@Column(name = "s5_elite_flag", nullable = false)
+	private boolean s5EliteFlag;
+
+	@Column(name = "companion_rating_avg")
+	private Double companionRatingAvg;
+
+	@Column(name = "business_seats")
+	private Integer businessSeats;
+
+	@Column(name = "business_contract_start")
+	private Instant businessContractStart;
+
+	@Column(name = "business_contract_end")
+	private Instant businessContractEnd;
+
+	@Column(name = "business_sla_notes", length = 2000)
+	private String businessSlaNotes;
 }

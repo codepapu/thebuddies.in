@@ -1,53 +1,34 @@
 package in.thebuddies.api.nearby;
 
-import java.util.Locale;
 import java.util.Set;
 
+import in.thebuddies.api.billing.PlanEntitlements;
+
 /**
- * Stub tiers until P05 entitlements — radii locked from APPROVAL-AND-PRICING §3.5.
+ * Nearby radius helper — delegates to {@link PlanEntitlements} (P05).
  *
  * @author code.papu
  */
 public enum SubscriptionTier {
-	SILVER(5, Set.of("S1", "S2")),
-	GOLD(10, Set.of("S1", "S2", "S3")),
-	PLATINUM(15, Set.of("S1", "S2", "S3", "S4")),
-	DIAMOND(25, Set.of("S1", "S2", "S3", "S4", "S5")),
-	BUSINESS(50, Set.of("S1", "S2", "S3", "S4", "S5"));
-
-	private final int radiusKm;
-	private final Set<String> bands;
-
-	SubscriptionTier(int radiusKm, Set<String> bands) {
-		this.radiusKm = radiusKm;
-		this.bands = bands;
-	}
+	SILVER,
+	GOLD,
+	PLATINUM,
+	DIAMOND,
+	BUSINESS;
 
 	public int radiusKm() {
-		return radiusKm;
+		return PlanEntitlements.from(name()).radiusKm();
 	}
 
 	public Set<String> bands() {
-		return bands;
+		return PlanEntitlements.from(name()).bands();
 	}
 
 	public SubscriptionTier next() {
-		return switch (this) {
-			case SILVER -> GOLD;
-			case GOLD -> PLATINUM;
-			case PLATINUM -> DIAMOND;
-			case DIAMOND, BUSINESS -> BUSINESS;
-		};
+		return valueOf(PlanEntitlements.from(name()).next().name());
 	}
 
 	public static SubscriptionTier from(String raw) {
-		if (raw == null || raw.isBlank()) {
-			return SILVER;
-		}
-		try {
-			return SubscriptionTier.valueOf(raw.trim().toUpperCase(Locale.ROOT));
-		} catch (IllegalArgumentException ex) {
-			return SILVER;
-		}
+		return valueOf(PlanEntitlements.from(raw).name());
 	}
 }

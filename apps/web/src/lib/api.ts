@@ -563,3 +563,57 @@ export async function bookingCheckOut(token: string, bookingId: string) {
     method: "POST",
   });
 }
+
+export async function fetchPlans(token: string) {
+  return authJson(token, "/api/v1/billing/plans");
+}
+
+export async function fetchBillingMe(token: string) {
+  return authJson(token, "/api/v1/billing/me");
+}
+
+export async function changePlan(token: string, tier: string) {
+  return authJson(token, "/api/v1/billing/me/change-plan", {
+    method: "POST",
+    body: JSON.stringify({ tier }),
+  });
+}
+
+export async function cancelSubscription(token: string) {
+  return authJson(token, "/api/v1/billing/me/cancel", { method: "POST" });
+}
+
+export async function fetchWallet(token: string) {
+  return authJson(token, "/api/v1/billing/me/wallet");
+}
+
+export async function postBusinessLead(
+  token: string,
+  body: {
+    companyName: string;
+    contactEmail: string;
+    cities?: string;
+    monthlyHours?: number;
+    notes?: string;
+  },
+) {
+  return authJson(token, "/api/v1/billing/business-leads", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function postEarningsCalc(
+  token: string,
+  body: {
+    sessionsPerWeek: number;
+    hoursPerSession: number;
+    hourlyRateInr: number;
+    platformFeePercent: number;
+  },
+) {
+  return authJson(token, "/api/v1/billing/earnings-calculator", {
+    method: "POST",
+    body: JSON.stringify(body),
+  }) as Promise<Record<string, unknown>>;
+}

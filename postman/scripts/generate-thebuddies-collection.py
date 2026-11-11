@@ -604,6 +604,61 @@ pm.collectionVariables.set("nearbyWatchId", j.id);
         ),
     ]
 
+    p05_billing = [
+        req("Plans catalog", "GET", "/api/v1/billing/plans", tests=STATUS_OK),
+        req("My subscription", "GET", "/api/v1/billing/me", tests=STATUS_OK),
+        req(
+            "Upgrade to GOLD",
+            "POST",
+            "/api/v1/billing/me/change-plan",
+            body={"tier": "GOLD"},
+            tests=STATUS_OK
+            + """
+var j = pm.response.json();
+pm.test("gold", function () { pm.expect(j.tier).to.eql("GOLD"); });
+""",
+        ),
+        req("Wallet", "GET", "/api/v1/billing/me/wallet", tests=STATUS_OK),
+        req(
+            "Schedule downgrade to SILVER",
+            "POST",
+            "/api/v1/billing/me/change-plan",
+            body={"tier": "SILVER"},
+            tests=STATUS_OK,
+        ),
+        req(
+            "Business lead",
+            "POST",
+            "/api/v1/billing/business-leads",
+            body={
+                "companyName": "Postman Co",
+                "contactEmail": "biz@example.com",
+                "cities": "Bengaluru",
+                "monthlyHours": 20,
+            },
+            tests=STATUS_OK,
+        ),
+        req(
+            "Earnings calculator",
+            "POST",
+            "/api/v1/billing/earnings-calculator",
+            body={
+                "sessionsPerWeek": 4,
+                "hoursPerSession": 2,
+                "hourlyRateInr": 499,
+                "platformFeePercent": 18,
+            },
+            tests=STATUS_OK,
+        ),
+        req(
+            "Admin grant coins",
+            "POST",
+            "/api/v1/admin/billing/users/{{userId}}/coins",
+            body={"amount": 25, "note": "Postman promo"},
+            tests="pm.test('admin', function () { pm.expect(pm.response.code).to.be.oneOf([200,403]); });",
+        ),
+    ]
+
     return {
         "info": {
             "name": "The Buddies REST Flows",
@@ -660,6 +715,11 @@ pm.collectionVariables.set("nearbyWatchId", j.id);
                 "P04 — Nearby / offline",
                 p04_nearby,
                 "Nearby radius, City1 bands, offline meetup + SOS + live-location AuthZ.",
+            ),
+            folder(
+                "P05 — Subscriptions / coins",
+                p05_billing,
+                "Plans matrix, upgrade/downgrade, wallet ledger, admin grant, Business lead.",
             ),
         ],
         "variable": [

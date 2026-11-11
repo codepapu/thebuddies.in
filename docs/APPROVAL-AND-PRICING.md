@@ -75,7 +75,7 @@ Draft India metro bands (tune per city later). Amounts are **illustrative planni
 | Top consumer | **Diamond** | High spend / VIP feel | Premium companions, instant book |
 | Custom ultra | **Business** | Top rich / custom | Concierge, custom rates, multi-city, dedicated support |
 
-Optional **Free** trial browse (limited) before Silver — or Silver is the paid entry; decide at launch. Draft below treats **Silver = Entry/Standard paid tier**.
+**Launch rule (P05):** Verified users start on **Silver** entry entitlements (browse + limited books). Razorpay paid upgrade later (P07). Business = custom quote lead form only.
 
 ### 3.1 Map: Subscription → price segments (S1–S5)
 

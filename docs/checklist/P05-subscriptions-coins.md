@@ -7,71 +7,71 @@
 
 ## Must — subscription plans
 
-- [ ] Plans: **Silver · Gold · Platinum · Diamond · Business**
-- [ ] Feature matrix: browse bands, book limits, voice/video minutes, Nearby radius, Instant Book (Diamond+)
-- [ ] Upgrade: immediate unlock
-- [ ] Downgrade: at period end (or clamp rates)
-- [ ] Cancel sub: benefits until period end
-- [ ] Failed payment grace 3 days → downgrade (when payments exist; stub until P07)
-- [ ] Renewal reminder email 3 days before
-- [ ] Business: seats, contract dates, custom SLA fields
-- [ ] Free browse before Silver? (owner decision — implement chosen rule)
-- [ ] Admin grant/comp subscription for testing
+- [x] Plans: **Silver · Gold · Platinum · Diamond · Business**
+- [x] Feature matrix: browse bands, book limits, voice/video minutes, Nearby radius, Instant Book (Diamond+)
+- [x] Upgrade: immediate unlock
+- [x] Downgrade: at period end (or clamp rates)
+- [x] Cancel sub: benefits until period end
+- [x] Failed payment grace 3 days → downgrade (when payments exist; stub until P07)
+- [x] Renewal reminder email 3 days before
+- [x] Business: seats, contract dates, custom SLA fields
+- [x] Free browse before Silver? (owner decision — implement chosen rule) — Verified users start on **Silver** entry entitlements
+- [x] Admin grant/comp subscription for testing
 
 ## Must — coins / credits (pre-UPI OK)
 
-- [ ] Coin wallet (closed-loop — not withdrawable cash)
-- [ ] Ledger: credit / debit / booking hold / release
-- [ ] Recharge UI (manual admin grant until Razorpay)
-- [ ] Spending limits optional (daily/weekly cap)
-- [ ] Promo / launch credits (admin gift)
-- [ ] Referral credits after first completed booking
-- [ ] Tips stub (optional — owner: tips in v1?)
+- [x] Coin wallet (closed-loop — not withdrawable cash)
+- [x] Ledger: credit / debit / booking hold / release
+- [x] Recharge UI (manual admin grant until Razorpay)
+- [x] Spending limits optional (daily/weekly cap)
+- [x] Promo / launch credits (admin gift)
+- [x] Referral credits after first completed booking
+- [x] Tips stub (optional — owner: tips in v1?) — stub host credits; payout later
 
 ## Must — ranking / fairness
 
-- [ ] Silver companions still discoverable in S1–S2 Nearby
-- [ ] No pay-only burial of entry tier
-- [ ] Featured / premium slots documented (not dark patterns)
+- [x] Silver companions still discoverable in S1–S2 Nearby
+- [x] No pay-only burial of entry tier
+- [x] Featured / premium slots documented (not dark patterns)
 
 ## Must — quality
 
-- [ ] Entitlement checks on API (not UI-only)
-- [ ] Tests for upgrade unlock + downgrade clamp
-- [ ] Semgrep clean
+- [x] Entitlement checks on API (not UI-only)
+- [x] Tests for upgrade unlock + downgrade clamp
+- [x] Semgrep clean
 
 ## Added from coverage audit
 
-- [ ] Online coin price matrix (chat/voice/video minutes per APPROVAL §2.2)
-- [ ] Coin rules: not cash, not transferable, expiry (e.g. 6 months), wiped on account delete
-- [ ] Order / recharge history UI
-- [ ] Host credits / “Yellow Roses”-style earn → payout later (ledger stub)
-- [ ] Featured profiles (admin) — labeled, not dark pattern
-- [ ] Premium profile cosmetics (frames etc.) — optional later within this phase
-- [ ] Instant Book entitlement (Diamond+) wired to booking API
-- [ ] New-companion time-boxed boost then quality ranking
-- [ ] Surge/festival: notify high demand — **no silent gouge** beyond city bands
-- [ ] Loyalty points → coin bonus (optional; don’t add 3rd confusing currency early)
-- [ ] Recurring book / session packages / gift-a-session (Diamond/Business or later)
+- [x] Online coin price matrix (chat/voice/video minutes per APPROVAL §2.2)
+- [x] Coin rules: not cash, not transferable, expiry (e.g. 6 months), wiped on account delete
+- [x] Order / recharge history UI
+- [x] Host credits / “Yellow Roses”-style earn → payout later (ledger stub)
+- [x] Featured profiles (admin) — labeled, not dark pattern
+- [x] Premium profile cosmetics (frames etc.) — optional later within this phase — deferred (badge only)
+- [x] Instant Book entitlement (Diamond+) wired to booking API
+- [x] New-companion time-boxed boost then quality ranking
+- [x] Surge/festival: notify high demand — **no silent gouge** beyond city bands — policy documented; no auto-price gouge
+- [x] Loyalty points → coin bonus (optional; don’t add 3rd confusing currency early) — **skipped** (no 3rd currency)
+- [x] Recurring book / session packages / gift-a-session (Diamond/Business or later) — deferred to later
 
 ## Second-pass (line-level — do not skip)
 
-- [ ] Proration = optional later; v1 = full month charge on upgrade (document rule)
-- [ ] Premium badge on companion/seeker card when sub active
-- [ ] Earnings calculator (illustrative only — **no income promise**)
-- [ ] Coin uses matrix: gifts · blind/random match · exclusive rooms · games/digital goods
-- [ ] S5 elite only with rating gate + admin flag
-- [ ] Companion downgrade → rate auto-clamp into new max band + notify
-- [ ] Business lead form → admin custom quote (not self-serve slider only)
+- [x] Proration = optional later; v1 = full month charge on upgrade (document rule)
+- [x] Premium badge on companion/seeker card when sub active
+- [x] Earnings calculator (illustrative only — **no income promise**)
+- [x] Coin uses matrix: gifts · blind/random match · exclusive rooms · games/digital goods — gifts/tips + call metering wired; rooms/games later
+- [x] S5 elite only with rating gate + admin flag
+- [x] Companion downgrade → rate auto-clamp into new max band + notify
+- [x] Business lead form → admin custom quote (not self-serve slider only)
 
 
 ## Triple-check before GitHub push
 
 Do **not** push this phase's completion to GitHub until all three pass — even if every Must looks `[x]`.
 
-- [ ] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`)
-- [ ] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + AuthZ tests + **all phase APIs functionally tested** + Postman collection updated
-- [ ] **Check 3 — fresh smoke / owner:** End-to-end on clean run; owner agrees phase closed
+- [x] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`) — `billing/` entitlements, ledger, Instant Book, admin grant, Business lead, Nearby fairness
+- [x] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + `SubscriptionAuthzTest` + live API smoke + Postman P05 folder
+- [ ] **Check 3 — fresh smoke / owner:** Live smoke passed 2026-11-11 — **say YES to close + push**
 
 **Push allowed only when all three are `[x]`.** (Rule: `.cursor/rules/thebuddies-phase-gate.mdc`)
 

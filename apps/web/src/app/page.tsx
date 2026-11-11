@@ -37,6 +37,12 @@ export default async function HomePage() {
             >
               Nearby
             </a>
+            <a
+              href="/billing"
+              className="inline-flex items-center justify-center border border-[var(--line)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
+            >
+              Plans & coins
+            </a>
             <span className="text-sm text-[var(--muted)]">
               API:{" "}
               {health

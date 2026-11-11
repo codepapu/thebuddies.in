@@ -109,6 +109,10 @@ public class ProfileService {
 		view.put("offlineSessionsCompleted", account.getOfflineSessionsCompleted());
 		view.put("visitorMode", account.isVisitorMode());
 		view.put("youEarnPlaceholder", "You earn ~82% after platform fee (draft 18%)");
+		view.put("premiumBadge", !"SILVER".equalsIgnoreCase(account.getSubscriptionTier()));
+		view.put("featuredUntil", account.getFeaturedUntil() == null ? "" : account.getFeaturedUntil().toString());
+		view.put("referralCode", nullToEmpty(account.getReferralCode()));
+		view.put("s5EliteFlag", account.isS5EliteFlag());
 		return view;
 	}
 
@@ -128,6 +132,12 @@ public class ProfileService {
 			"training", account.isBadgeTraining(),
 			"face", account.isBadgeFace()));
 		card.put("status", account.getStatus().name());
+		card.put("subscriptionTier", account.getSubscriptionTier());
+		card.put("premiumBadge", !"SILVER".equalsIgnoreCase(account.getSubscriptionTier()));
+		card.put("featured", account.getFeaturedUntil() != null && account.getFeaturedUntil().isAfter(Instant.now()));
+		card.put("featuredLabel", "Featured");
+		card.put("sBand", nullToEmpty(account.getSBand()));
+		card.put("hourlyRateInr", account.getHourlyRateInr() == null ? 0 : account.getHourlyRateInr());
 		return card;
 	}
 
@@ -257,6 +267,13 @@ public class ProfileService {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
 				"Band " + band + " locked for " + tier.name() + " — upgrade to unlock");
 		}
+		if ("S5".equals(band)) {
+			Double rating = account.getCompanionRatingAvg();
+			if (!account.isS5EliteFlag() || rating == null || rating < 4.5) {
+				throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+					"S5 elite requires admin flag + rating ≥ 4.5");
+			}
+		}
 		var city = cities.findByCodeIgnoreCase("BLR").orElse(null);
 		if (city != null && rate != null) {
 			PriceBand pb = bands.findByCityIdOrderByBandAsc(city.getId()).stream()
@@ -323,6 +340,12 @@ public class ProfileService {
 		account.setBadgeId(account.getIdDocumentKey() != null);
 		account.setBadgeFace(account.getLivenessSelfieKey() != null);
 		account.setBadgeTraining(account.isTrainingQuizPassed());
+		if (account.getReferralCode() == null || account.getReferralCode().isBlank()) {
+			account.setReferralCode("TB" + id.toString().replace("-", "").substring(0, 8).toUpperCase());
+		}
+		if (account.isCompanionEnabled()) {
+			account.setNewCompanionBoostUntil(Instant.now().plus(14, ChronoUnit.DAYS));
+		}
 		return users.save(account);
 	}
 

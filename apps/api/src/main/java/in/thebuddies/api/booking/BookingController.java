@@ -55,7 +55,8 @@ public class BookingController {
 		Double meetupLat,
 		Double meetupLng,
 		@Size(max = 512) String meetupPhotoKey,
-		Integer bufferMinutes) {
+		Integer bufferMinutes,
+		Boolean instantBook) {
 	}
 
 	public record ReasonBody(
@@ -106,7 +107,8 @@ public class BookingController {
 			body.meetupLat(),
 			body.meetupLng(),
 			body.meetupPhotoKey(),
-			body.bufferMinutes()));
+			body.bufferMinutes(),
+			body.instantBook()));
 		return bookings.toView(b);
 	}
 

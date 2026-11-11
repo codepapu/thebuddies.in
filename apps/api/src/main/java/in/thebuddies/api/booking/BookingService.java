@@ -17,6 +17,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import in.thebuddies.api.billing.CoinWalletService;
+import in.thebuddies.api.billing.PlanEntitlements;
 import in.thebuddies.api.catalog.ActivityWhitelist;
 import in.thebuddies.api.nearby.GeoMath;
 import in.thebuddies.api.notify.NotificationService;
@@ -37,7 +39,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class BookingService {
 
-	private static final int SILVER_MAX_OPEN = 3;
 	private static final int MAX_PER_DAY = 3;
 	private static final int MAX_HOURS_PER_WEEK = 20;
 	private static final Set<Integer> DURATIONS = Set.of(1, 2, 3);
@@ -49,6 +50,7 @@ public class BookingService {
 	private final UserBlockRepository blocks;
 	private final NotificationService notifications;
 	private final OfflineRules offlineRules;
+	private final CoinWalletService coins;
 
 	public Map<String, Object> toView(Booking b) {
 		Map<String, Object> m = new LinkedHashMap<>();
@@ -119,9 +121,17 @@ public class BookingService {
 		if (startsAt.isBefore(Instant.now().minus(5, ChronoUnit.MINUTES))) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "startsAt must be in the future");
 		}
+		PlanEntitlements seekerPlan = PlanEntitlements.from(seeker.getSubscriptionTier());
 		long open = bookings.countBySeekerAndStatuses(seekerId, ACTIVE);
-		if (open >= SILVER_MAX_OPEN) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Max open requests for Silver stub reached");
+		if (open >= seekerPlan.maxOpenBookings()) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+				"Max open requests for " + seekerPlan.name() + " (" + seekerPlan.maxOpenBookings() + ") reached");
+		}
+		PlanEntitlements companionPlan = PlanEntitlements.from(companion.getSubscriptionTier());
+		boolean instant = Boolean.TRUE.equals(cmd.instantBook());
+		if (instant && (!seekerPlan.instantBook() || !companionPlan.instantBook())) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+				"Instant Book requires Diamond+ for seeker and companion");
 		}
 		int buffer = cmd.bufferMinutes() == null ? 30 : Math.max(0, Math.min(120, cmd.bufferMinutes()));
 		Instant bufferedStart = startsAt.minus(buffer, ChronoUnit.MINUTES);
@@ -150,17 +160,11 @@ public class BookingService {
 		if (weekHours + cmd.durationHours() > MAX_HOURS_PER_WEEK) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT, "Companion soft max hours/week reached");
 		}
-		if (seeker.getCreditBalance() < 1) {
-			throw new ResponseStatusException(HttpStatus.PAYMENT_REQUIRED, "Need credits for hangout (stub wallet)");
-		}
-		seeker.setCreditBalance(seeker.getCreditBalance() - 1);
-		users.save(seeker);
-
 		Booking b = new Booking();
 		b.setSeekerId(seekerId);
 		b.setCompanionId(cmd.companionId());
 		b.setActivity(activity);
-		b.setStatus(BookingStatus.PENDING);
+		b.setStatus(instant ? BookingStatus.ACCEPTED : BookingStatus.PENDING);
 		b.setMode(mode);
 		b.setDurationHours(cmd.durationHours());
 		b.setStartsAt(startsAt);
@@ -195,13 +199,29 @@ public class BookingService {
 		b.setCreatedAt(Instant.now());
 		b.setUpdatedAt(Instant.now());
 		b = bookings.save(b);
+		coins.holdForBooking(seekerId, b.getId());
 
-		notifications.notifyUser(
-			cmd.companionId(),
-			"BOOKING_REQUEST",
-			"New booking request",
-			"A seeker requested " + activity + " starting " + startsAt,
-			b.getId());
+		if (instant) {
+			notifications.notifyUser(
+				cmd.companionId(),
+				"BOOKING_INSTANT",
+				"Instant Book confirmed",
+				"Diamond Instant Book · " + activity + " starting " + startsAt,
+				b.getId());
+			notifications.notifyUser(
+				seekerId,
+				"BOOKING_INSTANT",
+				"Instant Book confirmed",
+				"Your Instant Book is accepted · " + activity,
+				b.getId());
+		} else {
+			notifications.notifyUser(
+				cmd.companionId(),
+				"BOOKING_REQUEST",
+				"New booking request",
+				"A seeker requested " + activity + " starting " + startsAt,
+				b.getId());
+		}
 		return b;
 	}
 
@@ -290,6 +310,7 @@ public class BookingService {
 		bookings.save(b);
 		bumpCompleted(b.getSeekerId());
 		bumpCompleted(b.getCompanionId());
+		coins.maybeReferralReward(b.getSeekerId());
 		return b;
 	}
 
@@ -468,10 +489,10 @@ public class BookingService {
 	}
 
 	private void refundCredit(UUID seekerId, int amount) {
-		users.findById(seekerId).ifPresent(u -> {
-			u.setCreditBalance(u.getCreditBalance() + amount);
-			users.save(u);
-		});
+		if (amount <= 0) {
+			return;
+		}
+		coins.releaseHold(seekerId, null, "Booking credit release");
 	}
 
 	private void strikeCompanion(UUID id) {
@@ -517,6 +538,7 @@ public class BookingService {
 		Double meetupLat,
 		Double meetupLng,
 		String meetupPhotoKey,
-		Integer bufferMinutes) {
+		Integer bufferMinutes,
+		Boolean instantBook) {
 	}
 }

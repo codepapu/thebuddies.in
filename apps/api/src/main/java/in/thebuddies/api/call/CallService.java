@@ -15,6 +15,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import in.thebuddies.api.billing.CoinWalletService;
+import in.thebuddies.api.billing.PlanEntitlements;
 import in.thebuddies.api.booking.Booking;
 import in.thebuddies.api.booking.BookingService;
 import in.thebuddies.api.booking.BookingStatus;
@@ -42,6 +44,7 @@ public class CallService {
 	private final CallAuditEventRepository audits;
 	private final ModerationReportRepository reports;
 	private final LiveKitTokenIssuer tokens;
+	private final CoinWalletService coins;
 
 	@Value("${app.livekit.room-grace-minutes:15}")
 	private final long graceMinutes;
@@ -57,6 +60,14 @@ public class CallService {
 		UserAccount other = requireVerified(otherParty(booking, userId));
 		assertModeAllowed(me, mode);
 		assertModeAllowed(other, mode);
+
+		PlanEntitlements plan = PlanEntitlements.from(me.getSubscriptionTier());
+		int freeMins = mode == CallMode.VIDEO ? plan.videoFreeMinutesPerDay() : plan.voiceFreeMinutesPerDay();
+		int cost = mode == CallMode.VIDEO ? CoinWalletService.VIDEO_15_MIN_COINS : CoinWalletService.VOICE_15_MIN_COINS;
+		boolean billable = freeMins <= 0;
+		if (billable) {
+			coins.debit(userId, cost, "CALL", mode.name() + " 15-min block (after free quota)", bookingId);
+		}
 
 		String room = roomName(bookingId);
 		boolean publishVideo = mode == CallMode.VIDEO;
@@ -75,9 +86,12 @@ public class CallService {
 		out.put("roomClosesAt", booking.getEndsAt().plus(graceMinutes, ChronoUnit.MINUTES).toString());
 		out.put("audioOnlyFallback", mode == CallMode.VIDEO);
 		out.put("metering", Map.of(
-			"billable", false,
-			"hookPhase", "P05",
-			"note", "Coin/minute metering wired later — free stub now"));
+			"billable", billable,
+			"freeMinutesPerDay", freeMins,
+			"coinsCharged", billable ? cost : 0,
+			"priceMatrix", Map.of(
+				"voicePer15Min", CoinWalletService.VOICE_15_MIN_COINS,
+				"videoPer15Min", CoinWalletService.VIDEO_15_MIN_COINS)));
 		out.put("provider", "LIVEKIT");
 		return out;
 	}

@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import in.thebuddies.api.billing.PlanEntitlements;
 import in.thebuddies.api.booking.BookingRepository;
 import in.thebuddies.api.booking.BookingStatus;
 import in.thebuddies.api.profile.ProfileStatus;
@@ -47,8 +48,9 @@ public class NearbyService {
 		if (seeker.getStatus() != ProfileStatus.VERIFIED) {
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Verified seekers only for Nearby");
 		}
+		PlanEntitlements plan = PlanEntitlements.from(seeker.getSubscriptionTier());
 		SubscriptionTier tier = SubscriptionTier.from(seeker.getSubscriptionTier());
-		int radius = overrideRadiusKm != null ? overrideRadiusKm : tier.radiusKm();
+		int radius = overrideRadiusKm != null ? overrideRadiusKm : plan.radiusKm();
 		List<Map<String, Object>> hits = new ArrayList<>();
 		for (UserAccount u : users.findAll()) {
 			if (u.getStatus() != ProfileStatus.VERIFIED) {
@@ -61,6 +63,11 @@ public class NearbyService {
 				continue;
 			}
 			if (u.getServiceAreaLat() == null || u.getServiceAreaLng() == null) {
+				continue;
+			}
+			String companionBand = u.getSBand() == null || u.getSBand().isBlank() ? "S1" : u.getSBand().toUpperCase(Locale.ROOT);
+			// Fairness: Silver still sees S1–S2; higher tiers unlock higher bands — never bury Silver
+			if (!plan.bands().contains(companionBand)) {
 				continue;
 			}
 			if (activity != null && !activity.isBlank()) {
@@ -96,6 +103,10 @@ public class NearbyService {
 			card.put("tier", u.getSubscriptionTier());
 			card.put("sBand", u.getSBand() == null ? "" : u.getSBand());
 			card.put("hourlyRateInr", u.getHourlyRateInr() == null ? 0 : u.getHourlyRateInr());
+			card.put("premiumBadge", !"SILVER".equalsIgnoreCase(u.getSubscriptionTier()));
+			card.put("featured", u.getFeaturedUntil() != null && u.getFeaturedUntil().isAfter(Instant.now()));
+			card.put("newCompanionBoost", u.getNewCompanionBoostUntil() != null
+				&& u.getNewCompanionBoostUntil().isAfter(Instant.now()));
 			hits.add(card);
 		}
 		hits.sort(Comparator.comparingDouble(m -> (Double) m.get("distanceKm")));
