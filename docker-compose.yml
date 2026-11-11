@@ -45,6 +45,7 @@ services:
       - "1025:1025"
       - "8025:8025"
 
+  # Dev keys match .env.example LIVEKIT_API_KEY/SECRET (devkey/secret)
   livekit:
     image: livekit/livekit-server:latest
     command: --dev --bind 0.0.0.0
@@ -52,6 +53,12 @@ services:
       - "7880:7880"
       - "7881:7881"
       - "7882:7882/udp"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:7880"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
 volumes:
   postgres-data:

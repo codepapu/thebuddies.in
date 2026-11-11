@@ -423,3 +423,50 @@ export async function reportUser(
 export async function favoriteCompanion(token: string, companionId: string) {
   return authJson(token, `/api/v1/favorites/${companionId}`, { method: "POST" });
 }
+
+export type CallToken = {
+  token: string;
+  url: string;
+  roomName: string;
+  mode: "VOICE" | "VIDEO";
+  recordingEnabled: boolean;
+  recordingConsentRequired: boolean;
+  platonicBanner: string;
+  crisisLinks: { name: string; url: string; phone: string }[];
+  roomClosesAt: string;
+  audioOnlyFallback: boolean;
+  provider: string;
+};
+
+export async function fetchCallToken(
+  token: string,
+  bookingId: string,
+  mode: "VOICE" | "VIDEO",
+) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/call/token`, {
+    method: "POST",
+    body: JSON.stringify({ mode }),
+  }) as Promise<CallToken>;
+}
+
+export async function postCallEvent(
+  token: string,
+  bookingId: string,
+  body: { eventType: string; mode?: string; detail?: string },
+) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/call/events`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function reportAndEndCall(
+  token: string,
+  bookingId: string,
+  body: { reason: string; details?: string; mode?: string },
+) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/call/report-end`, {
+    method: "POST",
+    body: JSON.stringify(body),
+  }) as Promise<{ status: string; endCall: boolean; reportId: string }>;
+}

@@ -15,6 +15,7 @@ python3 postman/scripts/generate-thebuddies-collection.py
 | P02 — Discovery | P02 | filters, detail, icebreakers, favorites |
 | P02 — Booking | P02 | request / accept / start / complete / cancel |
 | P02 — Chat | P02 | messages AuthZ, report, notifications |
+| P03 — LiveKit call | P03 | VOICE/VIDEO tokens, audit, report-end |
 
 ## Run order (P01)
 

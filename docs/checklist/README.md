@@ -47,8 +47,8 @@ Copy into each phase file (already present on P01+; add if missing):
 
 ## Current pointer
 
-**Active phase:** **P03** (P02 closed — triple-check + Postman functional smoke done).  
-Do not start P05 money or P08 AI before P03–P04 core works.
+**Active phase:** **P04** (P03 closed — triple-check + Postman functional smoke done).  
+Do not start P05 money or P08 AI before P04 core works.
 
 ## Coverage
 

@@ -43,6 +43,13 @@ app:
     reminder-interval-ms: 600000
   booking:
     sla-interval-ms: 120000
+  livekit:
+    url: ${LIVEKIT_URL:ws://localhost:7880}
+    api-key: ${LIVEKIT_API_KEY:devkey}
+    api-secret: ${LIVEKIT_API_SECRET:secret}
+    token-ttl-seconds: ${LIVEKIT_TOKEN_TTL_SECONDS:3600}
+    room-grace-minutes: ${LIVEKIT_ROOM_GRACE_MINUTES:15}
+    recording-enabled: false
   auth:
     jwt-secret: ${APP_JWT_SECRET:thebuddies-dev-secret-change-me-32b}
     jwt-ttl-seconds: 86400

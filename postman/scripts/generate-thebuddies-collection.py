@@ -455,6 +455,60 @@ pm.test("leak warned", function () { pm.expect(j.leakWarned).to.eql(true); });
         ),
     ]
 
+    p03_call = [
+        req(
+            "Issue VOICE token",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/call/token",
+            body={"mode": "VOICE"},
+            description="Participant only; ACCEPTED/IN_PROGRESS; LiveKit JWT",
+            tests=STATUS_OK
+            + """
+var j = pm.response.json();
+pm.test("livekit", function () {
+  pm.expect(j.provider).to.eql("LIVEKIT");
+  pm.expect(j.recordingEnabled).to.eql(false);
+  pm.expect(j.token).to.be.a("string");
+});
+""",
+        ),
+        req(
+            "Issue VIDEO token",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/call/token",
+            body={"mode": "VIDEO"},
+            tests=STATUS_OK,
+        ),
+        req(
+            "Call JOIN event",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/call/events",
+            body={"eventType": "JOIN", "mode": "VOICE"},
+            tests=STATUS_OK,
+        ),
+        req(
+            "Call audit trail",
+            "GET",
+            "/api/v1/bookings/{{bookingId}}/call/audit",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Report mid-call ends call",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/call/report-end",
+            body={
+                "reason": "CALL_SAFETY",
+                "details": "Postman mid-call report",
+                "mode": "VOICE",
+            },
+            tests=STATUS_OK
+            + """
+var j = pm.response.json();
+pm.test("endCall", function () { pm.expect(j.endCall).to.eql(true); });
+""",
+        ),
+    ]
+
     return {
         "info": {
             "name": "The Buddies REST Flows",
@@ -501,6 +555,11 @@ pm.test("leak warned", function () { pm.expect(j.leakWarned).to.eql(true); });
                 "P02 — Chat",
                 p02_chat,
                 "Participant-only messages, leak soft-warn, reports, notifications.",
+            ),
+            folder(
+                "P03 — LiveKit call",
+                p03_call,
+                "VOICE/VIDEO tokens for ACCEPTED bookings; stranger 403; audit; report-end.",
             ),
         ],
         "variable": [

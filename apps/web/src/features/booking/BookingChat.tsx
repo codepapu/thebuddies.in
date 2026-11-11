@@ -7,21 +7,25 @@ import {
   Booking,
   blockUser,
   fetchBooking,
+  fetchMe,
   fetchMessages,
   reportUser,
   sendMessage,
 } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
+import { CallRoom } from "@/features/booking/CallRoom";
 
 export function BookingChat({ bookingId }: { bookingId: string }) {
   const router = useRouter();
   const [booking, setBooking] = useState<Booking | null>(null);
+  const [meId, setMeId] = useState("");
   const [messages, setMessages] = useState<
     { id: string; body: string; senderId: string; leakWarned: boolean; warning?: string }[]
   >([]);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
+  const [callMode, setCallMode] = useState<"VOICE" | "VIDEO" | null>(null);
 
   useEffect(() => {
     const token = getAccessToken();
@@ -29,10 +33,15 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
       router.replace("/login");
       return;
     }
-    Promise.all([fetchBooking(token, bookingId), fetchMessages(token, bookingId)])
-      .then(([b, m]) => {
+    Promise.all([
+      fetchBooking(token, bookingId),
+      fetchMessages(token, bookingId),
+      fetchMe(token),
+    ])
+      .then(([b, m, me]) => {
         setBooking(b);
         setMessages(m);
+        setMeId(me.id);
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
   }, [bookingId, router, tick]);
@@ -61,6 +70,15 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
       ? Math.max(0, Math.floor((Date.now() - new Date(booking.startsAt).getTime()) / 60000))
       : 0;
 
+  const canCall =
+    booking?.status === "ACCEPTED" || booking?.status === "IN_PROGRESS";
+  const otherUserId =
+    booking && meId
+      ? booking.seekerId === meId
+        ? booking.companionId
+        : booking.seekerId
+      : "";
+
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4">
       <div className="flex justify-between text-sm">
@@ -79,6 +97,35 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
         Screenshot warning: don’t share private chats. Phone numbers are masked. Stay on The Buddies — no SMS.
       </p>
       {error ? <p className="text-sm text-red-300">{error}</p> : null}
+
+      {canCall && !callMode ? (
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#1a1208]"
+            onClick={() => setCallMode("VOICE")}
+          >
+            Join voice
+          </button>
+          <button
+            type="button"
+            className="border border-[var(--line)] px-4 py-2 text-sm font-semibold"
+            onClick={() => setCallMode("VIDEO")}
+          >
+            Join video
+          </button>
+        </div>
+      ) : null}
+
+      {callMode && otherUserId ? (
+        <CallRoom
+          bookingId={bookingId}
+          otherUserId={otherUserId}
+          initialMode={callMode}
+          onClose={() => setCallMode(null)}
+        />
+      ) : null}
+
       <ul className="min-h-48 space-y-2 border border-[var(--line)] p-3">
         {messages.length === 0 ? (
           <li className="text-sm text-[var(--muted)]">No messages yet — say hi.</li>
@@ -110,12 +157,8 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
           className="underline text-[var(--muted)]"
           onClick={() => {
             const token = getAccessToken();
-            if (!token || !booking) return;
-            const other =
-              booking.seekerId === booking.companionId
-                ? booking.companionId
-                : booking.companionId;
-            void blockUser(token, other);
+            if (!token || !otherUserId) return;
+            void blockUser(token, otherUserId);
           }}
         >
           Block
@@ -125,10 +168,10 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
           className="underline text-[var(--muted)]"
           onClick={() => {
             const token = getAccessToken();
-            if (!token || !booking) return;
+            if (!token || !otherUserId) return;
             void reportUser(token, {
               bookingId,
-              targetUserId: booking.companionId,
+              targetUserId: otherUserId,
               reason: "OTHER",
               details: "Reported from chat",
             });
