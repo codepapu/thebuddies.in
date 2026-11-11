@@ -10,6 +10,8 @@ import {
   createLocalVideoTrack,
   type LocalTrack,
 } from "livekit-client";
+import { Button } from "@/components/ui/Button";
+import { Notice } from "@/components/ui/Notice";
 import {
   CallToken,
   blockUser,
@@ -158,71 +160,75 @@ export function CallRoom({ bookingId, otherUserId, initialMode, onClose }: Props
   }
 
   return (
-    <div className="space-y-3 border border-[var(--line)] p-4">
-      <p className="rounded border border-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">
-        {meta?.platonicBanner ??
-          "Platonic only — gym, study, café hangouts. Not dating-for-hire."}
-      </p>
-      <p className="rounded border border-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">
-        {(meta?.contactShareBanner as string) ??
-          "Don’t share phone, email, WhatsApp, Telegram, or UPI on the call — stay in the app."}
-      </p>
-      <p className="rounded border border-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">
-        {(meta?.nsfwBanner as string) ??
-          "No nude or sexual video. Clothes on. Use Report if someone crosses the line — that ends the call."}
-      </p>
+    <div className="space-y-4 border border-[var(--line)] bg-[var(--panel-solid)] p-4">
+      <div className="space-y-2 text-sm leading-relaxed text-[var(--muted)]">
+        <p>
+          {meta?.platonicBanner ??
+            "Platonic only — gym, study, café hangouts. Not dating-for-hire."}
+        </p>
+        <p>
+          {(meta?.contactShareBanner as string) ??
+            "Don’t share phone, email, WhatsApp, Telegram, or UPI on the call. Stay in the app."}
+        </p>
+        <p>
+          {(meta?.nsfwBanner as string) ??
+            "No nude or sexual video. Clothes on. Report ends the call."}
+        </p>
+      </div>
       <p className="text-xs text-[var(--muted)]">
-        Recording is off by default — never silent capture. Provider: LiveKit
+        Recording stays off unless you both agree. LiveKit
         {connected ? " · connected" : " · connecting…"}
-        {meta?.roomClosesAt ? ` · closes ${meta.roomClosesAt}` : ""}
+        {meta?.roomClosesAt ? ` · room closes ${meta.roomClosesAt}` : ""}
       </p>
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
-      <div className="grid gap-2 sm:grid-cols-2">
+      {error ? <Notice>{error}</Notice> : null}
+      <div className="grid gap-2 bg-[var(--foreground)] p-2 sm:grid-cols-2">
         <video
           ref={remoteVideoRef}
-          className="aspect-video w-full bg-black/40"
+          className="aspect-video w-full bg-[#0e1c16]"
           autoPlay
           playsInline
         />
         {mode === "VIDEO" ? (
           <video
             ref={localVideoRef}
-            className="aspect-video w-full bg-black/20"
+            className="aspect-video w-full bg-[#0e1c16]"
             autoPlay
             muted
             playsInline
           />
         ) : (
-          <div className="flex aspect-video items-center justify-center bg-black/20 text-sm text-[var(--muted)]">
-            Audio-only
+          <div className="flex aspect-video items-center justify-center bg-[#0e1c16] text-sm text-[#d7e3dc]">
+            Voice only — camera stays off
           </div>
         )}
       </div>
-      <div className="flex flex-wrap gap-2 text-sm">
-        <button type="button" className="border px-3 py-1" onClick={() => void toggleMute()}>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="secondary" compact onClick={() => void toggleMute()}>
           {muted ? "Unmute" : "Mute"}
-        </button>
+        </Button>
         {mode === "VIDEO" ? (
-          <button type="button" className="border px-3 py-1" onClick={() => void toggleCamera()}>
+          <Button type="button" variant="secondary" compact onClick={() => void toggleCamera()}>
             {cameraOff ? "Camera on" : "Camera off"}
-          </button>
+          </Button>
         ) : null}
         {mode === "VIDEO" ? (
-          <button
+          <Button
             type="button"
-            className="border px-3 py-1"
+            variant="secondary"
+            compact
             onClick={() => {
               roomRef.current?.disconnect();
               setMode("VOICE");
               setCameraOff(true);
             }}
           >
-            Audio-only fallback
-          </button>
+            Switch to voice
+          </Button>
         ) : (
-          <button
+          <Button
             type="button"
-            className="border px-3 py-1"
+            variant="secondary"
+            compact
             onClick={() => {
               roomRef.current?.disconnect();
               setMode("VIDEO");
@@ -230,37 +236,29 @@ export function CallRoom({ bookingId, otherUserId, initialMode, onClose }: Props
             }}
           >
             Switch to video
-          </button>
+          </Button>
         )}
-        <button type="button" className="border px-3 py-1" onClick={() => void onReportEnd("CALL_SAFETY")}>
-          Report & end
-        </button>
-        <button
-          type="button"
-          className="border px-3 py-1"
-          onClick={() => void onReportEnd("NSFW_NUDITY")}
-        >
-          Report nude / sexual
-        </button>
-        <button
-          type="button"
-          className="border px-3 py-1"
-          onClick={() => void onReportEnd("CONTACT_SHARE")}
-        >
-          Report number/email share
-        </button>
-        <button type="button" className="border px-3 py-1" onClick={() => void onBlock()}>
+        <Button type="button" variant="danger" compact onClick={() => void onReportEnd("CALL_SAFETY")}>
+          Report and end
+        </Button>
+        <Button type="button" variant="danger" compact onClick={() => void onReportEnd("NSFW_NUDITY")}>
+          Report nude or sexual
+        </Button>
+        <Button type="button" variant="danger" compact onClick={() => void onReportEnd("CONTACT_SHARE")}>
+          Report a number or email
+        </Button>
+        <Button type="button" variant="ghost" compact onClick={() => void onBlock()}>
           Block
-        </button>
-        <button type="button" className="border px-3 py-1" onClick={onClose}>
+        </Button>
+        <Button type="button" variant="ghost" compact onClick={onClose}>
           Leave
-        </button>
+        </Button>
       </div>
       {meta?.crisisLinks?.length ? (
-        <p className="text-xs text-[var(--muted)]">
+        <p className="text-xs leading-relaxed text-[var(--muted)]">
           Need support?{" "}
           {meta.crisisLinks.map((l) => (
-            <a key={l.name} href={l.url} className="mr-2 underline" target="_blank" rel="noreferrer">
+            <a key={l.name} href={l.url} className="mr-3 underline" target="_blank" rel="noreferrer">
               {l.name} ({l.phone})
             </a>
           ))}

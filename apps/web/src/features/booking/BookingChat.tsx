@@ -3,6 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ActivityStill } from "@/components/media/stills";
+import { Button } from "@/components/ui/Button";
+import { TextInput } from "@/components/ui/Field";
+import { LoadingLine, Notice } from "@/components/ui/Notice";
+import { CallRoom } from "@/features/booking/CallRoom";
 import {
   Booking,
   blockUser,
@@ -16,7 +21,6 @@ import {
   triggerSos,
 } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
-import { CallRoom } from "@/features/booking/CallRoom";
 
 export function BookingChat({ bookingId }: { bookingId: string }) {
   const router = useRouter();
@@ -27,8 +31,10 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
   >([]);
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   const [tick, setTick] = useState(0);
   const [callMode, setCallMode] = useState<"VOICE" | "VIDEO" | null>(null);
+  const [note, setNote] = useState<string | null>(null);
 
   useEffect(() => {
     const token = getAccessToken();
@@ -46,7 +52,8 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
         setMessages(m);
         setMeId(me.id);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
+      .catch((err) => setError(err instanceof Error ? err.message : "Couldn’t open this booking."))
+      .finally(() => setLoading(false));
   }, [bookingId, router, tick]);
 
   useEffect(() => {
@@ -64,7 +71,7 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
       setText("");
       setTick((t) => t + 1);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed");
+      setError(err instanceof Error ? err.message : "Message didn’t send.");
     }
   }
 
@@ -83,48 +90,54 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
       : "";
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-4">
-      <div className="flex justify-between text-sm">
-        <Link href="/bookings" className="underline">
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center justify-between text-sm">
+        <Link href="/bookings" className="text-[var(--muted)] underline-offset-4 hover:underline">
           Bookings
         </Link>
         <span className="text-[var(--muted)]">
-          {booking?.status}
+          {booking?.status ?? "…"}
           {booking?.status === "IN_PROGRESS" ? ` · ${elapsed} min` : ""}
         </span>
       </div>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold">
-        Chat · {booking?.activity || "…"}
-      </h1>
-      <p className="rounded border border-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">
-        Screenshot warning: don’t share private chats. Phone numbers are masked. Stay on The Buddies — no SMS.
-      </p>
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+
+      <div className="overflow-hidden surface-panel">
+        <ActivityStill
+          activity={booking?.activity}
+          className="h-40 w-full object-cover"
+        />
+        <div className="space-y-2 p-4">
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold">
+            {booking?.activity || (loading ? "Opening chat…" : "Chat")}
+          </h1>
+          <p className="text-sm text-[var(--muted)]">
+            Don’t screenshot private chats. Phone numbers are masked. Stay on The
+            Buddies — no SMS.
+          </p>
+        </div>
+      </div>
+
+      {error ? <Notice>{error}</Notice> : null}
+      {note ? <Notice tone="ok">{note}</Notice> : null}
+      {loading && !booking ? <LoadingLine label="Loading messages…" /> : null}
 
       {canCall && !callMode ? (
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#1a1208]"
-            onClick={() => setCallMode("VOICE")}
-          >
+          <Button type="button" compact onClick={() => setCallMode("VOICE")}>
             Join voice
-          </button>
-          <button
-            type="button"
-            className="border border-[var(--line)] px-4 py-2 text-sm font-semibold"
-            onClick={() => setCallMode("VIDEO")}
-          >
+          </Button>
+          <Button type="button" variant="secondary" compact onClick={() => setCallMode("VIDEO")}>
             Join video
-          </button>
+          </Button>
         </div>
       ) : null}
 
       {booking?.mode === "OFFLINE" ? (
-        <div className="flex flex-wrap gap-2 text-sm">
-          <button
+        <div className="flex flex-wrap gap-2">
+          <Button
             type="button"
-            className="border px-3 py-1"
+            variant="secondary"
+            compact
             onClick={() => {
               const token = getAccessToken();
               if (!token) return;
@@ -132,10 +145,11 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
             }}
           >
             I’ve arrived
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="border px-3 py-1"
+            variant="secondary"
+            compact
             onClick={() => {
               const token = getAccessToken();
               if (!token) return;
@@ -143,21 +157,25 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
             }}
           >
             Session ended
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="border border-red-400/50 px-3 py-1 text-red-200"
+            variant="danger"
+            compact
             onClick={() => {
               const token = getAccessToken();
               if (!token) return;
-              void triggerSos(token, bookingId, { message: "SOS from booking" });
+              void triggerSos(token, bookingId, { message: "SOS from booking" }).then(() =>
+                setNote("SOS sent."),
+              );
             }}
           >
             SOS
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="border px-3 py-1"
+            variant="ghost"
+            compact
             onClick={() => {
               const token = getAccessToken();
               if (!token) return;
@@ -176,8 +194,8 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
                 });
             }}
           >
-            .ics
-          </button>
+            Add to calendar
+          </Button>
         </div>
       ) : null}
 
@@ -190,51 +208,64 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
         />
       ) : null}
 
-      <ul className="min-h-48 space-y-2 border border-[var(--line)] p-3">
+      <ul className="surface-panel min-h-56 space-y-3 p-4" aria-live="polite">
         {messages.length === 0 ? (
-          <li className="text-sm text-[var(--muted)]">No messages yet — say hi.</li>
+          <li className="text-sm text-[var(--muted)]">No messages yet. Say hi about the plan.</li>
         ) : null}
-        {messages.map((m) => (
-          <li key={m.id} className="text-sm">
-            <span className="text-[var(--muted)]">{m.senderId.slice(0, 8)}: </span>
-            {m.body}
-            {m.leakWarned ? (
-              <span className="ml-2 text-xs text-[var(--accent)]">
-                contact hidden — no phone/email/apps
-              </span>
-            ) : null}
-            {m.warning ? (
-              <p className="mt-1 text-xs text-[var(--muted)]">{m.warning}</p>
-            ) : null}
-          </li>
-        ))}
+        {messages.map((m) => {
+          const mine = meId && m.senderId === meId;
+          return (
+            <li key={m.id} className={mine ? "flex justify-end" : "flex justify-start"}>
+              <div
+                className={`max-w-[85%] px-3 py-2 text-sm leading-relaxed ${
+                  mine
+                    ? "bg-[var(--foreground)] text-[var(--background)]"
+                    : "border border-[var(--line)] bg-[var(--background)]"
+                }`}
+              >
+                <p className="mb-1 text-[0.65rem] uppercase tracking-wide opacity-70">
+                  {mine ? "You" : "Them"}
+                </p>
+                <p>{m.body}</p>
+                {m.leakWarned ? (
+                  <p className="mt-1 text-xs text-[var(--accent)]">
+                    Contact hidden — keep phone, email, and other apps out of chat.
+                  </p>
+                ) : null}
+                {m.warning ? (
+                  <p className="mt-1 text-xs opacity-80">{m.warning}</p>
+                ) : null}
+              </div>
+            </li>
+          );
+        })}
       </ul>
+
       <form onSubmit={onSend} className="flex gap-2">
-        <input
+        <TextInput
           value={text}
           onChange={(e) => setText(e.target.value)}
-          className="flex-1 border border-[var(--line)] bg-transparent px-3 py-2 text-sm"
-          placeholder="Message…"
+          placeholder="Message about the plan…"
+          aria-label="Message"
         />
-        <button type="submit" className="bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#1a1208]">
-          Send
-        </button>
+        <Button type="submit">Send</Button>
       </form>
-      <div className="flex gap-3 text-sm">
+
+      <div className="flex gap-4 text-sm">
         <button
           type="button"
-          className="underline text-[var(--muted)]"
+          className="text-[var(--muted)] underline-offset-4 hover:underline"
           onClick={() => {
             const token = getAccessToken();
             if (!token || !otherUserId) return;
-            void blockUser(token, otherUserId);
+            void blockUser(token, otherUserId).then(() => setNote("Blocked."));
           }}
         >
           Block
         </button>
         <button
           type="button"
-          className="underline text-[var(--muted)]"
+          className="text-[var(--muted)] underline-offset-4 hover:underline"
           onClick={() => {
             const token = getAccessToken();
             if (!token || !otherUserId) return;
@@ -243,7 +274,7 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
               targetUserId: otherUserId,
               reason: "OTHER",
               details: "Reported from chat",
-            });
+            }).then(() => setNote("Report sent."));
           }}
         >
           Report

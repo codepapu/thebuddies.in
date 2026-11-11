@@ -11,6 +11,8 @@ cd apps/api
 mvn spring-boot:run
 ```
 
+**Auto-restart:** `spring-boot-devtools` is on for the `local` profile. After you change Java/resources, **compile** (Cursor/IDE “Java: Force Java Compilation” or `mvn -q compile`) — the running server restarts by itself. Raw `.java` edits alone are not enough until classes land in `target/classes`.
+
 - Health: http://localhost:8080/api/v1/health  
 - Swagger: http://localhost:8080/swagger-ui.html  
 

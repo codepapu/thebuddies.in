@@ -1,9 +1,12 @@
 import { AdminQueue } from "@/features/admin/AdminQueue";
+import { SiteShell } from "@/components/site/SiteShell";
 
 export default function AdminPage() {
   return (
-    <main className="min-h-screen px-6 py-16">
-      <AdminQueue />
-    </main>
+    <SiteShell>
+      <main className="px-[var(--gutter)] py-10 md:py-14">
+        <AdminQueue />
+      </main>
+    </SiteShell>
   );
 }

@@ -110,9 +110,17 @@ public class PaymentProperties {
 		this.digilockerEnabled = digilockerEnabled;
 	}
 
+	/**
+	 * Checkout against Razorpay is allowed when enabled + keys present.
+	 * Test keys ({@code rzp_test_…}) work without a company entity.
+	 * Live keys require {@code company-entity-ready=true}.
+	 */
 	public boolean liveCheckoutAllowed() {
-		return razorpayEnabled && companyEntityReady
-			&& razorpayKeyId != null && !razorpayKeyId.isBlank()
-			&& razorpayKeySecret != null && !razorpayKeySecret.isBlank();
+		if (!razorpayEnabled || razorpayKeyId == null || razorpayKeyId.isBlank()
+			|| razorpayKeySecret == null || razorpayKeySecret.isBlank()) {
+			return false;
+		}
+		boolean testKey = razorpayKeyId.startsWith("rzp_test_");
+		return testKey || companyEntityReady;
 	}
 }

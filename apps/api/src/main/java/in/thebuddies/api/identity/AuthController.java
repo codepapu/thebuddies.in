@@ -3,8 +3,10 @@ package in.thebuddies.api.identity;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,6 +33,7 @@ public class AuthController {
 
 	private final AuthService authService;
 	private final TelegramAuthService telegramAuth;
+	private final ObjectProvider<ClientRegistrationRepository> clientRegistrations;
 
 	@Value("${app.auth.google.enabled:false}")
 	private final boolean googleEnabled;
@@ -59,12 +62,13 @@ public class AuthController {
 
 	@GetMapping("/providers")
 	public Map<String, Object> providers() {
+		boolean googleReady = googleEnabled && clientRegistrations.getIfAvailable() != null;
 		Map<String, Object> body = new LinkedHashMap<>();
 		body.put("emailOtp", true);
-		body.put("google", googleEnabled);
+		body.put("google", googleReady);
 		body.put("telegram", telegramAuth.isEnabled());
 		body.put("telegramBotUsername", telegramBotUsername);
-		body.put("googleAuthUrl", googleEnabled ? "/oauth2/authorization/google" : "");
+		body.put("googleAuthUrl", googleReady ? "/oauth2/authorization/google" : "");
 		body.put("sms", false);
 		return body;
 	}

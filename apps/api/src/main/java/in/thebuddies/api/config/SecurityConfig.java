@@ -3,6 +3,7 @@ package in.thebuddies.api.config;
 import java.util.Collection;
 import java.util.List;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +16,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
@@ -37,6 +39,7 @@ public class SecurityConfig {
 	SecurityFilterChain securityFilterChain(
 		HttpSecurity http,
 		GoogleOAuthSuccessHandler googleOAuthSuccessHandler,
+		ObjectProvider<ClientRegistrationRepository> clientRegistrations,
 		@Value("${app.auth.google.enabled:false}") boolean googleEnabled) throws Exception {
 		http
 			.csrf(csrf -> csrf.disable())
@@ -64,7 +67,9 @@ public class SecurityConfig {
 			.httpBasic(basic -> basic.disable())
 			.formLogin(form -> form.disable());
 
-		if (googleEnabled) {
+		// Only wire Google login when OAuth2 client registrations exist (docker/local with keys).
+		// Local used to exclude OAuth2ClientAutoConfiguration — never fail boot if the bean is absent.
+		if (googleEnabled && clientRegistrations.getIfAvailable() != null) {
 			http.oauth2Login(oauth -> oauth.successHandler(googleOAuthSuccessHandler));
 		}
 		return http.build();

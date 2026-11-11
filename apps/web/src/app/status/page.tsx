@@ -1,5 +1,10 @@
 import { StatusPage } from "@/features/trust/StatusPage";
+import { SiteShell } from "@/components/site/SiteShell";
 
 export default function StatusRoute() {
-  return <StatusPage />;
+  return (
+    <SiteShell>
+      <StatusPage />
+    </SiteShell>
+  );
 }

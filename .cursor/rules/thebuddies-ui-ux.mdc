@@ -1,10 +1,11 @@
 ---
-description: The Buddies UI/UX — Next.js + shadcn; align with product design rules
-globs: "**/*.{tsx,ts,css}"
+description: PAUSED — do not apply. The Buddies UI/UX design rules are off until re-enabled.
 alwaysApply: false
 ---
 
 # The Buddies UI / UX
+
+**Paused.** Do not apply this rule until the owner turns it back on. The sections below are kept for restore only.
 
 Adapted from Peopleboards `peopleboards-ui-ux.mdc` + frontend design rules for The Buddies.
 

@@ -16,6 +16,7 @@
 | [`NOTION-CHECKLIST.md`](./NOTION-CHECKLIST.md) | Sign-off boards A–G (Notion pages) |
 | [`notion-import.csv`](./notion-import.csv) | Import as a Notion **database** (CSV) |
 | [`stories/`](./stories/) | One narrative E2E flow per journey (incl. **J23** contact/NSFW) |
+| [`P08-ai-later.md`](./P08-ai-later.md) | **Copy** of AI phase checklist for later journey sign-off (do not start until P08) |
 
 ## How to run a journey
 

@@ -33,7 +33,7 @@ Agents **must Read the listed rules before the first edit.** If a listed file ca
 
 | Surface | Also read |
 |---------|-----------|
-| UI / Next / CSS | `.cursor/rules/thebuddies-ui-ux.mdc` · `thebuddies-frontend-architecture.mdc` · skill `thebuddies-frontend` |
+| UI / Next / CSS | `thebuddies-frontend-architecture.mdc` · skill `thebuddies-frontend` (stack only). **`thebuddies-ui-ux.mdc` is paused** — do not apply until the owner turns it back on. |
 | API / Java | skill `thebuddies-backend` · `thebuddies-java21.mdc` · `thebuddies-api-contracts.mdc` · `thebuddies-postman-api.mdc` |
 | DB schema / list APIs | `.cursor/rules/thebuddies-table-design.mdc` · `docs/TABLE-DESIGN.md` |
 | User-facing copy (legal, Help, empty/error, banners, FAQ) | `.cursor/rules/thebuddies-copy.mdc` · skill `thebuddies-copy` · `docs/COPY-VOICE.md` |

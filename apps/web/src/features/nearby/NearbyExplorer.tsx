@@ -5,6 +5,10 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { NearbyPin } from "@/features/nearby/NearbyMap";
 import { NearbyMapDynamic } from "@/features/nearby/NearbyMapDynamic";
+import { PageIntro } from "@/components/site/PageIntro";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { controlClass } from "@/components/ui/Field";
+import { Notice } from "@/components/ui/Notice";
 import { createNearbyWatch, fetchNearby } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
 
@@ -53,28 +57,23 @@ export function NearbyExplorer() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-6 py-10 md:px-12">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
-            Nearby
-          </h1>
-          <p className="mt-2 text-[var(--muted)]">
-            OSM + Leaflet · approx pins · Silver 5 / Gold 10 / Platinum 15 / Diamond 25 km
-          </p>
-        </div>
-        <Link href="/companions" className="text-sm underline">
+    <div className="mx-auto max-w-[var(--max)] space-y-6 px-[var(--gutter)] py-10 md:py-14">
+      <PageIntro
+        title="Nearby"
+        lede="Approximate areas only — never a home pin. Radius follows your plan (about 5 to 25 km)."
+      >
+        <ButtonLink href="/companions" variant="secondary" compact>
           List browse
-        </Link>
-      </div>
-      <div className="flex flex-wrap gap-3 text-sm">
+        </ButtonLink>
+      </PageIntro>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
         <input
           value={activity}
           onChange={(e) => setActivity(e.target.value.toUpperCase())}
           placeholder="Activity e.g. GYM"
-          className="border border-[var(--line)] bg-transparent px-3 py-2"
+          className={`${controlClass} max-w-[12rem] py-2.5`}
         />
-        <label className="flex items-center gap-2">
+        <label className="flex items-center gap-2 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-3 py-2.5">
           <input
             type="checkbox"
             checked={nearMeNow}
@@ -82,16 +81,13 @@ export function NearbyExplorer() {
           />
           Near me now
         </label>
-        <button
-          type="button"
-          className="bg-[var(--accent)] px-4 py-2 font-semibold text-[#1a1208]"
-          onClick={() => void load(center[0], center[1])}
-        >
+        <Button type="button" compact onClick={() => void load(center[0], center[1])}>
           Search
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="border border-[var(--line)] px-4 py-2"
+          variant="secondary"
+          compact
           onClick={async () => {
             const token = getAccessToken();
             if (!token) {
@@ -114,18 +110,25 @@ export function NearbyExplorer() {
           }}
         >
           Notify when available
-        </button>
+        </Button>
         {emptyCopy && upgrade ? (
-          <button
+          <Button
             type="button"
-            className="border px-4 py-2"
-            onClick={() => void load(center[0], center[1], radiusKm === 5 ? 10 : radiusKm === 10 ? 15 : 25)}
+            variant="secondary"
+            compact
+            onClick={() =>
+              void load(
+                center[0],
+                center[1],
+                radiusKm === 5 ? 10 : radiusKm === 10 ? 15 : 25,
+              )
+            }
           >
             Expand radius / consider {upgrade}
-          </button>
+          </Button>
         ) : null}
       </div>
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+      {error ? <Notice>{error}</Notice> : null}
       {watchMsg ? <p className="text-sm text-[var(--muted)]">{watchMsg}</p> : null}
       {emptyCopy ? <p className="text-sm text-[var(--muted)]">{emptyCopy}</p> : null}
       <div className="map-shell overflow-hidden">
@@ -139,7 +142,7 @@ export function NearbyExplorer() {
       <ul className="space-y-2 text-sm">
         {pins.map((p) => (
           <li key={p.id}>
-            <Link href={`/c/${p.id}`} className="underline">
+            <Link href={`/c/${p.id}`} className="font-medium underline underline-offset-2">
               {p.displayName}
             </Link>
             {p.distanceKm != null ? ` · ${p.distanceKm} km` : ""} · {p.activities}

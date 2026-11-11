@@ -13,7 +13,7 @@ Source (local, gitignored): `../resource/peopleboards/.cursor/rules/`
 | `../.cursor/rules/thebuddies-code-style.mdc` | yes |
 | `../.cursor/rules/thebuddies-java21.mdc` | yes (Spring, not Liferay) |
 | `../.cursor/rules/thebuddies-security.mdc` | yes |
-| `../.cursor/rules/thebuddies-ui-ux.mdc` | UI globs |
+| `../.cursor/rules/thebuddies-ui-ux.mdc` | **Paused** — no globs until the owner turns it back on |
 | `../.cursor/rules/thebuddies-frontend-architecture.mdc` | web globs |
 | `../.cursor/rules/thebuddies-sast.mdc` | **SAST Semgrep gate** (implemented) |
 | `../.cursor/rules/thebuddies-api-contracts.mdc` | springdoc / client sync |

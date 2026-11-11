@@ -35,6 +35,12 @@ Every cell that matters has a story. Twin **F/M** stories prove equal rules (not
 | J22 | [Chat safety / block](./stories/J22-chat-safety-block-report.md) | Leak warn, read, block, report, minor freeze |
 | J23 | [Contact + NSFW (chat & calls)](./stories/J23-contact-nsfw-safety.md) | Phone/email/social/UPI mask; nude/sexual hard-block; call report ends |
 
+## Pack 3 — AI later (do not run until P08 opens)
+
+| ID | Doc | Notes |
+|----|-----|-------|
+| P08 | [`P08-ai-later.md`](./P08-ai-later.md) | Copy of phase checklist for journey sign-off; build source remains `docs/checklist/P08-ai-later.md` |
+
 ## Cross-cuts
 
 | Doc | Role |

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { PageIntro } from "@/components/site/PageIntro";
+import { Notice } from "@/components/ui/Notice";
 import { fetchPublicStatus } from "@/lib/api";
 
 export function StatusPage() {
@@ -20,44 +22,56 @@ export function StatusPage() {
   }, []);
 
   return (
-    <main className="hero-atmosphere min-h-[100svh] px-6 py-12 md:px-12">
-      <div className="mx-auto max-w-2xl space-y-8">
-        <Link
-          href="/"
-          className="font-[family-name:var(--font-display)] text-2xl font-semibold"
-        >
-          The Buddies
-        </Link>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
-          Status
-        </h1>
-        {error ? <p className="text-sm text-red-300">{error}</p> : null}
-        {data ? (
-          <>
-            <p className="text-lg">
-              {data.brand}:{" "}
-              <span
-                className={
-                  data.status === "OK" ? "text-emerald-300" : "text-amber-300"
-                }
-              >
-                {data.status}
-              </span>
-            </p>
+    <div className="mx-auto max-w-2xl space-y-8 px-[var(--gutter)] py-10 md:py-14">
+      <PageIntro
+        kicker="Public"
+        title="Status"
+        lede="Live service flags for The Buddies. If something’s off, check here first."
+      />
+      {error ? <Notice>{error}</Notice> : null}
+      {data ? (
+        <div className="surface-panel space-y-4 p-5 md:p-7">
+          <p className="text-lg">
+            {data.brand}:{" "}
+            <span
+              className={
+                data.status === "OK"
+                  ? "font-semibold text-[var(--ok)]"
+                  : "font-semibold text-[var(--accent)]"
+              }
+            >
+              {data.status}
+            </span>
+          </p>
+          {data.backupRetention ? (
             <p className="text-sm text-[var(--muted)]">{data.backupRetention}</p>
-            <ul className="space-y-2 text-sm text-[var(--muted)]">
-              {(data.flags ?? []).map((f) => (
-                <li key={f.key}>
-                  {f.key}: {f.enabled ? "on" : "off"}
-                  {f.note ? ` — ${f.note}` : ""}
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : !error ? (
-          <p className="text-[var(--muted)]">Checking…</p>
-        ) : null}
-      </div>
-    </main>
+          ) : null}
+          <ul className="divide-y divide-[var(--line)] text-sm">
+            {(data.flags ?? []).map((f) => (
+              <li key={f.key} className="flex flex-wrap items-baseline gap-x-2 py-3 first:pt-0 last:pb-0">
+                <span className="font-medium text-[var(--foreground)]">{f.key}</span>
+                <span className="text-[var(--muted)]">{f.enabled ? "on" : "off"}</span>
+                {f.note ? <span className="text-[var(--muted)]">· {f.note}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : !error ? (
+        <p className="text-sm text-[var(--muted)]">Checking…</p>
+      ) : null}
+      <p className="text-sm text-[var(--muted)]">
+        Something broken for you?{" "}
+        <Link href="/help" className="font-medium text-[var(--foreground)] underline underline-offset-4">
+          Help Center
+        </Link>
+        {" · "}
+        <a
+          href="mailto:grievance@thebuddies.in"
+          className="font-medium text-[var(--foreground)] underline underline-offset-4"
+        >
+          grievance@thebuddies.in
+        </a>
+      </p>
+    </div>
   );
 }

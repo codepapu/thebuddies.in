@@ -1,60 +1,70 @@
 package in.thebuddies.api.pay;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.json.JSONObject;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestClient;
+
+import com.razorpay.Order;
+import com.razorpay.RazorpayClient;
+import com.razorpay.RazorpayException;
 
 /**
- * Live Razorpay Orders API when app.payments.razorpay-enabled=true.
+ * Razorpay Orders via official OSS Java SDK ({@code com.razorpay:razorpay-java}).
+ * Use {@code rzp_test_…} keys for test mode; live keys need company entity.
  *
  * @author code.papu
+ * @see <a href="https://github.com/razorpay/razorpay-java">razorpay/razorpay-java</a>
  */
 @Component
 @ConditionalOnProperty(name = "app.payments.razorpay-enabled", havingValue = "true")
 public class LiveRazorpayGateway implements RazorpayGateway {
 
 	private final PaymentProperties props;
-	private final RestClient client;
+	private final RazorpayClient client;
 
-	public LiveRazorpayGateway(PaymentProperties props) {
+	public LiveRazorpayGateway(PaymentProperties props) throws RazorpayException {
 		this.props = props;
-		String basic = Base64.getEncoder().encodeToString(
-			(props.getRazorpayKeyId() + ":" + props.getRazorpayKeySecret()).getBytes(StandardCharsets.UTF_8));
-		this.client = RestClient.builder()
-			.baseUrl("https://api.razorpay.com/v1")
-			.defaultHeader("Authorization", "Basic " + basic)
-			.build();
+		this.client = new RazorpayClient(props.getRazorpayKeyId(), props.getRazorpayKeySecret());
 	}
 
 	@Override
-	@SuppressWarnings("unchecked")
 	public Map<String, Object> createOrder(int amountPaise, String currency, String receipt, String notes) {
-		Map<String, Object> body = new LinkedHashMap<>();
-		body.put("amount", amountPaise);
-		body.put("currency", currency);
-		body.put("receipt", receipt);
-		body.put("notes", Map.of("note", notes == null ? "" : notes));
-		Map<String, Object> res = client.post()
-			.uri("/orders")
-			.contentType(MediaType.APPLICATION_JSON)
-			.body(body)
-			.retrieve()
-			.body(Map.class);
-		if (res == null) {
-			throw new IllegalStateException("Empty Razorpay order response");
+		try {
+			JSONObject orderRequest = new JSONObject();
+			orderRequest.put("amount", amountPaise);
+			orderRequest.put("currency", currency == null || currency.isBlank() ? "INR" : currency);
+			orderRequest.put("receipt", receipt);
+			JSONObject noteObj = new JSONObject();
+			noteObj.put("note", notes == null ? "" : notes);
+			orderRequest.put("notes", noteObj);
+
+			Order order = client.orders.create(orderRequest);
+			Map<String, Object> res = new LinkedHashMap<>();
+			res.put("id", order.get("id"));
+			res.put("entity", order.get("entity"));
+			res.put("amount", order.get("amount"));
+			res.put("currency", order.get("currency"));
+			res.put("receipt", order.get("receipt"));
+			res.put("status", order.get("status"));
+			res.put("provider", "RAZORPAY");
+			res.put("mode", testMode() ? "test" : "live");
+			return res;
 		}
-		res.put("provider", "RAZORPAY");
-		return res;
+		catch (RazorpayException e) {
+			throw new IllegalStateException("Razorpay order failed: " + e.getMessage(), e);
+		}
 	}
 
 	@Override
 	public boolean isLive() {
 		return true;
+	}
+
+	private boolean testMode() {
+		String key = props.getRazorpayKeyId();
+		return key != null && key.startsWith("rzp_test_");
 	}
 }

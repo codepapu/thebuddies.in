@@ -2,8 +2,9 @@
 name: thebuddies-frontend
 description: >-
   The Buddies frontend: Next.js 15 App Router, React 19, Tailwind, shadcn/ui,
-  Leaflet maps, LiveKit UI. Use when building or designing UI/UX, landing,
-  profiles, Nearby map, booking screens, admin tables, or chat/call chrome.
+  Leaflet maps, LiveKit UI. Use when building landing, profiles, Nearby map,
+  booking screens, admin tables, or chat/call chrome. UI/UX design rules in
+  this skill are paused until the owner turns them back on.
 ---
 
 # The Buddies — frontend
@@ -31,7 +32,9 @@ Study under `resource/thebuddies-resources/07-ui-ux-references/` (do not commit)
 
 Also: `01-ui-ux/` for Next, shadcn, Leaflet sources.
 
-## Design rules (hard)
+## Design rules (hard) — paused
+
+Do not apply this section until the owner turns UI/UX rules back on.
 
 - One composition in first viewport; brand **The Buddies** is hero-level
 - Expressive fonts — avoid Inter/Roboto/Arial/system default stacks

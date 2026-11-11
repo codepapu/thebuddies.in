@@ -1,12 +1,39 @@
 @import "tailwindcss";
 
+/*
+  The Buddies — paper field + forest ink + amber
+  Porto Rocha–leaning editorial: photo planes, quiet type, no FRND clone.
+*/
 :root {
-  --background: #0c1f1a;
-  --foreground: #f3f0e8;
-  --muted: #b7c4bc;
-  --accent: #e8a54b;
-  --panel: rgba(18, 48, 40, 0.72);
-  --line: rgba(243, 240, 232, 0.14);
+  --background: #f3f6f4;
+  --foreground: #12241c;
+  --muted: #5c6f66;
+  --accent: #c9842a;
+  --accent-ink: #1a1208;
+  --on-ink: #f3f6f4;
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-solid: #ffffff;
+  --line: rgba(18, 36, 28, 0.12);
+  --danger: #9b3a32;
+  --ok: #1f6b45;
+  --wash: #dce8e1;
+  --ink: #0f1c16;
+  --ink-muted: rgba(243, 246, 244, 0.62);
+  --ink-line: rgba(243, 246, 244, 0.14);
+  --radius: 0.65rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.35rem;
+  --shadow-soft: 0 20px 50px rgba(15, 28, 22, 0.08);
+  --shadow-header: 0 10px 40px rgba(15, 28, 22, 0.1);
+  --gutter: 1.5rem;
+  --header-h: 4.25rem;
+  --max: 72rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2.5rem;
+  }
 }
 
 @theme inline {
@@ -36,17 +63,6 @@ body {
   }
 }
 
-html {
-  font-size: 100%;
-}
-
-@media (min-width: 768px) {
-  .text-large-a11y {
-    font-size: 1.125rem;
-    line-height: 1.7;
-  }
-}
-
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -54,13 +70,202 @@ html {
 
 .hero-atmosphere {
   background:
-    radial-gradient(1200px 600px at 70% -10%, rgba(232, 165, 75, 0.28), transparent 55%),
-    radial-gradient(900px 500px at 10% 20%, rgba(56, 140, 110, 0.35), transparent 50%),
-    linear-gradient(160deg, #071510 0%, #0c1f1a 45%, #123028 100%);
+    radial-gradient(1000px 480px at 90% -12%, rgba(201, 132, 42, 0.16), transparent 58%),
+    radial-gradient(780px 520px at -8% 12%, rgba(31, 107, 69, 0.12), transparent 55%),
+    linear-gradient(180deg, #f7f9f7 0%, var(--background) 42%, var(--wash) 100%);
+}
+
+.auth-atmosphere {
+  background:
+    radial-gradient(700px 380px at 20% -10%, rgba(201, 132, 42, 0.14), transparent 58%),
+    radial-gradient(640px 420px at 100% 80%, rgba(31, 107, 69, 0.1), transparent 55%),
+    var(--background);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-soft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-rise {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-rise-delay {
+  animation: rise-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.motion-rise-delay-2 {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.motion-fade {
+  animation: fade-soft 1s ease-out both;
+}
+
+.motion-drawer {
+  animation: drawer-in 0.28s ease-out both;
+}
+
+.site-frame {
+  width: min(100% - (var(--gutter) * 2), var(--max));
+  margin-inline: auto;
 }
 
 .map-shell {
   border: 1px solid var(--line);
-  background: var(--panel);
-  backdrop-filter: blur(10px);
+  background: var(--panel-solid);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-panel {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  border-radius: var(--radius-lg);
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  border-color: rgba(18, 36, 28, 0.22);
+  box-shadow: var(--shadow-soft);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.seg button {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+.seg button[data-on="true"] {
+  background: var(--foreground);
+  color: var(--on-ink);
+}
+
+.kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.legal-sheet {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.35rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .legal-sheet {
+    padding: 2.5rem 2.75rem 3rem;
+  }
+}
+
+.legal-sheet h2 {
+  margin-top: 2rem;
+  font-family: var(--font-display), serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.legal-sheet ul {
+  margin-top: 0.75rem;
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.legal-sheet li + li {
+  margin-top: 0.45rem;
+}
+
+.legal-sheet p + p {
+  margin-top: 0.85rem;
+}
+
+.legal-sheet strong {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+.legal-sheet a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip[data-on="true"] {
+  background: var(--foreground);
+  color: var(--on-ink);
+  border-color: var(--foreground);
+}
+
+.auth-panel {
+  border: 1px solid var(--line);
+  background: var(--panel-solid);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  padding: 1.85rem 1.55rem;
+}
+
+@media (min-width: 768px) {
+  .auth-panel {
+    padding: 2.4rem 2.2rem;
+  }
+}
+
+.section-rule {
+  border-bottom: 1px solid var(--line);
 }

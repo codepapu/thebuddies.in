@@ -57,25 +57,31 @@ export function BillingPanel() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-6 py-10 md:px-12">
-      <div>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
+    <div className="mx-auto max-w-5xl space-y-10 px-[var(--gutter)] py-10 md:py-14">
+      <div className="section-rule pb-6">
+        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
           Plans & coins
         </h1>
-        <p className="mt-2 text-[var(--muted)]">
+        <p className="mt-2 text-sm text-[var(--muted)] md:text-base">
           Silver→Business entitlements · closed-loop coins (not cash)
         </p>
-        <div className="mt-2 flex flex-wrap gap-4 text-sm">
-          <Link href="/money" className="underline">
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <Link
+            href="/money"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-3.5 py-2 font-semibold"
+          >
             Money & KYC (INR)
           </Link>
-          <Link href="/me" className="underline">
+          <Link
+            href="/me"
+            className="rounded-[var(--radius)] px-3.5 py-2 font-medium text-[var(--muted)] underline-offset-4 hover:underline"
+          >
             Back to profile
           </Link>
         </div>
       </div>
 
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+      {error ? <p className="text-sm text-[var(--danger)]" role="alert">{error}</p> : null}
       {msg ? <p className="text-sm text-[var(--muted)]">{msg}</p> : null}
 
       {sub ? (
@@ -91,7 +97,7 @@ export function BillingPanel() {
           </p>
           <button
             type="button"
-            className="border border-[var(--line)] px-4 py-2 text-sm"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
             onClick={async () => {
               const token = getAccessToken();
               if (!token) return;
@@ -124,7 +130,7 @@ export function BillingPanel() {
               ) : (
                 <button
                   type="button"
-                  className="mt-3 bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#1a1208]"
+                  className="mt-3 rounded-[var(--radius)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)]"
                   onClick={async () => {
                     const token = getAccessToken();
                     if (!token) return;
@@ -216,7 +222,7 @@ export function BillingPanel() {
         />
         <button
           type="button"
-          className="border border-[var(--line)] px-4 py-2 text-sm"
+          className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
           onClick={async () => {
             const token = getAccessToken();
             if (!token) return;
@@ -233,7 +239,7 @@ export function BillingPanel() {
         <p className="text-sm text-[var(--muted)]">Illustrative only — not an income promise.</p>
         <button
           type="button"
-          className="bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#1a1208]"
+          className="rounded-[var(--radius)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)]"
           onClick={async () => {
             const token = getAccessToken();
             if (!token) return;

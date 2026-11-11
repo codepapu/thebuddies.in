@@ -15,15 +15,19 @@
 ## Develop
 
 ```bash
-# API (H2 local — no Docker required)
+# Clean caches + open API & Web in two Terminal windows
+./scripts/server-start.sh
+# → API http://localhost:8080/api/v1/health
+# → Web http://localhost:3000
+
+# Stop both
+./scripts/server-stop.sh
+
+# Or run one side alone
 ./scripts/dev-api.sh
-# → http://localhost:8080/api/v1/health  ·  Swagger /swagger-ui.html
-
-# Web
 ./scripts/dev-web.sh
-# → http://localhost:3000
 
-# Optional infra
+# Optional infra (Postgres / Redis / MinIO / Mailpit / LiveKit)
 docker compose up -d
 ```
 

@@ -3,18 +3,28 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ACTIVITIES, ActivityStill, stillKeyFor } from "@/components/media/stills";
+import { PageIntro } from "@/components/site/PageIntro";
+import { ButtonLink } from "@/components/ui/Button";
+import { TextInput } from "@/components/ui/Field";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { LoadingLine, Notice } from "@/components/ui/Notice";
 import { CompanionCard, fetchCompanions } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
 
-export function CompanionsBrowse() {
+export function CompanionsBrowse({
+  initialActivity = "",
+}: {
+  initialActivity?: string;
+}) {
   const router = useRouter();
   const [items, setItems] = useState<CompanionCard[]>([]);
   const [city, setCity] = useState("");
-  const [activity, setActivity] = useState("");
+  const [activity, setActivity] = useState(initialActivity);
   const [language, setLanguage] = useState("");
   const [onlineNow, setOnlineNow] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<"online" | "inperson">("online");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const token = getAccessToken();
@@ -22,60 +32,79 @@ export function CompanionsBrowse() {
       router.replace("/login");
       return;
     }
+    let cancelled = false;
+    setLoading(true);
     fetchCompanions(token, { city, activity, language, onlineNow })
-      .then(setItems)
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
+      .then((rows) => {
+        if (!cancelled) setItems(rows);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Couldn’t load companions.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [router, city, activity, language, onlineNow]);
 
+  const countLabel = loading ? "…" : String(items.length);
+
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
-          Companions
-        </h1>
-        <div className="flex gap-2 text-sm">
-          <button
-            type="button"
-            className={tab === "online" ? "underline" : "text-[var(--muted)]"}
-            onClick={() => setTab("online")}
-          >
-            Online playground
-          </button>
-          <button
-            type="button"
-            className={tab === "inperson" ? "underline" : "text-[var(--muted)]"}
-            onClick={() => setTab("inperson")}
-          >
-            In-person companions
-          </button>
-          <Link href="/bookings" className="underline">
-            My bookings
-          </Link>
-        </div>
+    <div>
+      <PageIntro
+        title="Companions"
+        lede="Verified people for a gym, a café, a walk, or a study hour. Public places. Chat stays in the booking."
+      >
+        <p className="text-sm text-[var(--muted)]">{countLabel}</p>
+      </PageIntro>
+
+      <div
+        className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-b border-[var(--line)] pb-4 text-sm"
+        role="group"
+        aria-label="Activity"
+      >
+        <button
+          type="button"
+          className={activity === "" ? "font-semibold" : "text-[var(--muted)]"}
+          onClick={() => setActivity("")}
+        >
+          Any
+        </button>
+        {ACTIVITIES.map((item) => {
+          const on = activity.toUpperCase() === item.code;
+          return (
+            <button
+              key={item.code}
+              type="button"
+              className={on ? "font-semibold" : "text-[var(--muted)]"}
+              onClick={() => setActivity(item.code)}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
 
-      <p className="text-sm text-[var(--muted)]">
-        Verified only · platonic activity partners · {tab === "online" ? "chat/voice later" : "public meetups in P04"}
-      </p>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <input
-          placeholder="City"
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <TextInput
+          placeholder="City, e.g. Bengaluru"
           value={city}
           onChange={(e) => setCity(e.target.value)}
-          className="border border-[var(--line)] bg-transparent px-3 py-2 text-sm"
+          aria-label="City"
         />
-        <input
-          placeholder="Activity e.g. GYM"
+        <TextInput
+          placeholder="Activity code"
           value={activity}
           onChange={(e) => setActivity(e.target.value)}
-          className="border border-[var(--line)] bg-transparent px-3 py-2 text-sm"
+          aria-label="Activity"
         />
-        <input
-          placeholder="Language e.g. hi"
+        <TextInput
+          placeholder="Language"
           value={language}
           onChange={(e) => setLanguage(e.target.value)}
-          className="border border-[var(--line)] bg-transparent px-3 py-2 text-sm"
+          aria-label="Language"
         />
         <label className="flex items-center gap-2 text-sm">
           <input
@@ -87,21 +116,54 @@ export function CompanionsBrowse() {
         </label>
       </div>
 
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
-      {!error && items.length === 0 ? (
-        <p className="text-[var(--muted)]">No companions match — try another city or activity.</p>
+      {error ? (
+        <div className="mt-6">
+          <Notice>{error}</Notice>
+        </div>
+      ) : null}
+      {loading && !error ? (
+        <div className="mt-6">
+          <LoadingLine label="Looking up companions…" />
+        </div>
       ) : null}
 
-      <ul className="space-y-4">
+      {!loading && !error && items.length === 0 ? (
+        <div className="mt-10">
+          <EmptyState
+            still={activity ? stillKeyFor(activity) : "walk"}
+            title="Nobody matches that yet"
+            body="Try another city, or pick a different activity."
+            action={
+              <ButtonLink href="/nearby" variant="secondary" compact>
+                Check Nearby
+              </ButtonLink>
+            }
+          />
+        </div>
+      ) : null}
+
+      <ul className="mt-10 grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((c) => (
-          <li key={c.id} className="border border-[var(--line)] px-4 py-4">
-            <Link href={`/c/${c.id}`} className="block space-y-1">
-              <p className="font-medium">{c.displayName || "Companion"}</p>
-              <p className="text-sm text-[var(--muted)]">
-                {c.city} · {c.activities} · {c.languages}
+          <li key={c.id}>
+            <Link href={`/c/${c.id}`} className="block">
+              <ActivityStill
+                activity={c.activities}
+                className="aspect-square w-full bg-[#e7eee9] object-cover"
+              />
+              <p className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold">
+                {c.displayName || "Companion"}
+                {c.onlineNow ? (
+                  <span className="ml-2 align-middle text-xs font-semibold text-[var(--ok)]">
+                    Online
+                  </span>
+                ) : null}
               </p>
-              <p className="text-sm text-[var(--muted)]">{c.whyRecommended}</p>
-              <p className="text-xs text-[var(--accent)]">{c.responseTimeBadge}</p>
+              <p className="mt-1 text-sm text-[var(--muted)]">
+                {[c.city, c.activities].filter(Boolean).join(" · ") || "Verified"}
+              </p>
+              {c.whyRecommended ? (
+                <p className="mt-2 text-sm leading-relaxed">{c.whyRecommended}</p>
+              ) : null}
             </Link>
           </li>
         ))}

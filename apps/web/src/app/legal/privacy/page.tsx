@@ -22,9 +22,9 @@ export default function PrivacyPage() {
       </p>
       <h2>Your controls</h2>
       <p>
-        Download what we have on you from Trust → Export, or call{" "}
-        <strong>/api/v1/trust/me/export</strong>. Delete from the same place —
-        we wipe personal details and sign you out everywhere.
+        After you log in, you can download what we have on you, or ask us to
+        delete your account. Delete wipes personal details and signs you out
+        everywhere.
       </p>
       <h2>Who else sees data</h2>
       <p>

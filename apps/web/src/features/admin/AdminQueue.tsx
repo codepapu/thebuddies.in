@@ -113,7 +113,7 @@ export function AdminQueue() {
               <button
                 type="button"
                 disabled={busy}
-                className="bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[#1a1208]"
+                className="rounded-[var(--radius)] bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--accent-ink)]"
                 onClick={() => void act((token) => adminVerify(token, p.id))}
               >
                 Verify

@@ -16,6 +16,7 @@ import {
 } from "@/lib/api";
 import { clearAccessToken, getAccessToken } from "@/lib/auth";
 import { Locale, t } from "@/lib/i18n";
+import { Button } from "@/components/ui/Button";
 
 export function MePanel() {
   const router = useRouter();
@@ -240,13 +241,9 @@ export function MePanel() {
           />
           Accept terms {me.termsVersionAccepted || "(current)"}
         </label>
-        <button
-          type="submit"
-          disabled={busy}
-          className="bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[#1a1208]"
-        >
+        <Button type="submit" disabled={busy}>
           {t(locale, "save")}
-        </button>
+        </Button>
       </form>
 
       <div className="space-y-2">
@@ -343,7 +340,7 @@ export function MePanel() {
           type="button"
           disabled={busy}
           onClick={() => void withToken(submitVerification)}
-          className="border border-[var(--line)] px-4 py-3 text-sm"
+          className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-3 text-sm font-semibold"
         >
           {t(locale, "submitVerify")}
         </button>

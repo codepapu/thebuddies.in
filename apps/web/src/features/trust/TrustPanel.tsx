@@ -59,18 +59,25 @@ export function TrustPanel() {
   const [busy, setBusy] = useState(false);
 
   return (
-    <main className="hero-atmosphere min-h-[100svh] px-6 py-12 md:px-12">
-      <div className="mx-auto max-w-2xl space-y-10">
-        <div className="flex justify-between gap-4">
-          <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
-            Trust & your data
-          </h1>
-          <Link href="/me" className="text-sm underline">
+    <div className="mx-auto max-w-2xl space-y-10 px-[var(--gutter)] py-10 md:py-14">
+        <div className="section-rule flex flex-wrap items-end justify-between gap-4 pb-6">
+          <div>
+            <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
+              Trust & your data
+            </h1>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Export, delete, support, promo codes, and safety feedback.
+            </p>
+          </div>
+          <Link
+            href="/me"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-3.5 py-2 text-sm font-semibold"
+          >
             Profile
           </Link>
         </div>
-        {error ? <p className="text-sm text-red-300">{error}</p> : null}
-        {msg ? <p className="text-sm text-emerald-200/90">{msg}</p> : null}
+        {error ? <p className="text-sm text-[var(--danger)]" role="alert">{error}</p> : null}
+        {msg ? <p className="text-sm text-[var(--ok)]">{msg}</p> : null}
 
         <section className="space-y-3 border-t border-[var(--line)] pt-6">
           <h2 className="font-[family-name:var(--font-display)] text-2xl">Your data</h2>
@@ -78,7 +85,7 @@ export function TrustPanel() {
             <button
               type="button"
               disabled={busy}
-              className="border border-[var(--line)] px-4 py-2 text-sm"
+              className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
               onClick={() =>
                 run(async (t) => {
                   const data = await exportMyData(t);
@@ -152,7 +159,7 @@ export function TrustPanel() {
           <button
             type="button"
             disabled={busy || !rating.bookingId}
-            className="bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[#1a1208]"
+            className="rounded-[var(--radius)] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)]"
             onClick={() =>
               run((t) =>
                 rateBooking(t, {
@@ -191,7 +198,7 @@ export function TrustPanel() {
           <button
             type="button"
             disabled={busy}
-            className="border border-[var(--line)] px-4 py-2 text-sm"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
             onClick={() => run((t) => postSupportTicket(t, support))}
           >
             Open ticket
@@ -225,7 +232,7 @@ export function TrustPanel() {
           <button
             type="button"
             disabled={busy || !appeal}
-            className="border border-[var(--line)] px-4 py-2 text-sm"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
             onClick={() => run((t) => postBanAppeal(t, appeal))}
           >
             Send appeal
@@ -239,13 +246,12 @@ export function TrustPanel() {
           <button
             type="button"
             disabled={busy || !feedback.body}
-            className="border border-[var(--line)] px-4 py-2 text-sm"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
             onClick={() => run((t) => postFeedback(t, feedback.kind, feedback.body))}
           >
             Send note
           </button>
         </section>
-      </div>
-    </main>
+    </div>
   );
 }

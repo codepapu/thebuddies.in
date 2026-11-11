@@ -32,7 +32,7 @@
 | **Run locally** | **Docker Compose** | Postgres + Redis + MinIO + LiveKit + API |
 | **Mobile later** | **Expo** (React Native) | In your mobile bookmarks; reuse API |
 | **AI later** | **Ollama** | Local LLMs; AI chat/video talk deferred |
-| **Pay (P07)** | **Razorpay** (env-gated) | Stub default; live UPI/cards when `APP_RAZORPAY_ENABLED` + company entity |
+| **Pay (P07)** | **Razorpay** + OSS **razorpay-java** SDK | Stub default; test mode with `rzp_test_…` keys (`APP_RAZORPAY_ENABLED`); live keys need company entity |
 | **Automations later** | **n8n** (self-hosted) | From self-hosted-oss bookmarks |
 
 ### Optional fast path (also in your bookmarks)

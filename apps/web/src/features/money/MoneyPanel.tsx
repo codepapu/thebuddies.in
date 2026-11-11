@@ -65,29 +65,38 @@ export function MoneyPanel() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-6 py-10 md:px-12">
-      <div>
-        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
+    <div className="mx-auto max-w-5xl space-y-10 px-[var(--gutter)] py-10 md:py-14">
+      <div className="section-rule pb-6">
+        <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
           Money & KYC
         </h1>
-        <p className="mt-2 text-[var(--muted)]">
+        <p className="mt-2 text-sm text-[var(--muted)] md:text-base">
           INR escrow · payout KYC · invoices. Live Razorpay waits on company
           entity + lawyer/CA.
         </p>
-        <div className="mt-2 flex flex-wrap gap-4 text-sm">
-          <Link href="/billing" className="underline">
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <Link
+            href="/billing"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-3.5 py-2 font-semibold"
+          >
             Plans & coins
           </Link>
-          <Link href="/legal/refunds" className="underline">
+          <Link
+            href="/legal/refunds"
+            className="rounded-[var(--radius)] px-3.5 py-2 font-medium text-[var(--muted)] underline-offset-4 hover:underline"
+          >
             Refund policy
           </Link>
-          <Link href="/me" className="underline">
+          <Link
+            href="/me"
+            className="rounded-[var(--radius)] px-3.5 py-2 font-medium text-[var(--muted)] underline-offset-4 hover:underline"
+          >
             Profile
           </Link>
         </div>
       </div>
 
-      {error ? <p className="text-sm text-red-300">{error}</p> : null}
+      {error ? <p className="text-sm text-[var(--danger)]" role="alert">{error}</p> : null}
       {msg ? <p className="text-sm text-[var(--muted)]">{msg}</p> : null}
 
       {status ? (
@@ -126,7 +135,7 @@ export function MoneyPanel() {
           </label>
           <button
             type="button"
-            className="border border-[var(--line)] px-4 py-2 text-sm"
+            className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
             onClick={() =>
               void fetchEarningsPreview(amountPaise, "EACH_OWN")
                 .then(setPreview)
@@ -177,7 +186,7 @@ export function MoneyPanel() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              className="border border-[var(--line)] px-4 py-2 text-sm"
+              className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
               onClick={() => {
                 const token = getAccessToken();
                 if (!token) return;
@@ -195,7 +204,7 @@ export function MoneyPanel() {
             </button>
             <button
               type="button"
-              className="border border-[var(--line)] px-4 py-2 text-sm"
+              className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
               onClick={() => {
                 const token = getAccessToken();
                 if (!token) return;
@@ -210,7 +219,7 @@ export function MoneyPanel() {
             </button>
             <button
               type="button"
-              className="border border-[var(--line)] px-4 py-2 text-sm"
+              className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
               onClick={() => {
                 const token = getAccessToken();
                 if (!token) return;
@@ -237,7 +246,7 @@ export function MoneyPanel() {
         />
         <button
           type="button"
-          className="border border-[var(--line)] px-4 py-2 text-sm"
+              className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
           onClick={() => {
             const token = getAccessToken();
             if (!token || !bookingId) return;
@@ -265,7 +274,7 @@ export function MoneyPanel() {
         <h2 className="text-xl font-semibold">Spending caps (opt-in)</h2>
         <button
           type="button"
-          className="border border-[var(--line)] px-4 py-2 text-sm"
+              className="rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel-solid)] px-4 py-2 text-sm font-semibold"
           onClick={() => {
             const token = getAccessToken();
             if (!token) return;

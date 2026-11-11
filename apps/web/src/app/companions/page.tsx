@@ -1,9 +1,20 @@
 import { CompanionsBrowse } from "@/features/booking/CompanionsBrowse";
+import { PageMain } from "@/components/site/PageMain";
+import { SiteShell } from "@/components/site/SiteShell";
 
-export default function CompanionsPage() {
+export default async function CompanionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ activity?: string }>;
+}) {
+  const { activity } = await searchParams;
+  const initial = typeof activity === "string" ? activity : "";
+
   return (
-    <main className="min-h-screen px-6 py-12">
-      <CompanionsBrowse />
-    </main>
+    <SiteShell>
+      <PageMain width="6xl">
+        <CompanionsBrowse initialActivity={initial} />
+      </PageMain>
+    </SiteShell>
   );
 }

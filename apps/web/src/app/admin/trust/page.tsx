@@ -1,9 +1,12 @@
 import { AdminTrust } from "@/features/admin/AdminTrust";
+import { SiteShell } from "@/components/site/SiteShell";
 
 export default function AdminTrustPage() {
   return (
-    <main className="hero-atmosphere min-h-[100svh]">
-      <AdminTrust />
-    </main>
+    <SiteShell>
+      <main className="px-[var(--gutter)] py-10 md:py-14">
+        <AdminTrust />
+      </main>
+    </SiteShell>
   );
 }

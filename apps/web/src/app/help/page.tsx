@@ -1,5 +1,10 @@
 import { HelpCenter } from "@/features/trust/HelpCenter";
+import { SiteShell } from "@/components/site/SiteShell";
 
 export default function HelpPage() {
-  return <HelpCenter />;
+  return (
+    <SiteShell>
+      <HelpCenter />
+    </SiteShell>
+  );
 }

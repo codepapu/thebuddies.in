@@ -1,9 +1,10 @@
 import { MoneyPanel } from "@/features/money/MoneyPanel";
+import { SiteShell } from "@/components/site/SiteShell";
 
 export default function MoneyPage() {
   return (
-    <main className="hero-atmosphere min-h-[100svh]">
+    <SiteShell>
       <MoneyPanel />
-    </main>
+    </SiteShell>
   );
 }
