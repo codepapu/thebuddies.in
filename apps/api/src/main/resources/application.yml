@@ -50,6 +50,13 @@ app:
     token-ttl-seconds: ${LIVEKIT_TOKEN_TTL_SECONDS:3600}
     room-grace-minutes: ${LIVEKIT_ROOM_GRACE_MINUTES:15}
     recording-enabled: false
+  offline:
+    night-curfew-start-hour: ${APP_NIGHT_CURFEW_START:22}
+    night-curfew-end-hour: ${APP_NIGHT_CURFEW_END:6}
+    overnight-block-start-hour: 1
+    overnight-block-end-hour: 5
+    offline-unlock-online-sessions: ${APP_OFFLINE_UNLOCK_ONLINE_SESSIONS:2}
+    commission-draft-percent: 18
   auth:
     jwt-secret: ${APP_JWT_SECRET:thebuddies-dev-secret-change-me-32b}
     jwt-ttl-seconds: 86400

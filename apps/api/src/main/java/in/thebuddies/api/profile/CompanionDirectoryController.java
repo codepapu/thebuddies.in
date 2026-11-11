@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import in.thebuddies.api.identity.TokenService;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Verified companions discovery with filters (P02).
@@ -22,20 +23,12 @@ import in.thebuddies.api.identity.TokenService;
  */
 @RestController
 @RequestMapping("/api/v1/companions")
+@RequiredArgsConstructor
 public class CompanionDirectoryController {
 
 	private final ProfileService profiles;
 	private final UserAccountRepository users;
 	private final TokenService tokens;
-
-	public CompanionDirectoryController(
-		ProfileService profiles,
-		UserAccountRepository users,
-		TokenService tokens) {
-		this.profiles = profiles;
-		this.users = users;
-		this.tokens = tokens;
-	}
 
 	@GetMapping
 	public List<Map<String, Object>> list(

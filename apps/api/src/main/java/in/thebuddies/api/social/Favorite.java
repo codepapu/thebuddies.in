@@ -9,6 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Seeker shortlist of companions.
@@ -17,6 +19,8 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "favorites")
+@Getter
+@Setter
 public class Favorite {
 
 	@Id
@@ -32,31 +36,4 @@ public class Favorite {
 	@Column(name = "created_at", nullable = false)
 	private Instant createdAt = Instant.now();
 
-	public UUID getId() {
-		return id;
-	}
-
-	public UUID getSeekerId() {
-		return seekerId;
-	}
-
-	public void setSeekerId(UUID seekerId) {
-		this.seekerId = seekerId;
-	}
-
-	public UUID getCompanionId() {
-		return companionId;
-	}
-
-	public void setCompanionId(UUID companionId) {
-		this.companionId = companionId;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
 }

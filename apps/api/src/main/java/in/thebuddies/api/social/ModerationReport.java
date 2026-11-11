@@ -9,6 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Report queue item (message / user / booking).
@@ -17,6 +19,8 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "moderation_reports")
+@Getter
+@Setter
 public class ModerationReport {
 
 	@Id
@@ -47,71 +51,4 @@ public class ModerationReport {
 	@Column(name = "created_at", nullable = false)
 	private Instant createdAt = Instant.now();
 
-	public UUID getId() {
-		return id;
-	}
-
-	public UUID getReporterId() {
-		return reporterId;
-	}
-
-	public void setReporterId(UUID reporterId) {
-		this.reporterId = reporterId;
-	}
-
-	public UUID getTargetUserId() {
-		return targetUserId;
-	}
-
-	public void setTargetUserId(UUID targetUserId) {
-		this.targetUserId = targetUserId;
-	}
-
-	public UUID getBookingId() {
-		return bookingId;
-	}
-
-	public void setBookingId(UUID bookingId) {
-		this.bookingId = bookingId;
-	}
-
-	public UUID getMessageId() {
-		return messageId;
-	}
-
-	public void setMessageId(UUID messageId) {
-		this.messageId = messageId;
-	}
-
-	public String getReason() {
-		return reason;
-	}
-
-	public void setReason(String reason) {
-		this.reason = reason;
-	}
-
-	public String getDetails() {
-		return details;
-	}
-
-	public void setDetails(String details) {
-		this.details = details;
-	}
-
-	public String getStatus() {
-		return status;
-	}
-
-	public void setStatus(String status) {
-		this.status = status;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
 }

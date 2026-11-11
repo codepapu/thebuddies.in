@@ -133,6 +133,7 @@ Admin maintains: `City → Segment → min/max INR` and optional `Locality → m
 |-------------------|-----------|
 | **Nearby list** | Sort/filter companions by distance to seeker’s selected pin (mall/gym/metro) — **approximate**, not exact home GPS public |
 | **“Near me now”** | Online + available in next 2h + within radius |
+| **Availability notifications** | Seeker can watch a pin (+ activity); when a matching companion goes available within tier radius → **email + Telegram + in-app** (never SMS); favorites also notified; 60‑min cooldown |
 | **Radius by subscription** | Silver e.g. 5 km · Gold 10 km · Platinum 15 km · Diamond 25 km · Business custom / city-wide |
 | **Activity nearby** | “Gym partners near this gym pin” / “Dinner partners near this restaurant area” |
 | **Map** | **OpenStreetMap + Leaflet (locked)**; show cluster pins of **approx area** only — no Google/Delhivery |

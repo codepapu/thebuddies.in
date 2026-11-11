@@ -23,6 +23,7 @@ import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
 import in.thebuddies.api.social.ModerationReport;
 import in.thebuddies.api.social.ModerationReportRepository;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Booking-scoped LiveKit rooms + safety hooks (P03).
@@ -30,6 +31,7 @@ import in.thebuddies.api.social.ModerationReportRepository;
  * @author code.papu
  */
 @Service
+@RequiredArgsConstructor
 public class CallService {
 
 	private static final Pattern CRISIS = Pattern.compile(
@@ -40,25 +42,12 @@ public class CallService {
 	private final CallAuditEventRepository audits;
 	private final ModerationReportRepository reports;
 	private final LiveKitTokenIssuer tokens;
-	private final long graceMinutes;
-	private final boolean recordingEnabled;
 
-	public CallService(
-		BookingService bookings,
-		UserAccountRepository users,
-		CallAuditEventRepository audits,
-		ModerationReportRepository reports,
-		LiveKitTokenIssuer tokens,
-		@Value("${app.livekit.room-grace-minutes:15}") long graceMinutes,
-		@Value("${app.livekit.recording-enabled:false}") boolean recordingEnabled) {
-		this.bookings = bookings;
-		this.users = users;
-		this.audits = audits;
-		this.reports = reports;
-		this.tokens = tokens;
-		this.graceMinutes = graceMinutes;
-		this.recordingEnabled = recordingEnabled;
-	}
+	@Value("${app.livekit.room-grace-minutes:15}")
+	private final long graceMinutes;
+
+	@Value("${app.livekit.recording-enabled:false}")
+	private final boolean recordingEnabled;
 
 	@Transactional
 	public Map<String, Object> issueToken(UUID userId, UUID bookingId, CallMode mode) {

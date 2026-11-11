@@ -11,6 +11,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Platonic hangout booking request.
@@ -19,6 +21,8 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "bookings")
+@Getter
+@Setter
 public class Booking {
 
 	@Id
@@ -113,239 +117,51 @@ public class Booking {
 	@Column(name = "updated_at", nullable = false)
 	private Instant updatedAt = Instant.now();
 
-	public UUID getId() {
-		return id;
-	}
+	@Column(name = "meetup_venue_type", length = 32)
+	private String meetupVenueType;
 
-	public UUID getSeekerId() {
-		return seekerId;
-	}
+	@Column(name = "meetup_name", length = 250)
+	private String meetupName;
 
-	public void setSeekerId(UUID seekerId) {
-		this.seekerId = seekerId;
-	}
+	@Column(name = "meetup_lat")
+	private Double meetupLat;
 
-	public UUID getCompanionId() {
-		return companionId;
-	}
+	@Column(name = "meetup_lng")
+	private Double meetupLng;
 
-	public void setCompanionId(UUID companionId) {
-		this.companionId = companionId;
-	}
+	@Column(name = "meetup_photo_key", length = 512)
+	private String meetupPhotoKey;
 
-	public String getActivity() {
-		return activity;
-	}
+	@Column(name = "check_in_at")
+	private Instant checkInAt;
 
-	public void setActivity(String activity) {
-		this.activity = activity;
-	}
+	@Column(name = "check_out_at")
+	private Instant checkOutAt;
 
-	public BookingStatus getStatus() {
-		return status;
-	}
+	@Column(name = "share_trip_consent", nullable = false)
+	private boolean shareTripConsent;
 
-	public void setStatus(BookingStatus status) {
-		this.status = status;
-	}
+	@Column(name = "live_lat")
+	private Double liveLat;
 
-	public String getMode() {
-		return mode;
-	}
+	@Column(name = "live_lng")
+	private Double liveLng;
 
-	public void setMode(String mode) {
-		this.mode = mode;
-	}
+	@Column(name = "live_until")
+	private Instant liveUntil;
 
-	public int getDurationHours() {
-		return durationHours;
-	}
+	@Column(name = "force_majeure", nullable = false)
+	private boolean forceMajeure;
 
-	public void setDurationHours(int durationHours) {
-		this.durationHours = durationHours;
-	}
+	@Column(name = "illness_cancel", nullable = false)
+	private boolean illnessCancel;
 
-	public Instant getStartsAt() {
-		return startsAt;
-	}
+	@Column(name = "compassion_cancel", nullable = false)
+	private boolean compassionCancel;
 
-	public void setStartsAt(Instant startsAt) {
-		this.startsAt = startsAt;
-	}
+	@Column(name = "first_meet", nullable = false)
+	private boolean firstMeet;
 
-	public Instant getEndsAt() {
-		return endsAt;
-	}
-
-	public void setEndsAt(Instant endsAt) {
-		this.endsAt = endsAt;
-	}
-
-	public String getNotes() {
-		return notes;
-	}
-
-	public void setNotes(String notes) {
-		this.notes = notes;
-	}
-
-	public String getDressCode() {
-		return dressCode;
-	}
-
-	public void setDressCode(String dressCode) {
-		this.dressCode = dressCode;
-	}
-
-	public String getDietaryNotes() {
-		return dietaryNotes;
-	}
-
-	public void setDietaryNotes(String dietaryNotes) {
-		this.dietaryNotes = dietaryNotes;
-	}
-
-	public String getFitnessNotes() {
-		return fitnessNotes;
-	}
-
-	public void setFitnessNotes(String fitnessNotes) {
-		this.fitnessNotes = fitnessNotes;
-	}
-
-	public String getWhoPays() {
-		return whoPays;
-	}
-
-	public void setWhoPays(String whoPays) {
-		this.whoPays = whoPays;
-	}
-
-	public boolean isWaiveFee() {
-		return waiveFee;
-	}
-
-	public void setWaiveFee(boolean waiveFee) {
-		this.waiveFee = waiveFee;
-	}
-
-	public boolean isSameDayHonest() {
-		return sameDayHonest;
-	}
-
-	public void setSameDayHonest(boolean sameDayHonest) {
-		this.sameDayHonest = sameDayHonest;
-	}
-
-	public boolean isPlatonicAck() {
-		return platonicAck;
-	}
-
-	public void setPlatonicAck(boolean platonicAck) {
-		this.platonicAck = platonicAck;
-	}
-
-	public Instant getRescheduleProposedAt() {
-		return rescheduleProposedAt;
-	}
-
-	public void setRescheduleProposedAt(Instant rescheduleProposedAt) {
-		this.rescheduleProposedAt = rescheduleProposedAt;
-	}
-
-	public Instant getRescheduleStartsAt() {
-		return rescheduleStartsAt;
-	}
-
-	public void setRescheduleStartsAt(Instant rescheduleStartsAt) {
-		this.rescheduleStartsAt = rescheduleStartsAt;
-	}
-
-	public UUID getRescheduleBy() {
-		return rescheduleBy;
-	}
-
-	public void setRescheduleBy(UUID rescheduleBy) {
-		this.rescheduleBy = rescheduleBy;
-	}
-
-	public boolean isRescheduleUsed() {
-		return rescheduleUsed;
-	}
-
-	public void setRescheduleUsed(boolean rescheduleUsed) {
-		this.rescheduleUsed = rescheduleUsed;
-	}
-
-	public boolean isRainCheckUsed() {
-		return rainCheckUsed;
-	}
-
-	public void setRainCheckUsed(boolean rainCheckUsed) {
-		this.rainCheckUsed = rainCheckUsed;
-	}
-
-	public Integer getOvertimeMinutes() {
-		return overtimeMinutes;
-	}
-
-	public void setOvertimeMinutes(Integer overtimeMinutes) {
-		this.overtimeMinutes = overtimeMinutes;
-	}
-
-	public boolean isOvertimeAccepted() {
-		return overtimeAccepted;
-	}
-
-	public void setOvertimeAccepted(boolean overtimeAccepted) {
-		this.overtimeAccepted = overtimeAccepted;
-	}
-
-	public Instant getAcceptDeadline() {
-		return acceptDeadline;
-	}
-
-	public void setAcceptDeadline(Instant acceptDeadline) {
-		this.acceptDeadline = acceptDeadline;
-	}
-
-	public String getCancelReason() {
-		return cancelReason;
-	}
-
-	public void setCancelReason(String cancelReason) {
-		this.cancelReason = cancelReason;
-	}
-
-	public Integer getCancelCreditPercent() {
-		return cancelCreditPercent;
-	}
-
-	public void setCancelCreditPercent(Integer cancelCreditPercent) {
-		this.cancelCreditPercent = cancelCreditPercent;
-	}
-
-	public String getEndEarlyReason() {
-		return endEarlyReason;
-	}
-
-	public void setEndEarlyReason(String endEarlyReason) {
-		this.endEarlyReason = endEarlyReason;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
-
-	public Instant getUpdatedAt() {
-		return updatedAt;
-	}
-
-	public void setUpdatedAt(Instant updatedAt) {
-		this.updatedAt = updatedAt;
-	}
+	@Column(name = "buffer_minutes", nullable = false)
+	private int bufferMinutes = 30;
 }

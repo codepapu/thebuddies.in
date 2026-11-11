@@ -7,6 +7,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Redis OTP rate limit for docker profile.
@@ -15,14 +16,11 @@ import org.springframework.web.server.ResponseStatusException;
  */
 @Component
 @Profile("docker")
+@RequiredArgsConstructor
 public class RedisOtpRateLimiter implements OtpRateLimiter {
 
 	private static final int MAX_PER_HOUR = 5;
 	private final StringRedisTemplate redis;
-
-	public RedisOtpRateLimiter(StringRedisTemplate redis) {
-		this.redis = redis;
-	}
 
 	@Override
 	public void checkAndRecord(String emailNormalized) {

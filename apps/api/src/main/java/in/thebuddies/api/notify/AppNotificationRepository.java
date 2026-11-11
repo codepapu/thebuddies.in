@@ -1,5 +1,6 @@
 package in.thebuddies.api.notify;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -11,4 +12,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface AppNotificationRepository extends JpaRepository<AppNotification, UUID> {
 
 	List<AppNotification> findByUserIdOrderByCreatedAtDesc(UUID userId);
+
+	boolean existsByUserIdAndTypeAndBookingIdAndCreatedAtAfter(
+		UUID userId, String type, UUID bookingId, Instant createdAt);
 }

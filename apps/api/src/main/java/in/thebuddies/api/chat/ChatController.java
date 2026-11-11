@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import in.thebuddies.api.identity.TokenService;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.RequiredArgsConstructor;
 
 /**
  * REST chat history + send (STOMP broadcast side-channel).
@@ -26,15 +27,11 @@ import jakarta.validation.constraints.Size;
 @RestController
 @RequestMapping("/api/v1/bookings/{bookingId}/messages")
 @Validated
+@RequiredArgsConstructor
 public class ChatController {
 
 	private final ChatService chat;
 	private final TokenService tokens;
-
-	public ChatController(ChatService chat, TokenService tokens) {
-		this.chat = chat;
-		this.tokens = tokens;
-	}
 
 	public record SendBody(@NotBlank @Size(max = 2000) String body) {
 	}

@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Active session list + revoke all.
@@ -16,13 +17,10 @@ import org.springframework.web.server.ResponseStatusException;
  * @author code.papu
  */
 @Service
+@RequiredArgsConstructor
 public class AuthSessionService {
 
 	private final AuthSessionRepository sessions;
-
-	public AuthSessionService(AuthSessionRepository sessions) {
-		this.sessions = sessions;
-	}
 
 	@Transactional
 	public void record(UUID userId, String jti, String userAgent) {

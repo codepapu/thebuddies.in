@@ -18,6 +18,7 @@ import in.thebuddies.api.profile.ProfileService;
 import in.thebuddies.api.profile.UserAccount;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Admin verify queue — AuthZ on API (not UI-only).
@@ -28,13 +29,10 @@ import jakarta.validation.constraints.Size;
 @RequestMapping("/api/v1/admin/profiles")
 @PreAuthorize("hasRole('ADMIN')")
 @Validated
+@RequiredArgsConstructor
 public class AdminProfileController {
 
 	private final ProfileService profiles;
-
-	public AdminProfileController(ProfileService profiles) {
-		this.profiles = profiles;
-	}
 
 	public record RejectRequest(@NotBlank @Size(max = 1000) String reason) {
 	}

@@ -19,8 +19,9 @@ Runtime is **Java 21 LTS**. API is **Spring Boot 3** (locked).
 | Types | Explicit; `var` only when RHS is obvious and file already uses it |
 | Javadoc | Every type: `@author code.papu` |
 | Imports | No wildcards |
-| DI | Constructor injection; `@Service` / `@RestController` / `@Repository` — no field `@Autowired` in new code |
-| Log | SLF4J `LoggerFactory.getLogger` — no `System.out` |
+| DI | Constructor injection (`@RequiredArgsConstructor`); `@Service` / `@RestController` / `@Repository` — no field `@Autowired` in new code |
+| Log | SLF4J via `@Slf4j` — no `System.out` |
+| Lombok | **Standard** — `@Getter`/`@Setter` on entities; `@RequiredArgsConstructor` on Spring beans; keep `record` for API DTOs |
 | JSON | Jackson DTOs; validate with Bean Validation |
 | Persistence | Spring Data JPA + Flyway — no ad-hoc DDL in code |
 | Security | Spring Security filters/config — never “UI only” AuthZ |
@@ -42,8 +43,8 @@ Runtime is **Java 21 LTS**. API is **Spring Boot 3** (locked).
 ❌ Java 8-only idioms in new code
 ❌ Preview / incubator APIs
 ❌ Liferay portal-kernel / OSGi @Component patterns in this repo
-❌ Wildcard imports, lombok unless repo already standardizes it
-❌ Drive-by “modernize whole class”
+❌ Wildcard imports; skip Lombok on new entities/services
+❌ Drive-by “modernize whole class” without need
 ❌ Rename API JSON fields casually
 ```
 
@@ -52,6 +53,6 @@ Runtime is **Java 21 LTS**. API is **Spring Boot 3** (locked).
 ```text
 ✅ Java 21 + Spring Boot 3 in the same change
 ✅ Pattern matching, switch expressions, toList()
-✅ Constructor injection; Bean Validation on inputs
+✅ Lombok + constructor injection; Bean Validation on inputs
 ❌ No Liferay/Vulcan/OSGi copy-paste from peopleboards modules
 ```

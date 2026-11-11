@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import in.thebuddies.api.identity.OtpMailer;
 import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Email + in-app notifications (never SMS).
@@ -19,32 +20,33 @@ import in.thebuddies.api.profile.UserAccountRepository;
  * @author code.papu
  */
 @Service
+@RequiredArgsConstructor
 public class NotificationService {
 
 	private final AppNotificationRepository notifications;
 	private final UserAccountRepository users;
 	private final OtpMailer mailer;
 
-	public NotificationService(
-		AppNotificationRepository notifications,
-		UserAccountRepository users,
-		OtpMailer mailer) {
-		this.notifications = notifications;
-		this.users = users;
-		this.mailer = mailer;
-	}
-
 	@Transactional
 	public void notifyUser(UUID userId, String type, String title, String body, UUID bookingId) {
+		users.findById(userId).ifPresent(u -> notifyChannels(u, type, title, body, bookingId));
+	}
+
+	/**
+	 * In-app + email. Caller may also send Telegram. Never SMS.
+	 * {@code relatedId} stored in bookingId column (booking or companion ref).
+	 */
+	@Transactional
+	public void notifyChannels(UserAccount user, String type, String title, String body, UUID relatedId) {
 		AppNotification n = new AppNotification();
-		n.setUserId(userId);
+		n.setUserId(user.getId());
 		n.setType(type);
 		n.setTitle(title);
 		n.setBody(body);
-		n.setBookingId(bookingId);
+		n.setBookingId(relatedId);
 		n.setCreatedAt(Instant.now());
 		notifications.save(n);
-		users.findById(userId).ifPresent(u -> mailer.sendNotice(u.getEmail(), title, body));
+		mailer.sendNotice(user.getEmail(), title, body);
 	}
 
 	@Transactional(readOnly = true)

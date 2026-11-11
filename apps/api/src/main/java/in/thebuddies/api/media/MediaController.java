@@ -21,6 +21,7 @@ import org.springframework.web.server.ResponseStatusException;
 import in.thebuddies.api.identity.TokenService;
 import in.thebuddies.api.profile.ProfileService;
 import in.thebuddies.api.profile.UserAccount;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Profile / ID media upload (MinIO or local disk).
@@ -29,6 +30,7 @@ import in.thebuddies.api.profile.UserAccount;
  */
 @RestController
 @RequestMapping("/api/v1/me/media")
+@RequiredArgsConstructor
 public class MediaController {
 
 	private static final Set<String> KINDS = Set.of("avatar", "id", "liveness", "intro", "gallery");
@@ -37,12 +39,6 @@ public class MediaController {
 	private final MediaStorage storage;
 	private final ProfileService profiles;
 	private final TokenService tokens;
-
-	public MediaController(MediaStorage storage, ProfileService profiles, TokenService tokens) {
-		this.storage = storage;
-		this.profiles = profiles;
-		this.tokens = tokens;
-	}
 
 	@PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	public Map<String, Object> upload(

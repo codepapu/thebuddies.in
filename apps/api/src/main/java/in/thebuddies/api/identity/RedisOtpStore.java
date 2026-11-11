@@ -6,21 +6,19 @@ import java.util.Optional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
 
 /**
  * @author code.papu
  */
 @Component
 @Profile("docker")
+@RequiredArgsConstructor
 public class RedisOtpStore implements OtpStore {
 
 	private static final String KEY_PREFIX = "otp:email:";
 
 	private final StringRedisTemplate redis;
-
-	public RedisOtpStore(StringRedisTemplate redis) {
-		this.redis = redis;
-	}
 
 	@Override
 	public void save(String email, String code, Duration ttl) {

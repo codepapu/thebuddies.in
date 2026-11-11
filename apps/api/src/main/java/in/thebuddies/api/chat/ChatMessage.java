@@ -9,6 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Human text chat message tied to a booking.
@@ -17,6 +19,8 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "chat_messages")
+@Getter
+@Setter
 public class ChatMessage {
 
 	@Id
@@ -41,55 +45,4 @@ public class ChatMessage {
 	@Column(name = "created_at", nullable = false)
 	private Instant createdAt = Instant.now();
 
-	public UUID getId() {
-		return id;
-	}
-
-	public UUID getBookingId() {
-		return bookingId;
-	}
-
-	public void setBookingId(UUID bookingId) {
-		this.bookingId = bookingId;
-	}
-
-	public UUID getSenderId() {
-		return senderId;
-	}
-
-	public void setSenderId(UUID senderId) {
-		this.senderId = senderId;
-	}
-
-	public String getBody() {
-		return body;
-	}
-
-	public void setBody(String body) {
-		this.body = body;
-	}
-
-	public boolean isLeakWarned() {
-		return leakWarned;
-	}
-
-	public void setLeakWarned(boolean leakWarned) {
-		this.leakWarned = leakWarned;
-	}
-
-	public Instant getReadAt() {
-		return readAt;
-	}
-
-	public void setReadAt(Instant readAt) {
-		this.readAt = readAt;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
 }

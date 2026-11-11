@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Issues LiveKit access tokens (HS256) — no Agora/Twilio.
@@ -18,23 +19,20 @@ import com.auth0.jwt.algorithms.Algorithm;
  * @author code.papu
  */
 @Component
+@RequiredArgsConstructor
 public class LiveKitTokenIssuer {
 
+	@Value("${app.livekit.url:ws://localhost:7880}")
 	private final String url;
-	private final String apiKey;
-	private final String apiSecret;
-	private final long ttlSeconds;
 
-	public LiveKitTokenIssuer(
-		@Value("${app.livekit.url:ws://localhost:7880}") String url,
-		@Value("${app.livekit.api-key:devkey}") String apiKey,
-		@Value("${app.livekit.api-secret:secret}") String apiSecret,
-		@Value("${app.livekit.token-ttl-seconds:3600}") long ttlSeconds) {
-		this.url = url;
-		this.apiKey = apiKey;
-		this.apiSecret = apiSecret;
-		this.ttlSeconds = ttlSeconds;
-	}
+	@Value("${app.livekit.api-key:devkey}")
+	private final String apiKey;
+
+	@Value("${app.livekit.api-secret:secret}")
+	private final String apiSecret;
+
+	@Value("${app.livekit.token-ttl-seconds:3600}")
+	private final long ttlSeconds;
 
 	public String url() {
 		return url;

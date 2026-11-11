@@ -23,6 +23,7 @@ Do **not** reformat unrelated files.
 
 - Spaces indent (Spring Boot default); match the file.
 - No wildcard imports.
+- Lombok: `@Getter`/`@Setter` on entities; `@RequiredArgsConstructor` (+ `@Slf4j`) on Spring beans; keep manual ctors when they transform `@Value` (Duration, MinIO client, etc.).
 - `@author code.papu` on new types.
 - Prefer existing package layout: `identity`, `profile`, `booking`, `nearby`, `billing`, `chat`, `media`, `admin`.
 

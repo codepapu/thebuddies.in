@@ -20,6 +20,7 @@ import in.thebuddies.api.identity.AuthSessionService;
 import in.thebuddies.api.identity.TokenService;
 import in.thebuddies.api.profile.ProfileService.ProfileUpdateCommand;
 import jakarta.validation.constraints.Size;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Authenticated profile self-service (P01).
@@ -29,17 +30,12 @@ import jakarta.validation.constraints.Size;
 @RestController
 @RequestMapping("/api/v1/me")
 @Validated
+@RequiredArgsConstructor
 public class ProfileController {
 
 	private final ProfileService profiles;
 	private final TokenService tokens;
 	private final AuthSessionService sessions;
-
-	public ProfileController(ProfileService profiles, TokenService tokens, AuthSessionService sessions) {
-		this.profiles = profiles;
-		this.tokens = tokens;
-		this.sessions = sessions;
-	}
 
 	public record UpdateProfileRequest(
 		@Size(max = 120) String displayName,
@@ -63,7 +59,14 @@ public class ProfileController {
 		Boolean consentVibe,
 		@Size(max = 250) String languages,
 		Boolean lastSeenVisible,
-		@Size(max = 250) String autoReplyMessage) {
+		@Size(max = 250) String autoReplyMessage,
+		Double serviceAreaLat,
+		Double serviceAreaLng,
+		Integer hourlyRateInr,
+		@Size(max = 8) String sBand,
+		@Size(max = 500) String citiesServed,
+		Boolean vacationPause,
+		Boolean visitorMode) {
 	}
 
 	public record VibeRequest(
@@ -109,7 +112,14 @@ public class ProfileController {
 			body.consentVibe(),
 			body.languages(),
 			body.lastSeenVisible(),
-			body.autoReplyMessage());
+			body.autoReplyMessage(),
+			body.serviceAreaLat(),
+			body.serviceAreaLng(),
+			body.hourlyRateInr(),
+			body.sBand(),
+			body.citiesServed(),
+			body.vacationPause(),
+			body.visitorMode());
 		return profiles.toView(profiles.updateProfile(id, cmd));
 	}
 
@@ -130,7 +140,7 @@ public class ProfileController {
 			profiles.updateProfile(id, new ProfileUpdateCommand(
 				null, null, null, null, null, null, null, null, null,
 				null, null, null, null, null, null, null, null, null, true,
-				null, null, null));
+				null, null, null, null, null, null, null, null, null, null));
 		}
 		return profiles.toView(profiles.saveVibe(
 			id,

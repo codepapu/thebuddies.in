@@ -18,6 +18,7 @@ import in.thebuddies.api.identity.TokenService;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.RequiredArgsConstructor;
 
 /**
  * LiveKit room tokens + call safety (P03).
@@ -27,15 +28,11 @@ import jakarta.validation.constraints.Size;
 @RestController
 @RequestMapping("/api/v1/bookings/{bookingId}/call")
 @Validated
+@RequiredArgsConstructor
 public class CallController {
 
 	private final CallService calls;
 	private final TokenService tokens;
-
-	public CallController(CallService calls, TokenService tokens) {
-		this.calls = calls;
-		this.tokens = tokens;
-	}
 
 	public record TokenBody(@NotNull CallMode mode) {
 	}

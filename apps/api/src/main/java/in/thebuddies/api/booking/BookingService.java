@@ -18,11 +18,15 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import in.thebuddies.api.catalog.ActivityWhitelist;
+import in.thebuddies.api.nearby.GeoMath;
 import in.thebuddies.api.notify.NotificationService;
+import in.thebuddies.api.offline.MeetupVenueType;
+import in.thebuddies.api.offline.OfflineRules;
 import in.thebuddies.api.profile.ProfileStatus;
 import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
 import in.thebuddies.api.social.UserBlockRepository;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Booking request lifecycle — online-first, credits stub, no Razorpay.
@@ -30,6 +34,7 @@ import in.thebuddies.api.social.UserBlockRepository;
  * @author code.papu
  */
 @Service
+@RequiredArgsConstructor
 public class BookingService {
 
 	private static final int SILVER_MAX_OPEN = 3;
@@ -43,17 +48,7 @@ public class BookingService {
 	private final UserAccountRepository users;
 	private final UserBlockRepository blocks;
 	private final NotificationService notifications;
-
-	public BookingService(
-		BookingRepository bookings,
-		UserAccountRepository users,
-		UserBlockRepository blocks,
-		NotificationService notifications) {
-		this.bookings = bookings;
-		this.users = users;
-		this.blocks = blocks;
-		this.notifications = notifications;
-	}
+	private final OfflineRules offlineRules;
 
 	public Map<String, Object> toView(Booking b) {
 		Map<String, Object> m = new LinkedHashMap<>();
@@ -82,6 +77,15 @@ public class BookingService {
 		m.put("rescheduleStartsAt", b.getRescheduleStartsAt() == null ? "" : b.getRescheduleStartsAt().toString());
 		m.put("overtimeMinutes", b.getOvertimeMinutes() == null ? 0 : b.getOvertimeMinutes());
 		m.put("overtimeAccepted", b.isOvertimeAccepted());
+		m.put("meetupVenueType", nullToEmpty(b.getMeetupVenueType()));
+		m.put("meetupName", nullToEmpty(b.getMeetupName()));
+		m.put("meetupLat", b.getMeetupLat());
+		m.put("meetupLng", b.getMeetupLng());
+		m.put("checkInAt", b.getCheckInAt() == null ? "" : b.getCheckInAt().toString());
+		m.put("checkOutAt", b.getCheckOutAt() == null ? "" : b.getCheckOutAt().toString());
+		m.put("shareTripConsent", b.isShareTripConsent());
+		m.put("firstMeet", b.isFirstMeet());
+		m.put("bufferMinutes", b.getBufferMinutes());
 		m.put("createdAt", b.getCreatedAt().toString());
 		return m;
 	}
@@ -119,8 +123,18 @@ public class BookingService {
 		if (open >= SILVER_MAX_OPEN) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Max open requests for Silver stub reached");
 		}
-		if (bookings.countOverlapping(cmd.companionId(), startsAt, endsAt, ACTIVE) > 0) {
-			throw new ResponseStatusException(HttpStatus.CONFLICT, "Companion has overlapping booking");
+		int buffer = cmd.bufferMinutes() == null ? 30 : Math.max(0, Math.min(120, cmd.bufferMinutes()));
+		Instant bufferedStart = startsAt.minus(buffer, ChronoUnit.MINUTES);
+		Instant bufferedEnd = endsAt.plus(buffer, ChronoUnit.MINUTES);
+		if (bookings.countOverlapping(cmd.companionId(), bufferedStart, bufferedEnd, ACTIVE) > 0) {
+			throw new ResponseStatusException(HttpStatus.CONFLICT, "Companion has overlapping booking (incl. buffer)");
+		}
+		String mode = cmd.mode() == null || cmd.mode().isBlank() ? "ONLINE" : cmd.mode().toUpperCase(Locale.ROOT);
+		if ("OFFLINE".equals(mode)) {
+			if (companion.isVacationPause()) {
+				throw new ResponseStatusException(HttpStatus.CONFLICT, "Companion is on vacation / pause");
+			}
+			offlineRules.assertOfflineBookingAllowed(seeker, companion, startsAt, cmd.durationHours());
 		}
 		Instant dayStart = startsAt.atZone(ZoneOffset.UTC).toLocalDate().atStartOfDay().toInstant(ZoneOffset.UTC);
 		Instant dayEnd = dayStart.plus(1, ChronoUnit.DAYS);
@@ -147,7 +161,7 @@ public class BookingService {
 		b.setCompanionId(cmd.companionId());
 		b.setActivity(activity);
 		b.setStatus(BookingStatus.PENDING);
-		b.setMode(cmd.mode() == null || cmd.mode().isBlank() ? "ONLINE" : cmd.mode().toUpperCase(Locale.ROOT));
+		b.setMode(mode);
 		b.setDurationHours(cmd.durationHours());
 		b.setStartsAt(startsAt);
 		b.setEndsAt(endsAt);
@@ -155,11 +169,28 @@ public class BookingService {
 		b.setDressCode(cmd.dressCode());
 		b.setDietaryNotes(cmd.dietaryNotes());
 		b.setFitnessNotes(cmd.fitnessNotes());
-		b.setWhoPays(cmd.whoPays() == null || cmd.whoPays().isBlank() ? "EACH_OWN" : cmd.whoPays());
+		String whoPays = cmd.whoPays() == null || cmd.whoPays().isBlank() ? "EACH_OWN" : cmd.whoPays();
+		if ("DINNER_PUBLIC".equals(activity) && (cmd.whoPays() == null || cmd.whoPays().isBlank())) {
+			whoPays = "EACH_OWN";
+		}
+		b.setWhoPays(whoPays);
 		b.setWaiveFee(Boolean.TRUE.equals(cmd.waiveFee()));
 		boolean sameDay = Duration.between(Instant.now(), startsAt).toHours() < 24;
 		b.setSameDayHonest(sameDay);
 		b.setPlatonicAck(true);
+		b.setBufferMinutes(buffer);
+		if ("OFFLINE".equals(mode)) {
+			b.setMeetupVenueType(MeetupVenueType.requirePublic(cmd.meetupVenueType()));
+			b.setMeetupName(cmd.meetupName());
+			if (cmd.meetupLat() == null || cmd.meetupLng() == null) {
+				throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Offline meetup pin lat/lng required");
+			}
+			double[] pin = GeoMath.approxPin(cmd.meetupLat(), cmd.meetupLng());
+			b.setMeetupLat(pin[0]);
+			b.setMeetupLng(pin[1]);
+			b.setMeetupPhotoKey(cmd.meetupPhotoKey());
+			b.setFirstMeet(offlineRules.isFirstMeet(seeker, companion));
+		}
 		b.setAcceptDeadline(Instant.now().plus(2, ChronoUnit.HOURS));
 		b.setCreatedAt(Instant.now());
 		b.setUpdatedAt(Instant.now());
@@ -203,21 +234,34 @@ public class BookingService {
 
 	@Transactional
 	public Booking cancel(UUID actorId, UUID bookingId, String reason, boolean safety) {
+		return cancel(actorId, bookingId, reason, safety, false, false, false);
+	}
+
+	@Transactional
+	public Booking cancel(
+		UUID actorId,
+		UUID bookingId,
+		String reason,
+		boolean safety,
+		boolean forceMajeure,
+		boolean illness,
+		boolean compassion) {
 		Booking b = requireParticipant(actorId, bookingId);
 		if (b.getStatus() == BookingStatus.COMPLETED || b.getStatus() == BookingStatus.CANCELLED) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cannot cancel");
 		}
-		int creditPercent = cancelCreditPercent(b.getStartsAt(), safety);
+		boolean soft = safety || forceMajeure || illness || compassion;
+		int creditPercent = cancelCreditPercent(b.getStartsAt(), soft);
 		b.setStatus(BookingStatus.CANCELLED);
 		b.setCancelReason(reason);
 		b.setCancelCreditPercent(creditPercent);
+		b.setForceMajeure(forceMajeure);
+		b.setIllnessCancel(illness);
+		b.setCompassionCancel(compassion);
 		b.setUpdatedAt(Instant.now());
 		bookings.save(b);
 		if (creditPercent > 0) {
 			refundCredit(b.getSeekerId(), creditPercent >= 100 ? 1 : 0);
-			if (creditPercent == 50) {
-				// stub: half credit = grant 1 credit on next package; keep simple: no refund under 50
-			}
 		}
 		UUID other = actorId.equals(b.getSeekerId()) ? b.getCompanionId() : b.getSeekerId();
 		notifications.notifyUser(other, "BOOKING_CANCELLED", "Booking cancelled", reason == null ? "Cancelled" : reason, b.getId());
@@ -467,6 +511,12 @@ public class BookingService {
 		String fitnessNotes,
 		String whoPays,
 		Boolean waiveFee,
-		boolean platonicAck) {
+		boolean platonicAck,
+		String meetupVenueType,
+		String meetupName,
+		Double meetupLat,
+		Double meetupLng,
+		String meetupPhotoKey,
+		Integer bufferMinutes) {
 	}
 }

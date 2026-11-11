@@ -32,10 +32,10 @@ export default async function HomePage() {
               Browse companions
             </a>
             <a
-              href="#nearby"
+              href="/nearby"
               className="inline-flex items-center justify-center border border-[var(--line)] px-6 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
             >
-              Nearby preview
+              Nearby
             </a>
             <span className="text-sm text-[var(--muted)]">
               API:{" "}

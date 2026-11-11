@@ -11,6 +11,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import in.thebuddies.api.identity.OtpMailer;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Auto-delete unverified profiles after 24h + verification reminders.
@@ -18,22 +20,13 @@ import in.thebuddies.api.identity.OtpMailer;
  * @author code.papu
  */
 @Component
+@Slf4j
+@RequiredArgsConstructor
 public class UnverifiedProfileCleanupJob {
-
-	private static final Logger log = LoggerFactory.getLogger(UnverifiedProfileCleanupJob.class);
 
 	private final UserAccountRepository userAccountRepository;
 	private final ProfileService profileService;
 	private final OtpMailer mailer;
-
-	public UnverifiedProfileCleanupJob(
-		UserAccountRepository userAccountRepository,
-		ProfileService profileService,
-		OtpMailer mailer) {
-		this.userAccountRepository = userAccountRepository;
-		this.profileService = profileService;
-		this.mailer = mailer;
-	}
 
 	@Scheduled(fixedDelayString = "${app.profile.cleanup-interval-ms:900000}")
 	@Transactional

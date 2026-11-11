@@ -15,7 +15,7 @@
 | **App UI** | **Next.js 15** (App Router) + **React 19** | Current standard in your React bookmarks; SEO + web app in one |
 | **UI kit** | **Tailwind CSS** + **shadcn/ui** + **Radix** | Best-of React/UI lists; fast, modern, free |
 | **Client data** | **TanStack Query** + **Zustand** | Fresh data + light state (from awesome-react set) |
-| **API (locked)** | **Spring Boot 3** + **Java 21** | Locked for The Buddies; strong in your `spring-boot/` + `microservices/` bookmarks |
+| **API (locked)** | **Spring Boot 3** + **Java 21** + **Lombok** | Locked for The Buddies; Lombok for entities (`@Getter`/`@Setter`) and beans (`@RequiredArgsConstructor`, `@Slf4j`) |
 | **API docs** | **springdoc-openapi** | Free Swagger UI for Nest-style docs |
 | **Database** | **PostgreSQL 16/17** | Best open SQL; in your databases bookmarks |
 | **Persistence** | **Spring Data JPA** + Flyway/Liquibase | Standard Boot stack (not Prisma) |

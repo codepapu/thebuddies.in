@@ -16,7 +16,12 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import in.thebuddies.api.catalog.ActivityWhitelist;
+import in.thebuddies.api.catalog.CityRepository;
+import in.thebuddies.api.catalog.PriceBand;
+import in.thebuddies.api.catalog.PriceBandRepository;
 import in.thebuddies.api.media.MediaStorage;
+import in.thebuddies.api.nearby.SubscriptionTier;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Profile self-service, completeness, submit, admin decisions, anonymize.
@@ -24,6 +29,7 @@ import in.thebuddies.api.media.MediaStorage;
  * @author code.papu
  */
 @Service
+@RequiredArgsConstructor
 public class ProfileService {
 
 	public static final String CURRENT_TERMS_VERSION = "2026-11-10";
@@ -31,11 +37,8 @@ public class ProfileService {
 
 	private final UserAccountRepository users;
 	private final MediaStorage media;
-
-	public ProfileService(UserAccountRepository users, MediaStorage media) {
-		this.users = users;
-		this.media = media;
-	}
+	private final CityRepository cities;
+	private final PriceBandRepository bands;
 
 	public Map<String, Object> toView(UserAccount account) {
 		Map<String, Object> view = new LinkedHashMap<>();
@@ -96,6 +99,16 @@ public class ProfileService {
 		view.put("lastSeenVisible", account.isLastSeenVisible());
 		view.put("creditBalance", account.getCreditBalance());
 		view.put("bookingsCompleted", account.getBookingsCompleted());
+		view.put("subscriptionTier", account.getSubscriptionTier());
+		view.put("serviceAreaLat", account.getServiceAreaLat());
+		view.put("serviceAreaLng", account.getServiceAreaLng());
+		view.put("hourlyRateInr", account.getHourlyRateInr());
+		view.put("sBand", nullToEmpty(account.getSBand()));
+		view.put("vacationPause", account.isVacationPause());
+		view.put("citiesServed", nullToEmpty(account.getCitiesServed()));
+		view.put("offlineSessionsCompleted", account.getOfflineSessionsCompleted());
+		view.put("visitorMode", account.isVisitorMode());
+		view.put("youEarnPlaceholder", "You earn ~82% after platform fee (draft 18%)");
 		return view;
 	}
 
@@ -210,7 +223,55 @@ public class ProfileService {
 		if (cmd.autoReplyMessage() != null) {
 			account.setAutoReplyMessage(cmd.autoReplyMessage().trim());
 		}
+		if (cmd.serviceAreaLat() != null && cmd.serviceAreaLng() != null) {
+			account.setServiceAreaLat(cmd.serviceAreaLat());
+			account.setServiceAreaLng(cmd.serviceAreaLng());
+		}
+		if (cmd.citiesServed() != null) {
+			account.setCitiesServed(cmd.citiesServed().trim());
+		}
+		if (cmd.visitorMode() != null) {
+			SubscriptionTier tier = SubscriptionTier.from(account.getSubscriptionTier());
+			if (Boolean.TRUE.equals(cmd.visitorMode())
+				&& tier != SubscriptionTier.DIAMOND
+				&& tier != SubscriptionTier.BUSINESS) {
+				throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Visitor / multi-city mode needs Diamond or Business");
+			}
+			account.setVisitorMode(cmd.visitorMode());
+		}
+		if (cmd.vacationPause() != null) {
+			account.setVacationPause(cmd.vacationPause());
+		}
+		if (cmd.hourlyRateInr() != null || cmd.sBand() != null) {
+			applyRate(account, cmd.sBand(), cmd.hourlyRateInr());
+		}
 		return users.save(account);
+	}
+
+	private void applyRate(UserAccount account, String sBand, Integer rate) {
+		SubscriptionTier tier = SubscriptionTier.from(account.getSubscriptionTier());
+		String band = sBand == null || sBand.isBlank()
+			? (account.getSBand() == null ? "S1" : account.getSBand())
+			: sBand.toUpperCase(Locale.ROOT);
+		if (!tier.bands().contains(band)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+				"Band " + band + " locked for " + tier.name() + " — upgrade to unlock");
+		}
+		var city = cities.findByCodeIgnoreCase("BLR").orElse(null);
+		if (city != null && rate != null) {
+			PriceBand pb = bands.findByCityIdOrderByBandAsc(city.getId()).stream()
+				.filter(b -> band.equals(b.getBand()))
+				.findFirst()
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown S-band"));
+			if (rate < pb.getMinInr() || rate > pb.getMaxInr()) {
+				throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Rate must stay inside " + band + " ₹" + pb.getMinInr() + "–₹" + pb.getMaxInr());
+			}
+			account.setHourlyRateInr(rate);
+		} else if (rate != null) {
+			account.setHourlyRateInr(rate);
+		}
+		account.setSBand(band);
 	}
 
 	@Transactional
@@ -527,6 +588,13 @@ public class ProfileService {
 		Boolean consentVibe,
 		String languages,
 		Boolean lastSeenVisible,
-		String autoReplyMessage) {
+		String autoReplyMessage,
+		Double serviceAreaLat,
+		Double serviceAreaLng,
+		Integer hourlyRateInr,
+		String sBand,
+		String citiesServed,
+		Boolean vacationPause,
+		Boolean visitorMode) {
 	}
 }

@@ -301,10 +301,13 @@ export type Booking = {
   companionId: string;
   activity: string;
   status: string;
+  mode?: string;
   startsAt: string;
   endsAt: string;
   durationHours: number;
   sameDayHonest?: boolean;
+  meetupName?: string;
+  meetupVenueType?: string;
 };
 
 async function authJson(token: string, path: string, init?: RequestInit) {
@@ -469,4 +472,94 @@ export async function reportAndEndCall(
     method: "POST",
     body: JSON.stringify(body),
   }) as Promise<{ status: string; endCall: boolean; reportId: string }>;
+}
+
+export type NearbyResponse = {
+  radiusKm: number;
+  tier: string;
+  count: number;
+  pins: {
+    id: string;
+    displayName: string;
+    approxLat: number;
+    approxLng: number;
+    distanceKm: number;
+    activities: string;
+  }[];
+  empty?: boolean;
+  emptyCopy?: string;
+  suggestUpgrade?: string;
+  expandRadiusKm?: number;
+};
+
+export async function fetchNearby(
+  token: string,
+  q: {
+    lat: number;
+    lng: number;
+    activity?: string;
+    nearMeNow?: boolean;
+    radiusKm?: number;
+  },
+) {
+  const params = new URLSearchParams({
+    lat: String(q.lat),
+    lng: String(q.lng),
+  });
+  if (q.activity) params.set("activity", q.activity);
+  if (q.nearMeNow) params.set("nearMeNow", "true");
+  if (q.radiusKm != null) params.set("radiusKm", String(q.radiusKm));
+  return authJson(token, `/api/v1/nearby?${params}`) as Promise<NearbyResponse>;
+}
+
+export async function createNearbyWatch(
+  token: string,
+  body: { lat: number; lng: number; activity?: string },
+) {
+  return authJson(token, "/api/v1/me/nearby-watches", {
+    method: "POST",
+    body: JSON.stringify(body),
+  }) as Promise<{ id: string; channels: string[] }>;
+}
+
+export async function listNearbyWatches(token: string) {
+  return authJson(token, "/api/v1/me/nearby-watches") as Promise<
+    { id: string; lat: number; lng: number; activity: string; enabled: boolean }[]
+  >;
+}
+
+export async function deleteNearbyWatch(token: string, id: string) {
+  return authJson(token, `/api/v1/me/nearby-watches/${id}`, { method: "DELETE" });
+}
+
+export async function fetchCity(token: string, code: string) {
+  return authJson(token, `/api/v1/cities/${code}`);
+}
+
+export async function triggerSos(
+  token: string,
+  bookingId: string,
+  body?: { message?: string; lat?: number; lng?: number },
+) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/sos`, {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  });
+}
+
+export async function bookingCheckIn(
+  token: string,
+  bookingId: string,
+  body?: { lat?: number; lng?: number },
+) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/check-in`, {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  });
+}
+
+export async function bookingCheckOut(token: string, bookingId: string) {
+  return authJson(token, `/api/v1/bookings/${bookingId}/check-out`, {
+    method: "POST",
+  });
 }

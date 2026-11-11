@@ -21,6 +21,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Booking REST API (P02).
@@ -30,15 +31,11 @@ import jakarta.validation.constraints.Size;
 @RestController
 @RequestMapping("/api/v1/bookings")
 @Validated
+@RequiredArgsConstructor
 public class BookingController {
 
 	private final BookingService bookings;
 	private final TokenService tokens;
-
-	public BookingController(BookingService bookings, TokenService tokens) {
-		this.bookings = bookings;
-		this.tokens = tokens;
-	}
 
 	public record CreateBody(
 		@NotNull UUID companionId,
@@ -52,10 +49,21 @@ public class BookingController {
 		@Size(max = 250) String fitnessNotes,
 		String whoPays,
 		Boolean waiveFee,
-		boolean platonicAck) {
+		boolean platonicAck,
+		String meetupVenueType,
+		@Size(max = 250) String meetupName,
+		Double meetupLat,
+		Double meetupLng,
+		@Size(max = 512) String meetupPhotoKey,
+		Integer bufferMinutes) {
 	}
 
-	public record ReasonBody(@Size(max = 500) String reason, Boolean safety) {
+	public record ReasonBody(
+		@Size(max = 500) String reason,
+		Boolean safety,
+		Boolean forceMajeure,
+		Boolean illness,
+		Boolean compassion) {
 	}
 
 	public record RescheduleBody(@NotBlank String startsAt, Boolean rainCheck) {
@@ -92,7 +100,13 @@ public class BookingController {
 			body.fitnessNotes(),
 			body.whoPays(),
 			body.waiveFee(),
-			body.platonicAck()));
+			body.platonicAck(),
+			body.meetupVenueType(),
+			body.meetupName(),
+			body.meetupLat(),
+			body.meetupLng(),
+			body.meetupPhotoKey(),
+			body.bufferMinutes()));
 		return bookings.toView(b);
 	}
 
@@ -118,7 +132,10 @@ public class BookingController {
 			tokens.requireUserId(jwt),
 			id,
 			body == null ? null : body.reason(),
-			body != null && Boolean.TRUE.equals(body.safety())));
+			body != null && Boolean.TRUE.equals(body.safety()),
+			body != null && Boolean.TRUE.equals(body.forceMajeure()),
+			body != null && Boolean.TRUE.equals(body.illness()),
+			body != null && Boolean.TRUE.equals(body.compassion())));
 	}
 
 	@PostMapping("/{id}/start")

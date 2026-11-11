@@ -9,6 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Tracked JWT sessions for logout-all.
@@ -17,6 +19,8 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "auth_sessions")
+@Getter
+@Setter
 public class AuthSession {
 
 	@Id
@@ -38,47 +42,4 @@ public class AuthSession {
 	@Column(name = "revoked_at")
 	private Instant revokedAt;
 
-	public UUID getId() {
-		return id;
-	}
-
-	public UUID getUserId() {
-		return userId;
-	}
-
-	public void setUserId(UUID userId) {
-		this.userId = userId;
-	}
-
-	public String getTokenJti() {
-		return tokenJti;
-	}
-
-	public void setTokenJti(String tokenJti) {
-		this.tokenJti = tokenJti;
-	}
-
-	public String getUserAgent() {
-		return userAgent;
-	}
-
-	public void setUserAgent(String userAgent) {
-		this.userAgent = userAgent;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
-
-	public Instant getRevokedAt() {
-		return revokedAt;
-	}
-
-	public void setRevokedAt(Instant revokedAt) {
-		this.revokedAt = revokedAt;
-	}
 }

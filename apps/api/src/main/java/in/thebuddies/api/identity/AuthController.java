@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Auth: email OTP + Telegram (+ Google via /oauth2/authorization/google).
@@ -25,23 +26,17 @@ import jakarta.validation.constraints.NotBlank;
 @RestController
 @RequestMapping("/api/v1/auth")
 @Validated
+@RequiredArgsConstructor
 public class AuthController {
 
 	private final AuthService authService;
 	private final TelegramAuthService telegramAuth;
-	private final boolean googleEnabled;
-	private final String telegramBotUsername;
 
-	public AuthController(
-		AuthService authService,
-		TelegramAuthService telegramAuth,
-		@Value("${app.auth.google.enabled:false}") boolean googleEnabled,
-		@Value("${app.auth.telegram.bot-username:}") String telegramBotUsername) {
-		this.authService = authService;
-		this.telegramAuth = telegramAuth;
-		this.googleEnabled = googleEnabled;
-		this.telegramBotUsername = telegramBotUsername == null ? "" : telegramBotUsername;
-	}
+	@Value("${app.auth.google.enabled:false}")
+	private final boolean googleEnabled;
+
+	@Value("${app.auth.telegram.bot-username:}")
+	private final String telegramBotUsername;
 
 	public record EmailOtpRequest(@NotBlank @Email String email) {
 	}

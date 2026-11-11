@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import in.thebuddies.api.identity.TokenService;
+import in.thebuddies.api.nearby.NearbyAvailabilityNotifyService;
 import in.thebuddies.api.notify.NotificationService;
 import in.thebuddies.api.profile.ProfileService;
 import in.thebuddies.api.profile.ProfileStatus;
@@ -28,6 +29,7 @@ import in.thebuddies.api.profile.UserAccountRepository;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Block, report, favorites, icebreakers.
@@ -37,6 +39,7 @@ import jakarta.validation.constraints.Size;
 @RestController
 @RequestMapping("/api/v1")
 @Validated
+@RequiredArgsConstructor
 public class SocialController {
 
 	private final UserBlockRepository blocks;
@@ -46,23 +49,7 @@ public class SocialController {
 	private final ProfileService profiles;
 	private final TokenService tokens;
 	private final NotificationService notifications;
-
-	public SocialController(
-		UserBlockRepository blocks,
-		FavoriteRepository favorites,
-		ModerationReportRepository reports,
-		UserAccountRepository users,
-		ProfileService profiles,
-		TokenService tokens,
-		NotificationService notifications) {
-		this.blocks = blocks;
-		this.favorites = favorites;
-		this.reports = reports;
-		this.users = users;
-		this.profiles = profiles;
-		this.tokens = tokens;
-		this.notifications = notifications;
-	}
+	private final NearbyAvailabilityNotifyService nearbyAvailabilityNotify;
 
 	public record BlockBody(@NotNull UUID userId) {
 	}
@@ -163,6 +150,9 @@ public class SocialController {
 		UserAccount account = users.findById(me)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 		notifications.touchPresence(account);
+		if (account.isCompanionEnabled()) {
+			nearbyAvailabilityNotify.onCompanionBecameAvailable(me);
+		}
 		Map<String, Object> out = new LinkedHashMap<>();
 		out.put("onlineNow", account.isOnlineNow());
 		out.put("lastSeenAt", account.getLastSeenAt() == null ? "" : account.getLastSeenAt().toString());

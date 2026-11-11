@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 import in.thebuddies.api.profile.UserAccount;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 
 /**
  * After Google login, issue app JWT and redirect to web callback.
@@ -21,17 +22,13 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author code.papu
  */
 @Component
+@RequiredArgsConstructor
 public class GoogleOAuthSuccessHandler implements AuthenticationSuccessHandler {
 
 	private final AuthService authService;
-	private final String webCallback;
 
-	public GoogleOAuthSuccessHandler(
-		AuthService authService,
-		@Value("${app.auth.web-callback:http://localhost:3000/auth/callback}") String webCallback) {
-		this.authService = authService;
-		this.webCallback = webCallback;
-	}
+	@Value("${app.auth.web-callback:http://localhost:3000/auth/callback}")
+	private final String webCallback;
 
 	@Override
 	public void onAuthenticationSuccess(

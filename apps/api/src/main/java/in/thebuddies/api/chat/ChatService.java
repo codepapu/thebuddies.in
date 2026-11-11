@@ -19,6 +19,7 @@ import in.thebuddies.api.booking.Booking;
 import in.thebuddies.api.booking.BookingStatus;
 import in.thebuddies.api.booking.BookingService;
 import in.thebuddies.api.profile.UserAccountRepository;
+import lombok.RequiredArgsConstructor;
 
 /**
  * Booking-scoped human chat (no AI). Soft leak detection for phone/UPI.
@@ -26,6 +27,7 @@ import in.thebuddies.api.profile.UserAccountRepository;
  * @author code.papu
  */
 @Service
+@RequiredArgsConstructor
 public class ChatService {
 
 	private static final Pattern LEAK = Pattern.compile(
@@ -35,17 +37,6 @@ public class ChatService {
 	private final BookingService bookings;
 	private final UserAccountRepository users;
 	private final SimpMessagingTemplate broker;
-
-	public ChatService(
-		ChatMessageRepository messages,
-		BookingService bookings,
-		UserAccountRepository users,
-		SimpMessagingTemplate broker) {
-		this.messages = messages;
-		this.bookings = bookings;
-		this.users = users;
-		this.broker = broker;
-	}
 
 	public Map<String, Object> toView(ChatMessage m) {
 		Map<String, Object> v = new LinkedHashMap<>();

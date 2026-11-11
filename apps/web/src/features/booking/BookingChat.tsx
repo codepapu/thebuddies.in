@@ -6,11 +6,14 @@ import { useRouter } from "next/navigation";
 import {
   Booking,
   blockUser,
+  bookingCheckIn,
+  bookingCheckOut,
   fetchBooking,
   fetchMe,
   fetchMessages,
   reportUser,
   sendMessage,
+  triggerSos,
 } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
 import { CallRoom } from "@/features/booking/CallRoom";
@@ -113,6 +116,67 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
             onClick={() => setCallMode("VIDEO")}
           >
             Join video
+          </button>
+        </div>
+      ) : null}
+
+      {booking?.mode === "OFFLINE" ? (
+        <div className="flex flex-wrap gap-2 text-sm">
+          <button
+            type="button"
+            className="border px-3 py-1"
+            onClick={() => {
+              const token = getAccessToken();
+              if (!token) return;
+              void bookingCheckIn(token, bookingId).then(() => setTick((t) => t + 1));
+            }}
+          >
+            I’ve arrived
+          </button>
+          <button
+            type="button"
+            className="border px-3 py-1"
+            onClick={() => {
+              const token = getAccessToken();
+              if (!token) return;
+              void bookingCheckOut(token, bookingId).then(() => setTick((t) => t + 1));
+            }}
+          >
+            Session ended
+          </button>
+          <button
+            type="button"
+            className="border border-red-400/50 px-3 py-1 text-red-200"
+            onClick={() => {
+              const token = getAccessToken();
+              if (!token) return;
+              void triggerSos(token, bookingId, { message: "SOS from booking" });
+            }}
+          >
+            SOS
+          </button>
+          <button
+            type="button"
+            className="border px-3 py-1"
+            onClick={() => {
+              const token = getAccessToken();
+              if (!token) return;
+              void fetch(
+                `${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080"}/api/v1/bookings/${bookingId}/ics`,
+                { headers: { Authorization: `Bearer ${token}` } },
+              )
+                .then((r) => r.blob())
+                .then((blob) => {
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = `booking-${bookingId}.ics`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                });
+            }}
+          >
+            .ics
           </button>
         </div>
       ) : null}

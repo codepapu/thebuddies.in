@@ -9,6 +9,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Who joined / left a booking call — never stores media.
@@ -17,6 +19,8 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "call_audit_events")
+@Getter
+@Setter
 public class CallAuditEvent {
 
 	@Id
@@ -41,59 +45,4 @@ public class CallAuditEvent {
 	@Column(name = "created_at", nullable = false)
 	private Instant createdAt;
 
-	public UUID getId() {
-		return id;
-	}
-
-	public void setId(UUID id) {
-		this.id = id;
-	}
-
-	public UUID getBookingId() {
-		return bookingId;
-	}
-
-	public void setBookingId(UUID bookingId) {
-		this.bookingId = bookingId;
-	}
-
-	public UUID getUserId() {
-		return userId;
-	}
-
-	public void setUserId(UUID userId) {
-		this.userId = userId;
-	}
-
-	public String getEventType() {
-		return eventType;
-	}
-
-	public void setEventType(String eventType) {
-		this.eventType = eventType;
-	}
-
-	public String getCallMode() {
-		return callMode;
-	}
-
-	public void setCallMode(String callMode) {
-		this.callMode = callMode;
-	}
-
-	public String getDetail() {
-		return detail;
-	}
-
-	public void setDetail(String detail) {
-		this.detail = detail;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
-	}
-
-	public void setCreatedAt(Instant createdAt) {
-		this.createdAt = createdAt;
-	}
 }

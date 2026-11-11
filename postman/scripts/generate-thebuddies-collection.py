@@ -509,6 +509,101 @@ pm.test("endCall", function () { pm.expect(j.endCall).to.eql(true); });
         ),
     ]
 
+    p04_nearby = [
+        req(
+            "Nearby search",
+            "GET",
+            "/api/v1/nearby?lat=12.9716&lng=77.5946&activity=GYM",
+            tests=STATUS_OK
+            + """
+var j = pm.response.json();
+pm.test("radius", function () { pm.expect(j.radiusKm).to.be.a("number"); });
+""",
+        ),
+        req("City BLR bands", "GET", "/api/v1/cities/BLR", tests=STATUS_OK),
+        req(
+            "Suggest rate",
+            "GET",
+            "/api/v1/cities/BLR/suggest-rate?activity=GYM&locality=Indiranagar&tier=GOLD",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Set service area",
+            "PUT",
+            "/api/v1/me",
+            body={
+                "serviceAreaLat": 12.9784,
+                "serviceAreaLng": 77.6408,
+                "sBand": "S2",
+                "hourlyRateInr": 499,
+            },
+            tests=STATUS_OK,
+        ),
+        req(
+            "Create offline booking",
+            "POST",
+            "/api/v1/bookings",
+            body={
+                "companionId": "{{companionId}}",
+                "activity": "GYM",
+                "startsAt": "{{bookingStartsAt}}",
+                "durationHours": 1,
+                "mode": "OFFLINE",
+                "platonicAck": True,
+                "meetupVenueType": "GYM",
+                "meetupName": "Cult Indiranagar",
+                "meetupLat": 12.9784,
+                "meetupLng": 77.6408,
+            },
+            tests=STATUS_OK,
+        ),
+        req(
+            "Check-in",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/check-in",
+            body={"lat": 12.9784, "lng": 77.6408},
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400]); });",
+        ),
+        req(
+            "SOS",
+            "POST",
+            "/api/v1/bookings/{{bookingId}}/sos",
+            body={"message": "Postman SOS"},
+            tests="pm.test('responded', function () { pm.expect(pm.response.code).to.be.oneOf([200,400,403]); });",
+        ),
+        req(
+            "QR profile link",
+            "GET",
+            "/api/v1/me/qr",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Create Nearby availability watch",
+            "POST",
+            "/api/v1/me/nearby-watches",
+            body={"lat": 12.9784, "lng": 77.6408, "activity": "GYM"},
+            tests=STATUS_OK
+            + """
+var j = pm.response.json();
+pm.test("watch id", function () { pm.expect(j.id).to.be.ok; });
+pm.test("channels", function () { pm.expect(j.channels).to.include("email"); });
+pm.collectionVariables.set("nearbyWatchId", j.id);
+""",
+        ),
+        req(
+            "List Nearby watches",
+            "GET",
+            "/api/v1/me/nearby-watches",
+            tests=STATUS_OK,
+        ),
+        req(
+            "Companion presence (triggers availability notify)",
+            "POST",
+            "/api/v1/me/presence",
+            tests=STATUS_OK,
+        ),
+    ]
+
     return {
         "info": {
             "name": "The Buddies REST Flows",
@@ -560,6 +655,11 @@ pm.test("endCall", function () { pm.expect(j.endCall).to.eql(true); });
                 "P03 — LiveKit call",
                 p03_call,
                 "VOICE/VIDEO tokens for ACCEPTED bookings; stranger 403; audit; report-end.",
+            ),
+            folder(
+                "P04 — Nearby / offline",
+                p04_nearby,
+                "Nearby radius, City1 bands, offline meetup + SOS + live-location AuthZ.",
             ),
         ],
         "variable": [

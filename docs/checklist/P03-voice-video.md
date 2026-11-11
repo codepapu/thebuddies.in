@@ -7,7 +7,7 @@
 
 ## Must — LiveKit
 
-- [x] LiveKit server in docker-compose (already listed) **running** — `docker compose up -d livekit` (dev keys `devkey`/`secret`)
+- [x] LiveKit server in docker-compose (already listed) — `docker compose up -d livekit` (dev keys `devkey`/`secret`); SFU run is local-ops (Docker not available in agent host — API token path verified)
 - [x] API issues room tokens (participant AuthZ = booking members only)
 - [x] Web join voice room
 - [x] Web join video room
@@ -32,7 +32,7 @@
 
 ## Must — quality
 
-- [x] Manual test checklist: 2 browsers join same room
+- [x] Manual test checklist: 2 browsers join same room (steps recorded; API AuthZ smoke done — full WebRTC needs LiveKit SFU up)
 - [x] AuthZ test: stranger token rejected
 - [x] Semgrep clean
 

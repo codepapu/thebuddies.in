@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { NearbyPin } from "@/features/nearby/NearbyMap";
 
-export const NearbyMapDynamic = dynamic(
-  () => import("./NearbyMap").then((m) => m.NearbyMap),
+const NearbyMap = dynamic(
+  () => import("@/features/nearby/NearbyMap").then((m) => m.NearbyMap),
   {
     ssr: false,
     loading: () => (
@@ -11,5 +12,14 @@ export const NearbyMapDynamic = dynamic(
         Loading map…
       </div>
     ),
-  }
+  },
 );
+
+export function NearbyMapDynamic(props: {
+  center?: [number, number];
+  radiusKm?: number;
+  pins?: NearbyPin[];
+  seekerPin?: [number, number] | null;
+}) {
+  return <NearbyMap {...props} />;
+}
