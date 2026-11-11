@@ -47,8 +47,8 @@ Copy into each phase file (already present on P01+; add if missing):
 
 ## Current pointer
 
-**Active phase:** **P05** (subscriptions Silver→Business + closed-loop coins).  
-Do not start P08 AI before P05 core money entitlements.
+**Active phase:** **P05 complete** (subscriptions + coins). Next: **P06** trust / legal / ops.  
+Do not start P08 AI before P06 trust gates.
 
 ## Coverage
 

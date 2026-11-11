@@ -71,7 +71,7 @@ Do **not** push this phase's completion to GitHub until all three pass — even 
 
 - [x] **Check 1 — code:** Must items match real API/UI/AuthZ (no false `[x]`) — `billing/` entitlements, ledger, Instant Book, admin grant, Business lead, Nearby fairness
 - [x] **Check 2 — checklist/docs + Postman:** Exit criteria + Semgrep 0 + `SubscriptionAuthzTest` + live API smoke + Postman P05 folder
-- [ ] **Check 3 — fresh smoke / owner:** Live smoke passed 2026-11-11 — **say YES to close + push**
+- [x] **Check 3 — fresh smoke / owner:** Live smoke passed 2026-11-11; owner YES to close + push
 
 **Push allowed only when all three are `[x]`.** (Rule: `.cursor/rules/thebuddies-phase-gate.mdc`)
 
