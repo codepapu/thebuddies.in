@@ -13,7 +13,9 @@ import org.springframework.data.repository.query.Param;
  */
 public interface BookingRepository extends JpaRepository<Booking, UUID> {
 
-	List<Booking> findBySeekerIdOrderByCreatedAtDesc(UUID seekerId);
+	List<Booking> findTop100BySeekerIdOrderByCreatedAtDesc(UUID seekerId);
+
+	List<Booking> findTop100ByCompanionIdOrderByCreatedAtDesc(UUID companionId);
 
 	List<Booking> findByCompanionIdOrderByCreatedAtDesc(UUID companionId);
 

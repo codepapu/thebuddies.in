@@ -307,4 +307,28 @@ public class UserAccount {
 
 	@Column(name = "business_sla_notes", length = 2000)
 	private String businessSlaNotes;
+
+	@Column(nullable = false)
+	private boolean suspended;
+
+	@Column(name = "shadow_banned", nullable = false)
+	private boolean shadowBanned;
+
+	@Column(name = "suspend_reason", length = 500)
+	private String suspendReason;
+
+	@Column(name = "demo_profile", nullable = false)
+	private boolean demoProfile;
+
+	@Column(name = "device_fingerprint_hint", length = 128)
+	private String deviceFingerprintHint;
+
+	@Column(name = "pwd_friendly_meetup", nullable = false)
+	private boolean pwdFriendlyMeetup;
+
+	@Column(name = "deleted_at")
+	private Instant deletedAt;
+
+	@Column(name = "ban_appeal_used", nullable = false)
+	private boolean banAppealUsed;
 }

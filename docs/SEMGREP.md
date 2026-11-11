@@ -32,3 +32,9 @@ ln -sf ../../scripts/git/pre-push-sast.sh .git/hooks/pre-push
 ## Agent rule
 
 `.cursor/rules/thebuddies-sast.mdc` — mandatory before push.
+
+## Not a formatter
+
+Semgrep catches security / ban patterns. It does **not** enforce Prettier or Spotless.
+Style consistency is `thebuddies-code-style.mdc` + `npm run lint` (web) + compile (api).
+User-facing prose is `thebuddies-copy` — also required in phase Check 2 when strings change.

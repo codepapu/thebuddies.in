@@ -47,7 +47,7 @@ New/                          # git root
 - Do not use `--no-verify` unless owner asks
 - Keep commits focused; message explains **why**
 - **Before push:** `./scripts/git/semgrep-gate.sh` (0 findings) — see `docs/SEMGREP.md`
-- **Phase completion push:** all Must `[x]` **and** triple-check Check 1+2+3 recorded on the phase file — see `.cursor/rules/thebuddies-phase-gate.mdc`. Check 2 requires **functional test of all phase APIs** + **Postman update** (`.cursor/rules/thebuddies-postman-api.mdc`, `postman/`). Do not start the next phase until then.
+- **Phase completion push:** all Must `[x]` **and** triple-check Check 1+2+3 recorded on the phase file — see `.cursor/rules/thebuddies-phase-gate.mdc`. Check 2 requires **functional test of all phase APIs** + **Postman update** + **Semgrep 0** + **style consistency on touched files** + **copy pass** when user-facing strings changed (`.cursor/skills/thebuddies-copy`). Do not start the next phase until then. Do not push if style or copy are not ready.
 
 ## Update local OSS clones
 

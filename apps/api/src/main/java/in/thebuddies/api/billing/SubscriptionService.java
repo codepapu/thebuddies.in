@@ -148,7 +148,7 @@ public class SubscriptionService {
 	public int applyDueChanges() {
 		int n = 0;
 		Instant now = Instant.now();
-		for (UserAccount u : users.findAll()) {
+		for (UserAccount u : users.findWithActiveSubscriptionSchedule()) {
 			if (u.getSubscriptionGraceUntil() != null && now.isAfter(u.getSubscriptionGraceUntil())) {
 				PlanEntitlements from = PlanEntitlements.from(u.getSubscriptionTier());
 				applyImmediate(u, from, PlanEntitlements.SILVER, "GRACE_EXPIRED", "Failed payment grace ended");
@@ -182,7 +182,7 @@ public class SubscriptionService {
 		int n = 0;
 		Instant now = Instant.now();
 		Instant windowEnd = now.plus(3, ChronoUnit.DAYS);
-		for (UserAccount u : users.findAll()) {
+		for (UserAccount u : users.findWithActiveSubscriptionSchedule()) {
 			if (u.getSubscriptionPeriodEnd() == null) {
 				continue;
 			}

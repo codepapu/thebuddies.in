@@ -25,6 +25,7 @@ import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
 import in.thebuddies.api.social.ModerationReport;
 import in.thebuddies.api.social.ModerationReportRepository;
+import in.thebuddies.api.trust.FeatureFlagService;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -45,15 +46,20 @@ public class CallService {
 	private final ModerationReportRepository reports;
 	private final LiveKitTokenIssuer tokens;
 	private final CoinWalletService coins;
+	private final FeatureFlagService flags;
 
 	@Value("${app.livekit.room-grace-minutes:15}")
-	private final long graceMinutes;
+	private long graceMinutes;
 
 	@Value("${app.livekit.recording-enabled:false}")
-	private final boolean recordingEnabled;
+	private boolean recordingEnabled;
 
 	@Transactional
 	public Map<String, Object> issueToken(UUID userId, UUID bookingId, CallMode mode) {
+		flags.assertNotMaintenance();
+		if (mode == CallMode.VIDEO) {
+			flags.assertEnabled("VIDEO_CALLS", "Video calls temporarily disabled");
+		}
 		Booking booking = bookings.requireParticipant(userId, bookingId);
 		assertCallAllowed(booking, mode);
 		UserAccount me = requireVerified(userId);

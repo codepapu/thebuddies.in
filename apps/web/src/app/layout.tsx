@@ -18,6 +18,11 @@ export const metadata: Metadata = {
   title: "The Buddies — thebuddies.in",
   description:
     "Verified platonic buddies for gym, dinner, study, and safe hangouts in India.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "The Buddies",
+  },
 };
 
 export default function RootLayout({

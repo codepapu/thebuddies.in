@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Booking, bookingAction, fetchBookings, fetchMe } from "@/lib/api";
 import { getAccessToken } from "@/lib/auth";
+import { OfflineBanner } from "@/features/trust/OfflineBanner";
 
 export function BookingsList() {
   const router = useRouter();
@@ -50,6 +51,7 @@ export function BookingsList() {
           Find companions
         </Link>
       </div>
+      <OfflineBanner />
       {error ? <p className="text-sm text-red-300">{error}</p> : null}
       {items.length === 0 ? (
         <p className="text-[var(--muted)]">No bookings yet.</p>

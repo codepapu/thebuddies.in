@@ -34,8 +34,10 @@ Agents **must Read the listed rules before the first edit.** If a listed file ca
 |---------|-----------|
 | UI / Next / CSS | `.cursor/rules/thebuddies-ui-ux.mdc` · `thebuddies-frontend-architecture.mdc` · skill `thebuddies-frontend` |
 | API / Java | skill `thebuddies-backend` · `thebuddies-java21.mdc` · `thebuddies-api-contracts.mdc` · `thebuddies-postman-api.mdc` |
+| DB schema / list APIs | `.cursor/rules/thebuddies-table-design.mdc` · `docs/TABLE-DESIGN.md` |
+| User-facing copy (legal, Help, empty/error, banners, FAQ) | `.cursor/rules/thebuddies-copy.mdc` · skill `thebuddies-copy` · `docs/COPY-VOICE.md` |
 | Scaffold / git / Docker | skill `thebuddies-develop` |
-| Before push | Semgrep 0 · phase triple-check · **Postman + functional test** (`postman/`, `thebuddies-postman-api.mdc`) |
+| Before push | Semgrep 0 · style consistency on touched files · **copy pass** if strings changed · phase triple-check · **Postman + functional test** |
 
 ## From Peopleboards — kept vs skipped
 
@@ -63,9 +65,11 @@ Agents **must Read the listed rules before the first edit.** If a listed file ca
 ✅ Development started — implement in `apps/api` + `apps/web` per phase files in `docs/checklist/` (one phase at a time; do not skip Must items)
 ✅ Phase triple-check (Check 1 + 2 + 3) recorded before GitHub push of phase completion — see thebuddies-phase-gate.mdc
 ✅ Before phase push: functionally test all phase APIs + update Postman collection (`postman/`) — see thebuddies-postman-api.mdc
+✅ User-facing copy human-checked (`thebuddies-copy`) when strings changed — no AI brochure tone
+✅ Touched code style matches neighbours (`thebuddies-code-style`) — do not push mixed-style islands
 ```
 
 ## Git
 
 Commit only when the user asks. Do not push unless asked. Do not skip hooks unless the user explicitly requests.  
-**Phase completion push:** refuse / warn until the active `docs/checklist/P0x-*.md` has all three triple-check boxes `[x]`, Semgrep 0, **and** Postman + functional test for that phase.
+**Phase completion push:** refuse / warn until the active `docs/checklist/P0x-*.md` has all three triple-check boxes `[x]`, Semgrep 0, Postman + functional test, **style consistency**, and **copy pass** (when user-facing strings changed).

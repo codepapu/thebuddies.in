@@ -64,9 +64,14 @@ export function AdminQueue() {
         <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold">
           Verify queue
         </h1>
-        <Link href="/me" className="text-sm underline">
-          Back to profile
-        </Link>
+        <div className="flex gap-4 text-sm">
+          <Link href="/admin/trust" className="underline">
+            Trust ops
+          </Link>
+          <Link href="/me" className="underline">
+            Back to profile
+          </Link>
+        </div>
       </div>
 
       {error ? <p className="text-sm text-red-300">{error}</p> : null}

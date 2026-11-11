@@ -50,6 +50,23 @@ export default async function HomePage() {
                 : "offline (start apps/api)"}
             </span>
           </div>
+          <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--muted)]">
+            <a href="/help" className="hover:text-[var(--accent)]">
+              Help
+            </a>
+            <a href="/legal/terms" className="hover:text-[var(--accent)]">
+              Terms
+            </a>
+            <a href="/legal/privacy" className="hover:text-[var(--accent)]">
+              Privacy
+            </a>
+            <a href="/legal/community" className="hover:text-[var(--accent)]">
+              Community
+            </a>
+            <a href="/status" className="hover:text-[var(--accent)]">
+              Status
+            </a>
+          </p>
         </div>
       </section>
 

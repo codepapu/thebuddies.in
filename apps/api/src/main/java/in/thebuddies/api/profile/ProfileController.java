@@ -66,7 +66,8 @@ public class ProfileController {
 		@Size(max = 8) String sBand,
 		@Size(max = 500) String citiesServed,
 		Boolean vacationPause,
-		Boolean visitorMode) {
+		Boolean visitorMode,
+		Boolean pwdFriendlyMeetup) {
 	}
 
 	public record VibeRequest(
@@ -119,7 +120,8 @@ public class ProfileController {
 			body.sBand(),
 			body.citiesServed(),
 			body.vacationPause(),
-			body.visitorMode());
+			body.visitorMode(),
+			body.pwdFriendlyMeetup());
 		return profiles.toView(profiles.updateProfile(id, cmd));
 	}
 
@@ -140,7 +142,7 @@ public class ProfileController {
 			profiles.updateProfile(id, new ProfileUpdateCommand(
 				null, null, null, null, null, null, null, null, null,
 				null, null, null, null, null, null, null, null, null, true,
-				null, null, null, null, null, null, null, null, null, null));
+				null, null, null, null, null, null, null, null, null, null, null));
 		}
 		return profiles.toView(profiles.saveVibe(
 			id,

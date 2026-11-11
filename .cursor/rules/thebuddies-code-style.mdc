@@ -7,30 +7,43 @@ alwaysApply: true
 
 Adapted from Peopleboards `peopleboards-code-style.mdc`.
 
-## Format before share
+## Future-developer test
+
+Before you leave a file: would another senior engineer open it and feel oriented in under a minute? Same patterns as neighbours, no surprise style islands, no half-migrated Lombok/`var` mixes.
+
+## Format before share / push
 
 | Surface | Format / check |
 |---------|----------------|
-| Next.js (`apps/web`) | Prettier + ESLint on touched files |
-| Spring (`apps/api`) | Spotless or project formatter — touched files only |
+| Next.js (`apps/web`) | `npm run lint` on touched files; match existing Prettier-like spacing (2-space, no trailing clutter). Add Prettier when wired — until then **match the file you touch**. |
+| Spring (`apps/api`) | Spaces indent; no wildcard imports; Spotless when wired — until then **match the file**. Compile must be clean. |
 | Docs / MD | Keep existing markdown style |
 
-Do **not** reformat unrelated files.
+Do **not** reformat unrelated files. Do **not** push a slice that mixes two styles in the same touched module (e.g. one method with braces-on-new-line while the class uses K&R).
 
 ## Style
 
 **Java (Spring Boot 3 / Java 21)**
 
 - Spaces indent (Spring Boot default); match the file.
-- No wildcard imports.
-- Lombok: `@Getter`/`@Setter` on entities; `@RequiredArgsConstructor` (+ `@Slf4j`) on Spring beans; keep manual ctors when they transform `@Value` (Duration, MinIO client, etc.).
+- No wildcard imports; explicit types; braces always `{}`.
+- Lombok: `@Getter`/`@Setter` on entities; `@RequiredArgsConstructor` (+ `@Slf4j`) on Spring beans; **non-final** `@Value` fields (or manual ctor) — never leave broken Lombok+`@Value` finals.
 - `@author code.papu` on new types.
-- Prefer existing package layout: `identity`, `profile`, `booking`, `nearby`, `billing`, `chat`, `media`, `admin`.
+- Package layout: `identity`, `profile`, `booking`, `nearby`, `offline`, `billing`, `chat`, `call`, `media`, `notify`, `social`, `trust`, `admin`, `config`, `catalog`.
+- DTOs as `record` at API edge; entities stay classes.
 
 **TypeScript / React (Next.js)**
 
-- Prettier defaults of the repo; single style across app.
-- Feature folders over flat dumps; keep `components/ui` flat for shadcn.
+- Match repo spacing; feature folders under `src/features/*`; keep `components/ui` flat for shadcn.
+- Client components only when needed (`"use client"`); server pages stay thin.
+- Typed API helpers in `src/lib/api.ts` — no ad-hoc `fetch` with silent errors.
+
+## Consistency (same change)
+
+- Naming: same vocabulary as nearby code (`requireVerified`, `toView`, Problem-style errors).
+- Errors: explicit status + message; no empty catch.
+- AuthZ: API twin for every new gated UI.
+- User-facing strings: skill **`thebuddies-copy`** (human tone).
 
 ## File size (mandatory)
 
@@ -41,12 +54,15 @@ Hand-written product source **≤ 8000 lines** (`wc -l`). If already over — pe
 - Commit only when the user asks. Do not push unless asked.
 - Do not advise `--no-verify` unless the user explicitly requests it.
 - **Never commit `resource/`**, `.env`, credentials, bulky clones.
+- Before phase push: Semgrep 0 + style/format consistent on touched paths + copy pass if UI strings changed.
 
 ## Checklist
 
 ```text
-✅ Format only files this change touches
+✅ Format / style match neighbours in every touched file
 ✅ @author code.papu on new Java types
 ✅ ≤ 8000 lines; peel mega-files
+✅ User copy human-checked when strings changed
 ❌ Mass-reformat / skip hooks / commit resource/
+❌ Push with mixed style islands or AI brochure copy
 ```

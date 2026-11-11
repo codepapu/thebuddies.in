@@ -617,3 +617,161 @@ export async function postEarningsCalc(
     body: JSON.stringify(body),
   }) as Promise<Record<string, unknown>>;
 }
+
+export type HelpArticle = {
+  slug: string;
+  title: string;
+  category: string;
+  body: string;
+};
+
+export async function fetchPublicHelp() {
+  const res = await fetch(`${API_URL}/api/v1/public/help`);
+  if (!res.ok) await parseError(res);
+  return res.json() as Promise<HelpArticle[]>;
+}
+
+export async function fetchPublicStatus() {
+  const res = await fetch(`${API_URL}/api/v1/public/status`);
+  if (!res.ok) await parseError(res);
+  return res.json() as Promise<{
+    status: string;
+    brand: string;
+    backupRetention?: string;
+    flags?: { key: string; enabled: boolean; note: string }[];
+  }>;
+}
+
+export async function joinCityWaitlist(email: string, city: string) {
+  const res = await fetch(`${API_URL}/api/v1/public/city-waitlist`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ email, city }),
+  });
+  if (!res.ok) await parseError(res);
+  return res.json() as Promise<{ status: string; city: string }>;
+}
+
+export async function exportMyData(token: string) {
+  return authJson(token, "/api/v1/trust/me/export") as Promise<Record<string, unknown>>;
+}
+
+export async function deleteMyAccount(token: string) {
+  return authJson(token, "/api/v1/trust/me/delete", { method: "POST" });
+}
+
+export async function rateBooking(
+  token: string,
+  body: {
+    bookingId: string;
+    stars: number;
+    reviewText?: string;
+    feltSafe?: boolean;
+  },
+) {
+  return authJson(token, "/api/v1/trust/ratings", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function openDispute(
+  token: string,
+  body: {
+    bookingId: string;
+    reasonCode: string;
+    details?: string;
+    evidenceKey?: string;
+  },
+) {
+  return authJson(token, "/api/v1/trust/disputes", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function postSupportTicket(
+  token: string,
+  body: { email: string; category: string; subject: string; body: string },
+) {
+  return authJson(token, "/api/v1/trust/support-tickets", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function postBanAppeal(token: string, reason: string) {
+  return authJson(token, "/api/v1/trust/ban-appeals", {
+    method: "POST",
+    body: JSON.stringify({ reason }),
+  });
+}
+
+export async function redeemPromo(token: string, code: string) {
+  return authJson(token, "/api/v1/trust/promo/redeem", {
+    method: "POST",
+    body: JSON.stringify({ code }),
+  });
+}
+
+export async function postFeedback(token: string, kind: string, body: string) {
+  return authJson(token, "/api/v1/trust/feedback", {
+    method: "POST",
+    body: JSON.stringify({ kind, body }),
+  });
+}
+
+export async function adminListReports(token: string) {
+  return authJson(token, "/api/v1/admin/trust/reports") as Promise<
+    Record<string, unknown>[]
+  >;
+}
+
+export async function adminListDisputes(token: string) {
+  return authJson(token, "/api/v1/admin/trust/disputes") as Promise<
+    Record<string, unknown>[]
+  >;
+}
+
+export async function adminDecideDispute(
+  token: string,
+  id: string,
+  decision: string,
+  note?: string,
+) {
+  return authJson(token, `/api/v1/admin/trust/disputes/${id}/decide`, {
+    method: "POST",
+    body: JSON.stringify({ decision, note }),
+  });
+}
+
+export async function adminListFlags(token: string) {
+  return authJson(token, "/api/v1/admin/trust/flags") as Promise<
+    { key: string; enabled: boolean; note: string }[]
+  >;
+}
+
+export async function adminSetFlag(token: string, key: string, enabled: boolean) {
+  return authJson(token, `/api/v1/admin/trust/flags/${key}`, {
+    method: "POST",
+    body: JSON.stringify({ enabled }),
+  });
+}
+
+export async function adminWarnUser(token: string, userId: string, reason?: string) {
+  return authJson(token, `/api/v1/admin/trust/users/${userId}/warn`, {
+    method: "POST",
+    body: JSON.stringify({ reason }),
+  });
+}
+
+export async function adminSuspendUser(
+  token: string,
+  userId: string,
+  reason?: string,
+) {
+  return authJson(token, `/api/v1/admin/trust/users/${userId}/suspend`, {
+    method: "POST",
+    body: JSON.stringify({ reason }),
+  });
+}

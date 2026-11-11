@@ -11,7 +11,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface AppNotificationRepository extends JpaRepository<AppNotification, UUID> {
 
-	List<AppNotification> findByUserIdOrderByCreatedAtDesc(UUID userId);
+	List<AppNotification> findTop100ByUserIdOrderByCreatedAtDesc(UUID userId);
 
 	boolean existsByUserIdAndTypeAndBookingIdAndCreatedAtAfter(
 		UUID userId, String type, UUID bookingId, Instant createdAt);

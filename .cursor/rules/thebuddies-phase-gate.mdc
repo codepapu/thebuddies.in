@@ -18,10 +18,10 @@ Run **Check 1 → Check 2 → Check 3** (separate passes; do not rubber-stamp).
 | Pass | Who / what | Must confirm |
 |------|------------|--------------|
 | **Check 1** | Agent vs code | Every **Must** (and shipped audit items claimed done) matches real API/UI/AuthZ; no false `[x]` |
-| **Check 2** | Agent vs checklist + docs + **Postman** | Exit criteria; Semgrep 0; AuthZ tests green; **all phase APIs functionally tested**; **Postman collection updated** for this phase (`thebuddies-postman-api.mdc`) |
+| **Check 2** | Agent vs checklist + docs + **Postman** + **style** + **copy** | Exit criteria; Semgrep 0; AuthZ tests green; **all phase APIs functionally tested**; **Postman updated**; **touched files style-consistent**; **user-facing copy pass** (`thebuddies-copy`) |
 | **Check 3** | Owner or fresh re-verify | End-to-end smoke on a clean run; owner agrees phase closed |
 
-### Check 2 — Postman + functional test (mandatory)
+### Check 2 — Postman + functional test + style + copy (mandatory)
 
 Before marking Check 2 `[x]`:
 
@@ -29,6 +29,15 @@ Before marking Check 2 `[x]`:
 2. Update `postman/collections/TheBuddies-REST-Flows.postman_collection.json` (via generator) so the phase folder covers those endpoints.
 3. Confirm `postman/flows/README.md` lists the phase folder.
 4. Do **not** treat springdoc alone as enough — Postman flow suite is required (Peopleboards pattern).
+5. **Semgrep** `./scripts/git/semgrep-gate.sh` → **0 findings**.
+6. **Style:** touched Java/TS files match neighbours (no mixed indent/Lombok/`@Value` islands); lint/compile clean on touched surfaces (`thebuddies-code-style.mdc`).
+7. **Copy:** if any user-facing static text changed, complete skill **`thebuddies-copy`** checklist and note **copy pass** on the phase file. Do not push brochure/AI-sounding legal, Help, empty states, or banners.
+8. **Table design:** if schema or list endpoints changed, confirm Flyway indexes + DB-side caps per **`thebuddies-table-design.mdc`** (no new unbounded `findAll` product lists).
+
+```text
+✅ Functional APIs + Postman + Semgrep 0 + style OK + copy pass (when strings changed)
+❌ Push while style is inconsistent or user copy still reads AI-generated
+```
 
 Record all three checks in the phase file under **`## Triple-check before GitHub push`**. Only when all three are `[x]` may you push phase completion work.
 
@@ -37,10 +46,11 @@ Record all three checks in the phase file under **`## Triple-check before GitHub
 ```text
 ✅ Local commits OK when the owner asks (WIP on an open phase)
 ✅ git push for phase completion ONLY after Check 1+2+3 = pass
-✅ Check 2 includes functional test of all phase endpoints + Postman update
+✅ Check 2 includes functional test + Postman + Semgrep 0 + style + copy pass
 ✅ Semgrep gate still mandatory before every push (0 findings)
 ❌ Push “phase done” while any Must is open
 ❌ Push without Postman coverage for that phase’s new/changed APIs
+❌ Push with inconsistent code style or AI-sounding user copy
 ❌ Skip a check because “it looks finished”
 ❌ Start P(n+1) before P(n) triple-check is recorded
 ```

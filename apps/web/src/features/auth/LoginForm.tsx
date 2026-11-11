@@ -122,6 +122,14 @@ export function LoginForm() {
               placeholder="you@email.com"
             />
           </label>
+          <p className="text-xs leading-relaxed text-[var(--muted)]">
+            You must be 18 or older. Hangouts stay platonic — gym, study, café —
+            not dating-for-hire.{" "}
+            <a href="/legal/terms" className="underline">
+              Read the terms
+            </a>
+            .
+          </p>
           <button
             type="submit"
             disabled={busy}

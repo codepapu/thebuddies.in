@@ -51,6 +51,7 @@ public class SecurityConfig {
 					"/swagger-ui.html",
 					"/api/v1/health",
 					"/api/v1/auth/**",
+					"/api/v1/public/**",
 					"/ws/**",
 					"/oauth2/**",
 					"/login/oauth2/**").permitAll()

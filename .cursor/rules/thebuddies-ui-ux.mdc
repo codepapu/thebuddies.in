@@ -34,3 +34,9 @@ Adapted from Peopleboards `peopleboards-ui-ux.mdc` + frontend design rules for T
 ## Accessibility
 
 - Keyboard focus, labels, contrast matching existing components.
+- `prefers-reduced-motion` respected; readable focus rings.
+
+## Copy
+
+- Every label, empty state, error, and legal blurb follows skill **`thebuddies-copy`** — human-written tone, not AI brochure.
+- Prefer one short supporting sentence over stacked marketing lines.

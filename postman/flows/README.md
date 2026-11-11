@@ -18,6 +18,7 @@ python3 postman/scripts/generate-thebuddies-collection.py
 | P03 — LiveKit call | P03 | VOICE/VIDEO tokens, audit, report-end |
 | P04 — Nearby / offline | P04 | Nearby radius, City1, offline meetup, SOS, nearby-watches + presence notify |
 | P05 — Subscriptions / coins | P05 | Plans, upgrade/downgrade, wallet ledger, admin grant, Business lead |
+| P06 — Trust / legal / ops | P06 | Public help/status/legal, DPDP, ratings/disputes, admin flags + moderation |
 
 ## Run order (P01)
 

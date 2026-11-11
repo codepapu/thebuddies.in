@@ -113,6 +113,10 @@ public class ProfileService {
 		view.put("featuredUntil", account.getFeaturedUntil() == null ? "" : account.getFeaturedUntil().toString());
 		view.put("referralCode", nullToEmpty(account.getReferralCode()));
 		view.put("s5EliteFlag", account.isS5EliteFlag());
+		view.put("pwdFriendlyMeetup", account.isPwdFriendlyMeetup());
+		view.put("demoProfile", account.isDemoProfile());
+		view.put("suspended", account.isSuspended());
+		view.put("companionRatingAvg", account.getCompanionRatingAvg());
 		return view;
 	}
 
@@ -138,6 +142,10 @@ public class ProfileService {
 		card.put("featuredLabel", "Featured");
 		card.put("sBand", nullToEmpty(account.getSBand()));
 		card.put("hourlyRateInr", account.getHourlyRateInr() == null ? 0 : account.getHourlyRateInr());
+		card.put("demo", account.isDemoProfile());
+		card.put("demoLabel", account.isDemoProfile() ? "DEMO" : "");
+		card.put("pwdFriendlyMeetup", account.isPwdFriendlyMeetup());
+		card.put("sessionsCompleted", account.getBookingsCompleted());
 		return card;
 	}
 
@@ -252,6 +260,9 @@ public class ProfileService {
 		if (cmd.vacationPause() != null) {
 			account.setVacationPause(cmd.vacationPause());
 		}
+		if (cmd.pwdFriendlyMeetup() != null) {
+			account.setPwdFriendlyMeetup(cmd.pwdFriendlyMeetup());
+		}
 		if (cmd.hourlyRateInr() != null || cmd.sBand() != null) {
 			applyRate(account, cmd.sBand(), cmd.hourlyRateInr());
 		}
@@ -325,9 +336,7 @@ public class ProfileService {
 
 	@Transactional(readOnly = true)
 	public List<UserAccount> listPendingReview() {
-		return users.findAll().stream()
-			.filter(u -> u.getStatus() == ProfileStatus.PENDING_REVIEW)
-			.toList();
+		return users.findByStatusOrderByCreatedAtDesc(ProfileStatus.PENDING_REVIEW);
 	}
 
 	@Transactional
@@ -483,12 +492,13 @@ public class ProfileService {
 
 	@Transactional(readOnly = true)
 	public List<UserAccount> listVerifiedCompanions(String city) {
-		return users.findAll().stream()
-			.filter(u -> u.getStatus() == ProfileStatus.VERIFIED)
-			.filter(UserAccount::isCompanionEnabled)
-			.filter(u -> !u.isGhostMode())
-			.filter(u -> city == null || city.isBlank()
-				|| city.equalsIgnoreCase(nullToEmpty(u.getCity())))
+		List<UserAccount> base = (city == null || city.isBlank())
+			? users.findByStatusAndCompanionEnabledTrueAndGhostModeFalseOrderByCreatedAtDesc(
+				ProfileStatus.VERIFIED)
+			: users.findByStatusAndCompanionEnabledTrueAndGhostModeFalseAndCityIgnoreCaseOrderByCreatedAtDesc(
+				ProfileStatus.VERIFIED, city.trim());
+		return base.stream()
+			.filter(u -> !u.isSuspended() && !u.isShadowBanned() && u.getDeletedAt() == null)
 			.toList();
 	}
 
@@ -618,6 +628,7 @@ public class ProfileService {
 		String sBand,
 		String citiesServed,
 		Boolean vacationPause,
-		Boolean visitorMode) {
+		Boolean visitorMode,
+		Boolean pwdFriendlyMeetup) {
 	}
 }

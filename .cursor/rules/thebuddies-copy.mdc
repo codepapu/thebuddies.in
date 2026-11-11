@@ -1,0 +1,30 @@
+---
+description: User-facing copy must read human-written — verify before push
+globs: "**/*.{tsx,ts,jsx,js,md}"
+alwaysApply: false
+---
+
+# The Buddies — human copy gate
+
+Any **user-visible** static text (legal, Help, empty/error states, banners, FAQ, login microcopy, notification titles shown in UI, seeded Help articles) must follow skill **`thebuddies-copy`**.
+
+## Non-negotiable
+
+- Write as if a hired product writer did it — not AI marketing paste.
+- India-facing, platonic, 18+, brand **The Buddies**.
+- No banned AI cadence (see skill). Prefer short, concrete sentences.
+
+## Before phase GitHub push
+
+If the phase added/changed user-facing strings:
+
+1. Re-read every new/changed string.
+2. Pass the skill checklist (out-loud / stranger test).
+3. Note **copy pass** under Check 2 on the phase file.
+
+```text
+✅ Human tone · product-true · no brochure filler
+❌ Push with obvious AI-generated legal/Help/onboarding prose
+```
+
+Full guidance: `.cursor/skills/thebuddies-copy/SKILL.md`

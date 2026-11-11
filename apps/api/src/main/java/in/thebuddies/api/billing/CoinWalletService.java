@@ -65,7 +65,7 @@ public class CoinWalletService {
 
 	@Transactional(readOnly = true)
 	public List<Map<String, Object>> history(UUID userId) {
-		return ledger.findByUserIdOrderByCreatedAtDesc(userId).stream().map(e -> {
+		return ledger.findTop100ByUserIdOrderByCreatedAtDesc(userId).stream().map(e -> {
 			Map<String, Object> m = new LinkedHashMap<>();
 			m.put("id", e.getId().toString());
 			m.put("type", e.getEntryType());

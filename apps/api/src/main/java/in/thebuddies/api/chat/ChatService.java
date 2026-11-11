@@ -18,7 +18,9 @@ import org.springframework.web.server.ResponseStatusException;
 import in.thebuddies.api.booking.Booking;
 import in.thebuddies.api.booking.BookingStatus;
 import in.thebuddies.api.booking.BookingService;
+import in.thebuddies.api.notify.NotificationService;
 import in.thebuddies.api.profile.UserAccountRepository;
+import in.thebuddies.api.trust.ContentKeywordFilter;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -37,6 +39,8 @@ public class ChatService {
 	private final BookingService bookings;
 	private final UserAccountRepository users;
 	private final SimpMessagingTemplate broker;
+	private final ContentKeywordFilter keywords;
+	private final NotificationService notifications;
 
 	public Map<String, Object> toView(ChatMessage m) {
 		Map<String, Object> v = new LinkedHashMap<>();
@@ -71,6 +75,19 @@ public class ChatService {
 		long today = messages.countBySenderIdAndCreatedAtAfter(senderId, Instant.now().truncatedTo(ChronoUnit.DAYS));
 		if (today >= 200) {
 			throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Chat rate limit");
+		}
+		if (keywords.isSolicitation(body)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Message blocked by community keyword filter");
+		}
+		if (keywords.impliesMinor(body)) {
+			users.findById(senderId).ifPresent(u -> {
+				u.setSuspended(true);
+				u.setSuspendReason("Chat implied under-18 — frozen for review");
+				users.save(u);
+			});
+			notifications.notifyUser(senderId, "FREEZE", "Account frozen for review",
+				"Chat content suggested a minor — support will review.", bookingId);
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Account frozen for age-safety review");
 		}
 		boolean leak = LEAK.matcher(body).find();
 		String sanitized = maskPhone(body);

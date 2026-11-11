@@ -21,6 +21,7 @@ import in.thebuddies.api.booking.BookingStatus;
 import in.thebuddies.api.profile.ProfileStatus;
 import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
+import in.thebuddies.api.trust.FeatureFlagService;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -34,6 +35,7 @@ public class NearbyService {
 
 	private final UserAccountRepository users;
 	private final BookingRepository bookings;
+	private final FeatureFlagService flags;
 
 	@Transactional(readOnly = true)
 	public Map<String, Object> search(
@@ -43,6 +45,8 @@ public class NearbyService {
 		String activity,
 		boolean nearMeNow,
 		Integer overrideRadiusKm) {
+		flags.assertNotMaintenance();
+		flags.assertEnabled("NEARBY", "Nearby temporarily disabled");
 		UserAccount seeker = users.findById(seekerId)
 			.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 		if (seeker.getStatus() != ProfileStatus.VERIFIED) {
@@ -52,17 +56,8 @@ public class NearbyService {
 		SubscriptionTier tier = SubscriptionTier.from(seeker.getSubscriptionTier());
 		int radius = overrideRadiusKm != null ? overrideRadiusKm : plan.radiusKm();
 		List<Map<String, Object>> hits = new ArrayList<>();
-		for (UserAccount u : users.findAll()) {
-			if (u.getStatus() != ProfileStatus.VERIFIED) {
-				continue;
-			}
-			if (!u.isCompanionEnabled() || u.isGhostMode() || u.isVacationPause()) {
-				continue;
-			}
+		for (UserAccount u : users.findNearbyCandidates()) {
 			if (u.getId().equals(seekerId)) {
-				continue;
-			}
-			if (u.getServiceAreaLat() == null || u.getServiceAreaLng() == null) {
 				continue;
 			}
 			String companionBand = u.getSBand() == null || u.getSBand().isBlank() ? "S1" : u.getSBand().toUpperCase(Locale.ROOT);

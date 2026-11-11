@@ -54,3 +54,7 @@ Also: `01-ui-ux/` for Next, shadcn, Leaflet sources.
 ## Auth UI
 
 Email OTP + Google + Telegram only — never SMS/phone verify UI in v1.
+
+## Copy
+
+All user-visible strings: skill **`thebuddies-copy`** + `docs/COPY-VOICE.md`. Rewrite anything that sounds AI-generated before phase push.

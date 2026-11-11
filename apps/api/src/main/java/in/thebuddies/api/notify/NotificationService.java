@@ -51,7 +51,7 @@ public class NotificationService {
 
 	@Transactional(readOnly = true)
 	public List<Map<String, Object>> list(UUID userId) {
-		return notifications.findByUserIdOrderByCreatedAtDesc(userId).stream()
+		return notifications.findTop100ByUserIdOrderByCreatedAtDesc(userId).stream()
 			.map(n -> {
 				Map<String, Object> m = new LinkedHashMap<>();
 				m.put("id", n.getId().toString());

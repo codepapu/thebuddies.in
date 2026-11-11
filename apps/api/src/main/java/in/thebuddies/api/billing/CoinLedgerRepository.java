@@ -10,5 +10,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface CoinLedgerRepository extends JpaRepository<CoinLedgerEntry, UUID> {
 
-	List<CoinLedgerEntry> findByUserIdOrderByCreatedAtDesc(UUID userId);
+	List<CoinLedgerEntry> findTop100ByUserIdOrderByCreatedAtDesc(UUID userId);
 }

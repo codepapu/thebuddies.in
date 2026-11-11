@@ -54,6 +54,15 @@ description: >-
 
 `resource/thebuddies-resources/02-backend/` · `03-database/` · `04-external-integrations/` · `05-architecture-ops/spring-petclinic`
 
+## Table design & lists
+
+Obey `.cursor/rules/thebuddies-table-design.mdc` + `docs/TABLE-DESIGN.md`:
+
+- Flyway for all DDL; index list/filter columns
+- No unbounded `findAll()` for product listings — repository filter + TopN/`Pageable`
+- Soft-delete / suspend / shadow-ban excluded in discovery queries
+- Semgrep 0 before push when schema or list APIs change
+
 ## Safety
 
 Validate platonic activity codes server-side. Reject banned categories. Age gate 18+.

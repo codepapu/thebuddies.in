@@ -28,6 +28,7 @@ import in.thebuddies.api.profile.ProfileStatus;
 import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
 import in.thebuddies.api.social.UserBlockRepository;
+import in.thebuddies.api.trust.FeatureFlagService;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -51,6 +52,7 @@ public class BookingService {
 	private final NotificationService notifications;
 	private final OfflineRules offlineRules;
 	private final CoinWalletService coins;
+	private final FeatureFlagService flags;
 
 	public Map<String, Object> toView(Booking b) {
 		Map<String, Object> m = new LinkedHashMap<>();
@@ -99,6 +101,12 @@ public class BookingService {
 		}
 		UserAccount seeker = requireVerified(seekerId);
 		UserAccount companion = requireVerified(cmd.companionId());
+		if (seeker.isSuspended() || seeker.getDeletedAt() != null) {
+			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Account suspended or deleted");
+		}
+		if (companion.isSuspended() || companion.isShadowBanned()) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Companion unavailable");
+		}
 		if (!companion.isCompanionEnabled()) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User is not an active companion");
 		}
@@ -141,6 +149,7 @@ public class BookingService {
 		}
 		String mode = cmd.mode() == null || cmd.mode().isBlank() ? "ONLINE" : cmd.mode().toUpperCase(Locale.ROOT);
 		if ("OFFLINE".equals(mode)) {
+			flags.assertEnabled("OFFLINE_MEETS", "Offline meets temporarily disabled");
 			if (companion.isVacationPause()) {
 				throw new ResponseStatusException(HttpStatus.CONFLICT, "Companion is on vacation / pause");
 			}
@@ -404,8 +413,8 @@ public class BookingService {
 	@Transactional(readOnly = true)
 	public List<Booking> listForUser(UUID userId) {
 		List<Booking> out = new ArrayList<>();
-		out.addAll(bookings.findBySeekerIdOrderByCreatedAtDesc(userId));
-		out.addAll(bookings.findByCompanionIdOrderByCreatedAtDesc(userId));
+		out.addAll(bookings.findTop100BySeekerIdOrderByCreatedAtDesc(userId));
+		out.addAll(bookings.findTop100ByCompanionIdOrderByCreatedAtDesc(userId));
 		return out;
 	}
 
@@ -435,12 +444,12 @@ public class BookingService {
 
 	@Transactional(readOnly = true)
 	public List<Map<String, Object>> suggestAlternates(UUID companionId, String activity) {
-		return users.findAll().stream()
-			.filter(u -> u.getStatus() == ProfileStatus.VERIFIED)
-			.filter(UserAccount::isCompanionEnabled)
-			.filter(u -> !u.getId().equals(companionId))
-			.filter(u -> !u.isGhostMode())
-			.filter(u -> u.getActivities() != null && u.getActivities().contains(activity))
+		String act = activity == null ? "" : activity;
+		return users.findTop50ByStatusAndCompanionEnabledTrueAndGhostModeFalseAndIdNotOrderByCreatedAtDesc(
+				ProfileStatus.VERIFIED, companionId)
+			.stream()
+			.filter(u -> u.getDeletedAt() == null && !u.isSuspended() && !u.isShadowBanned())
+			.filter(u -> u.getActivities() != null && u.getActivities().contains(act))
 			.limit(3)
 			.map(u -> Map.<String, Object>of(
 				"id", u.getId().toString(),
@@ -498,6 +507,13 @@ public class BookingService {
 	private void strikeCompanion(UUID id) {
 		users.findById(id).ifPresent(u -> {
 			u.setCompanionStrikes(u.getCompanionStrikes() + 1);
+			if (u.getCompanionStrikes() >= 3) {
+				u.setSuspended(true);
+				u.setSuspendReason("3 companion no-show strikes");
+				u.setCompanionEnabled(false);
+				notifications.notifyUser(id, "SUSPEND", "Suspended after 3 strikes",
+					"One ban appeal available via /api/v1/trust/ban-appeals", null);
+			}
 			users.save(u);
 		});
 	}
@@ -505,6 +521,12 @@ public class BookingService {
 	private void strikeSeeker(UUID id) {
 		users.findById(id).ifPresent(u -> {
 			u.setSeekerStrikes(u.getSeekerStrikes() + 1);
+			if (u.getSeekerStrikes() >= 3) {
+				u.setSuspended(true);
+				u.setSuspendReason("3 seeker no-show strikes");
+				notifications.notifyUser(id, "SUSPEND", "Suspended after 3 strikes",
+					"One ban appeal available via /api/v1/trust/ban-appeals", null);
+			}
 			users.save(u);
 		});
 	}

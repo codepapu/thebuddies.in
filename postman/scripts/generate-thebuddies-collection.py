@@ -659,6 +659,89 @@ pm.test("gold", function () { pm.expect(j.tier).to.eql("GOLD"); });
         ),
     ]
 
+    p06_trust = [
+        req("Public help", "GET", "/api/v1/public/help", bearer=False, tests=STATUS_OK),
+        req("Public status", "GET", "/api/v1/public/status", bearer=False, tests=STATUS_OK),
+        req("Legal index", "GET", "/api/v1/public/legal-index", bearer=False, tests=STATUS_OK),
+        req("Changelog", "GET", "/api/v1/public/changelog", bearer=False, tests=STATUS_OK),
+        req(
+            "City waitlist",
+            "POST",
+            "/api/v1/public/city-waitlist",
+            bearer=False,
+            body={"email": "waitlist@example.com", "city": "Bengaluru"},
+            tests=STATUS_OK,
+        ),
+        req("DPDP export", "GET", "/api/v1/trust/me/export", tests=STATUS_OK),
+        req(
+            "Support ticket",
+            "POST",
+            "/api/v1/trust/support-tickets",
+            body={
+                "email": "user@example.com",
+                "category": "SAFETY",
+                "subject": "Postman support",
+                "body": "Functional test ticket",
+            },
+            tests=STATUS_OK,
+        ),
+        req(
+            "Feedback",
+            "POST",
+            "/api/v1/trust/feedback",
+            body={"kind": "BUG", "body": "Postman feedback"},
+            tests=STATUS_OK,
+        ),
+        req(
+            "Rate booking (needs COMPLETED {{bookingId}})",
+            "POST",
+            "/api/v1/trust/ratings",
+            body={
+                "bookingId": "{{bookingId}}",
+                "stars": 5,
+                "reviewText": "Platonic gym session",
+                "feltSafe": True,
+            },
+            tests="pm.test('rate', function () { pm.expect(pm.response.code).to.be.oneOf([200,400,404]); });",
+        ),
+        req(
+            "Open dispute",
+            "POST",
+            "/api/v1/trust/disputes",
+            body={
+                "bookingId": "{{bookingId}}",
+                "reasonCode": "NO_SHOW",
+                "details": "Postman dispute",
+            },
+            tests="pm.test('dispute', function () { pm.expect(pm.response.code).to.be.oneOf([200,400,404,409]); });",
+        ),
+        req(
+            "Admin report queue",
+            "GET",
+            "/api/v1/admin/trust/reports",
+            tests="pm.test('admin', function () { pm.expect(pm.response.code).to.be.oneOf([200,403]); });",
+        ),
+        req(
+            "Admin flags",
+            "GET",
+            "/api/v1/admin/trust/flags",
+            tests="pm.test('admin', function () { pm.expect(pm.response.code).to.be.oneOf([200,403]); });",
+        ),
+        req(
+            "Admin analytics",
+            "GET",
+            "/api/v1/admin/trust/analytics",
+            tests="pm.test('admin', function () { pm.expect(pm.response.code).to.be.oneOf([200,403]); });",
+        ),
+        req(
+            "Admin create promo",
+            "POST",
+            "/api/v1/admin/trust/promo-codes",
+            body={"code": "CAMPUS10", "coinAmount": 10, "maxRedemptions": 100},
+            tests="pm.test('admin', function () { pm.expect(pm.response.code).to.be.oneOf([200,403,409]); });",
+        ),
+    ]
+
     return {
         "info": {
             "name": "The Buddies REST Flows",
@@ -720,6 +803,11 @@ pm.test("gold", function () { pm.expect(j.tier).to.eql("GOLD"); });
                 "P05 — Subscriptions / coins",
                 p05_billing,
                 "Plans matrix, upgrade/downgrade, wallet ledger, admin grant, Business lead.",
+            ),
+            folder(
+                "P06 — Trust / legal / ops",
+                p06_trust,
+                "Public help/status/legal, DPDP export, ratings/disputes, admin moderation + flags.",
             ),
         ],
         "variable": [

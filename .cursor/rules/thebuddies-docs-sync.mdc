@@ -11,9 +11,11 @@ alwaysApply: true
 |-------------|--------------|
 | Subscription / Nearby / pricing | `docs/APPROVAL-AND-PRICING.md` |
 | Stack / integrations | `docs/TECH-STACK.md` |
+| Schema / indexes / list performance | `docs/TABLE-DESIGN.md` |
 | New product capability | `docs/README.md` + `MASTER-CHECKLIST.md` |
 | Gap fill | `docs/GAPS-AND-MISSING.md` |
 | Agent rules / SAST | `AGENTS.md` + `docs/PEOPLEBOARDS-SKILLS-MAP.md` / `docs/SEMGREP.md` |
+| User-facing voice / copy skill | `docs/COPY-VOICE.md` + skill `thebuddies-copy` |
 
 Small bugfixes may defer docs to end of slice, but **before push/merge**.
 

@@ -1,0 +1,11 @@
+{
+  "name": "The Buddies",
+  "short_name": "Buddies",
+  "description": "Verified platonic buddies for gym, dinner, and hangouts in India. 18+.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c1f1a",
+  "theme_color": "#0c1f1a",
+  "lang": "en-IN",
+  "categories": ["lifestyle", "social"]
+}

@@ -21,8 +21,12 @@ Source (local, gitignored): `../resource/peopleboards/.cursor/rules/`
 | `../.cursor/rules/thebuddies-phase-gate.mdc` | Triple-check before GitHub push |
 | `../.cursor/rules/thebuddies-testing.mdc` | AuthZ twin tests |
 | `../.cursor/rules/thebuddies-docs-sync.mdc` | docs same-task |
+| `../.cursor/rules/thebuddies-table-design.mdc` | Flyway schema + list/index performance |
+| `../.cursor/rules/thebuddies-copy.mdc` | Human user-facing copy |
 
-Plus product skills: `thebuddies-core` · `thebuddies-frontend` · `thebuddies-backend` · `thebuddies-develop`
+Plus product skills: `thebuddies-core` · `thebuddies-frontend` · `thebuddies-backend` · `thebuddies-develop` · **`thebuddies-copy`** (human user-facing text)
+
+Also: `.cursor/rules/thebuddies-copy.mdc` · `docs/COPY-VOICE.md`
 
 ## SAST tooling (from Peopleboards Semgrep)
 
