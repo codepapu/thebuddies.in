@@ -15,9 +15,11 @@ export default function CommunityPage() {
       </p>
       <h2>Please don’t</h2>
       <p>
-        Share phone numbers or UPI to dodge the app. Push for nudes or sex.
-        Post revenge reviews. Pretend you’re a minor. Use caste or religion as a
-        swipe filter — we don’t allow that.
+        Share phone numbers, email IDs, WhatsApp, Telegram, Instagram, or UPI to
+        dodge the app — in chat or on voice/video. Don’t ask anyone to get naked
+        or run a sexual call; clothes stay on. Post revenge reviews. Pretend
+        you’re a minor. Use caste or religion as a swipe filter — we don’t allow
+        that.
       </p>
       <h2>If rules get broken</h2>
       <p>

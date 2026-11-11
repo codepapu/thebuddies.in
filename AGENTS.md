@@ -26,7 +26,8 @@ Agents **must Read the listed rules before the first edit.** If a listed file ca
 9. `.cursor/rules/thebuddies-docs-sync.mdc`
 10. `.cursor/rules/thebuddies-phase-gate.mdc`
 11. `.cursor/rules/thebuddies-postman-api.mdc`
-12. `.cursor/skills/thebuddies-core/SKILL.md`
+12. `.cursor/rules/thebuddies-build-gate.mdc`
+13. `.cursor/skills/thebuddies-core/SKILL.md`
 
 ## Read when those surfaces are in the change
 
@@ -61,7 +62,9 @@ Agents **must Read the listed rules before the first edit.** If a listed file ca
 ✅ AuthZ on the API, not only the UI
 ✅ Stack locked (see thebuddies.mdc)
 ✅ Semgrep gate clean before push (0 findings)
+✅ Build gate clean before push (API compile + focused AuthZ tests + web lint/build when apps/ touched) — `thebuddies-build-gate.mdc` · `./scripts/git/build-gate.sh`
 ✅ Never commit resource/ or secrets or semgrep-report.json
+✅ No religion / caste match filters (NEVER)
 ✅ Development started — implement in `apps/api` + `apps/web` per phase files in `docs/checklist/` (one phase at a time; do not skip Must items)
 ✅ Phase triple-check (Check 1 + 2 + 3) recorded before GitHub push of phase completion — see thebuddies-phase-gate.mdc
 ✅ Before phase push: functionally test all phase APIs + update Postman collection (`postman/`) — see thebuddies-postman-api.mdc
@@ -72,4 +75,4 @@ Agents **must Read the listed rules before the first edit.** If a listed file ca
 ## Git
 
 Commit only when the user asks. Do not push unless asked. Do not skip hooks unless the user explicitly requests.  
-**Phase completion push:** refuse / warn until the active `docs/checklist/P0x-*.md` has all three triple-check boxes `[x]`, Semgrep 0, Postman + functional test, **style consistency**, and **copy pass** (when user-facing strings changed).
+**Phase completion push:** refuse / warn until the active `docs/checklist/P0x-*.md` has all three triple-check boxes `[x]`, Semgrep 0, **build gate** (compile/lint/build), Postman + functional test, **style consistency**, and **copy pass** (when user-facing strings changed).

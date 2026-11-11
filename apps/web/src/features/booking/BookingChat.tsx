@@ -199,7 +199,12 @@ export function BookingChat({ bookingId }: { bookingId: string }) {
             <span className="text-[var(--muted)]">{m.senderId.slice(0, 8)}: </span>
             {m.body}
             {m.leakWarned ? (
-              <span className="ml-2 text-xs text-[var(--accent)]">leak warning</span>
+              <span className="ml-2 text-xs text-[var(--accent)]">
+                contact hidden — no phone/email/apps
+              </span>
+            ) : null}
+            {m.warning ? (
+              <p className="mt-1 text-xs text-[var(--muted)]">{m.warning}</p>
             ) : null}
           </li>
         ))}

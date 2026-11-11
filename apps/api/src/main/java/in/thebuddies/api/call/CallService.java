@@ -25,6 +25,8 @@ import in.thebuddies.api.profile.UserAccount;
 import in.thebuddies.api.profile.UserAccountRepository;
 import in.thebuddies.api.social.ModerationReport;
 import in.thebuddies.api.social.ModerationReportRepository;
+import in.thebuddies.api.trust.ContactLeakDetector;
+import in.thebuddies.api.trust.ContentKeywordFilter;
 import in.thebuddies.api.trust.FeatureFlagService;
 import lombok.RequiredArgsConstructor;
 
@@ -47,6 +49,7 @@ public class CallService {
 	private final LiveKitTokenIssuer tokens;
 	private final CoinWalletService coins;
 	private final FeatureFlagService flags;
+	private final ContentKeywordFilter keywords;
 
 	@Value("${app.livekit.room-grace-minutes:15}")
 	private long graceMinutes;
@@ -88,6 +91,17 @@ public class CallService {
 		out.put("recordingEnabled", recordingEnabled);
 		out.put("recordingConsentRequired", true);
 		out.put("platonicBanner", "Platonic only — gym, study, café hangouts. Not dating-for-hire.");
+		out.put("contactShareBanner", ContactLeakDetector.userWarning());
+		out.put("nsfwBanner",
+			"No nude or sexual video/voice. Clothes on. Report ends the call. AI NSFW scan comes later — report now.");
+		out.put("safetyRules", Map.of(
+			"noPhone", true,
+			"noEmail", true,
+			"noSocialHandles", true,
+			"noUpiOrPayOutside", true,
+			"noNudityOrSexualContent", true,
+			"reportEndsCall", true,
+			"aiNsfwScan", "later"));
 		out.put("crisisLinks", crisisLinks());
 		out.put("roomClosesAt", booking.getEndsAt().plus(graceMinutes, ChronoUnit.MINUTES).toString());
 		out.put("audioOnlyFallback", mode == CallMode.VIDEO);
@@ -106,12 +120,25 @@ public class CallService {
 	public Map<String, String> recordEvent(UUID userId, UUID bookingId, String eventType, CallMode mode, String detail) {
 		bookings.requireParticipant(userId, bookingId);
 		String type = eventType == null ? "" : eventType.trim().toUpperCase(Locale.ROOT);
-		if (!List.of("JOIN", "LEAVE", "RECONNECT", "MUTE", "CAMERA_OFF").contains(type)) {
+		if (!List.of("JOIN", "LEAVE", "RECONNECT", "MUTE", "CAMERA_OFF", "IN_CALL_TEXT").contains(type)) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid call event");
 		}
-		boolean crisis = detail != null && CRISIS.matcher(detail).find();
-		audit(bookingId, userId, type, mode == null ? CallMode.VOICE : mode, detail);
 		Map<String, String> out = new LinkedHashMap<>();
+		String safeDetail = detail;
+		if (detail != null && !detail.isBlank()) {
+			if (keywords.isNsfwPressure(detail) || keywords.isSolicitation(detail)) {
+				throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"Blocked — sexual / nude talk isn’t allowed on calls. Report if the other person pushes.");
+			}
+			if (ContactLeakDetector.containsLeak(detail)) {
+				safeDetail = ContactLeakDetector.mask(detail);
+				out.put("contactShareRestricted", "true");
+				out.put("warning", ContactLeakDetector.userWarning());
+				audit(bookingId, userId, "CONTACT_LEAK_WARN", mode == null ? CallMode.VOICE : mode, safeDetail);
+			}
+		}
+		boolean crisis = detail != null && CRISIS.matcher(detail).find();
+		audit(bookingId, userId, type, mode == null ? CallMode.VOICE : mode, safeDetail);
 		out.put("status", "ok");
 		if (crisis) {
 			out.put("crisisSoftFlag", "true");
@@ -130,19 +157,31 @@ public class CallService {
 		CallMode mode) {
 		Booking booking = bookings.requireParticipant(reporterId, bookingId);
 		UUID target = otherParty(booking, reporterId);
+		String normalized = reason == null || reason.isBlank() ? "CALL_SAFETY" : reason.trim().toUpperCase(Locale.ROOT);
+		if (!List.of(
+			"CALL_SAFETY",
+			"NSFW_NUDITY",
+			"SEXUAL_PRESSURE",
+			"CONTACT_SHARE",
+			"HARASSMENT",
+			"OTHER").contains(normalized)) {
+			normalized = "CALL_SAFETY";
+		}
 		ModerationReport r = new ModerationReport();
 		r.setReporterId(reporterId);
 		r.setTargetUserId(target);
 		r.setBookingId(bookingId);
-		r.setReason(reason == null || reason.isBlank() ? "CALL_SAFETY" : reason);
+		r.setReason(normalized);
 		r.setDetails(details);
 		r.setCreatedAt(Instant.now());
 		reports.save(r);
-		audit(bookingId, reporterId, "REPORT_END", mode == null ? CallMode.VOICE : mode, r.getId().toString());
+		audit(bookingId, reporterId, "REPORT_END", mode == null ? CallMode.VOICE : mode,
+			normalized + ":" + (r.getId() == null ? "" : r.getId()));
 		Map<String, Object> out = new LinkedHashMap<>();
 		out.put("status", "reported_and_ended");
 		out.put("reportId", r.getId().toString());
 		out.put("endCall", true);
+		out.put("reason", normalized);
 		return out;
 	}
 

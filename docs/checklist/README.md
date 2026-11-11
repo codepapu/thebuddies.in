@@ -44,12 +44,14 @@ Copy into each phase file (already present on P01+; add if missing):
 | 7 | [`P07-money-sms-kyc.md`](./P07-money-sms-kyc.md) | Razorpay UPI, SMS OTP, DigiLocker (**funded**) |
 | 8 | [`P08-ai-later.md`](./P08-ai-later.md) | Ollama AI chat / AI video talk (**after core**) |
 | — | [`COVERAGE-AUDIT.md`](./COVERAGE-AUDIT.md) | Did we miss any plan function? |
+| — | [`../journeys/`](../journeys/) | **E2E user-journey stories + Notion sign-off** (gender × tier × state) |
 
 ## Current pointer
 
-**Active phase:** **P05 complete** (subscriptions + coins). Next: **P06** trust / legal / ops.  
-Do not start P08 AI before P06 trust gates.
+**Phases P00–P07 closed** (build). Next build phase: **P08** AI later (only when ready).  
+**Journeys:** run [`docs/journeys/`](../journeys/) J01–J22 + Board G (edges) before claiming full functional sign-off. See [`COVERAGE-AUDIT.md`](../journeys/COVERAGE-AUDIT.md).
 
 ## Coverage
 
-Full plan vs checklists: [`COVERAGE-AUDIT.md`](./COVERAGE-AUDIT.md) — gaps found were folded into each phase under **“Added from coverage audit”**.
+Full plan vs checklists: [`COVERAGE-AUDIT.md`](./COVERAGE-AUDIT.md) — gaps found were folded into each phase under **“Added from coverage audit”**.  
+Personas / E2E stories: [`docs/journeys/INDEX.md`](../journeys/INDEX.md).

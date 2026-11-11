@@ -18,7 +18,7 @@ Source pattern adapted from Peopleboards (`resource/peopleboards/.cursor/rules`)
 ❌ Commit or push resource/
 ```
 
-**Always-on:** `thebuddies.mdc`, this file, engineering-standard, code-style, java21, security, sast, testing, docs-sync, **phase-gate** (triple-check before GitHub push), **postman-api** (functional test + Postman before phase push).
+**Always-on:** `thebuddies.mdc`, this file, engineering-standard, code-style, java21, security, sast, testing, docs-sync, **phase-gate** (triple-check before GitHub push), **postman-api** (functional test + Postman before phase push), **build-gate** (compile/lint/build + Semgrep before push).
 
 **When editing UI:** `thebuddies-ui-ux.mdc` + skill `thebuddies-frontend`.  
 **When editing API:** `thebuddies-java21.mdc` + skill `thebuddies-backend`.  

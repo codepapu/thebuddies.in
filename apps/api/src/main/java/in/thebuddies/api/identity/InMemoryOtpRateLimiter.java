@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
- * Local OTP rate limit (5 / hour / email).
+ * Local OTP rate limit (high ceiling for AuthZ suites; Redis limiter for docker/prod).
  *
  * @author code.papu
  */
@@ -20,7 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 @Profile("local")
 public class InMemoryOtpRateLimiter implements OtpRateLimiter {
 
-	private static final int MAX_PER_HOUR = 5;
+	private static final int MAX_PER_HOUR = 200;
 	private final Map<String, Deque<Instant>> hits = new ConcurrentHashMap<>();
 
 	@Override

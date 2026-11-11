@@ -14,7 +14,13 @@ import org.springframework.stereotype.Component;
 public class ContentKeywordFilter {
 
 	private static final Pattern SOLICIT = Pattern.compile(
-		"(?i)\\b(escort|onlyfans|sex for|hookup for pay|pay for sex|nude pics for money)\\b");
+		"(?i)\\b(escort|onlyfans|sex for|hookup for pay|pay for sex|nude pics for money|"
+			+ "send nudes|nude video|naked on (call|cam|video)|cam ?sex|sex chat|"
+			+ "show (me )?(your )?(boobs|breast|dick|penis)|porn|xxx session)\\b");
+	private static final Pattern NSFW_CALL = Pattern.compile(
+		"(?i)\\b(get naked|strip (on|for) (video|call|cam)|flash (me|on camera)|"
+			+ "turn (the )?camera (to|on) (my |your )?(body|chest|below)|"
+			+ "sexual (video|call)|intimate video call)\\b");
 	private static final Pattern MINOR = Pattern.compile(
 		"(?i)\\b(i'?m\\s*1[0-7]\\b|i am\\s*1[0-7]\\b|under\\s*18|still in school and 16|i'?m sixteen|i'?m seventeen)\\b");
 	private static final Pattern REVIEW_TOXIC = Pattern.compile(
@@ -22,6 +28,11 @@ public class ContentKeywordFilter {
 
 	public boolean isSolicitation(String text) {
 		return text != null && SOLICIT.matcher(text).find();
+	}
+
+	/** Sexual / nude pressure on calls or chat — hard block. */
+	public boolean isNsfwPressure(String text) {
+		return text != null && (NSFW_CALL.matcher(text).find() || SOLICIT.matcher(text).find());
 	}
 
 	public boolean impliesMinor(String text) {

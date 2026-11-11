@@ -137,11 +137,11 @@ export function CallRoom({ bookingId, otherUserId, initialMode, onClose }: Props
     }
   }
 
-  async function onReportEnd() {
+  async function onReportEnd(reason = "CALL_SAFETY") {
     const token = getAccessToken();
     if (!token) return;
     await reportAndEndCall(token, bookingId, {
-      reason: "CALL_SAFETY",
+      reason,
       details: "Reported mid-call",
       mode,
     });
@@ -162,6 +162,14 @@ export function CallRoom({ bookingId, otherUserId, initialMode, onClose }: Props
       <p className="rounded border border-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">
         {meta?.platonicBanner ??
           "Platonic only — gym, study, café hangouts. Not dating-for-hire."}
+      </p>
+      <p className="rounded border border-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">
+        {(meta?.contactShareBanner as string) ??
+          "Don’t share phone, email, WhatsApp, Telegram, or UPI on the call — stay in the app."}
+      </p>
+      <p className="rounded border border-[var(--line)] px-3 py-2 text-xs text-[var(--muted)]">
+        {(meta?.nsfwBanner as string) ??
+          "No nude or sexual video. Clothes on. Use Report if someone crosses the line — that ends the call."}
       </p>
       <p className="text-xs text-[var(--muted)]">
         Recording is off by default — never silent capture. Provider: LiveKit
@@ -224,8 +232,22 @@ export function CallRoom({ bookingId, otherUserId, initialMode, onClose }: Props
             Switch to video
           </button>
         )}
-        <button type="button" className="border px-3 py-1" onClick={() => void onReportEnd()}>
+        <button type="button" className="border px-3 py-1" onClick={() => void onReportEnd("CALL_SAFETY")}>
           Report & end
+        </button>
+        <button
+          type="button"
+          className="border px-3 py-1"
+          onClick={() => void onReportEnd("NSFW_NUDITY")}
+        >
+          Report nude / sexual
+        </button>
+        <button
+          type="button"
+          className="border px-3 py-1"
+          onClick={() => void onReportEnd("CONTACT_SHARE")}
+        >
+          Report number/email share
         </button>
         <button type="button" className="border px-3 py-1" onClick={() => void onBlock()}>
           Block

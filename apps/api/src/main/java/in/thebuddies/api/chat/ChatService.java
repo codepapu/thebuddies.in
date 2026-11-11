@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.util.regex.Pattern;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -20,20 +18,18 @@ import in.thebuddies.api.booking.BookingStatus;
 import in.thebuddies.api.booking.BookingService;
 import in.thebuddies.api.notify.NotificationService;
 import in.thebuddies.api.profile.UserAccountRepository;
+import in.thebuddies.api.trust.ContactLeakDetector;
 import in.thebuddies.api.trust.ContentKeywordFilter;
 import lombok.RequiredArgsConstructor;
 
 /**
- * Booking-scoped human chat (no AI). Soft leak detection for phone/UPI.
+ * Booking-scoped human chat (no AI). Contact-leak mask + NSFW hard block.
  *
  * @author code.papu
  */
 @Service
 @RequiredArgsConstructor
 public class ChatService {
-
-	private static final Pattern LEAK = Pattern.compile(
-		"(?i)(\\b\\d{10}\\b|upi|paytm|gpay|phonepe|whatsapp|instagram\\.com|@\\w+|pay outside)");
 
 	private final ChatMessageRepository messages;
 	private final BookingService bookings;
@@ -76,8 +72,9 @@ public class ChatService {
 		if (today >= 200) {
 			throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS, "Chat rate limit");
 		}
-		if (keywords.isSolicitation(body)) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Message blocked by community keyword filter");
+		if (keywords.isSolicitation(body) || keywords.isNsfwPressure(body)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+				"Message blocked — sexual / nude asks aren’t allowed. Platonic only.");
 		}
 		if (keywords.impliesMinor(body)) {
 			users.findById(senderId).ifPresent(u -> {
@@ -89,8 +86,8 @@ public class ChatService {
 				"Chat content suggested a minor — support will review.", bookingId);
 			throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Account frozen for age-safety review");
 		}
-		boolean leak = LEAK.matcher(body).find();
-		String sanitized = maskPhone(body);
+		boolean leak = ContactLeakDetector.containsLeak(body);
+		String sanitized = ContactLeakDetector.mask(body);
 		ChatMessage m = new ChatMessage();
 		m.setBookingId(bookingId);
 		m.setSenderId(senderId);
@@ -100,7 +97,8 @@ public class ChatService {
 		m = messages.save(m);
 		Map<String, Object> view = toView(m);
 		if (leak) {
-			view.put("warning", "Avoid sharing phone/UPI/off-platform contacts — stay in The Buddies.");
+			view.put("warning", ContactLeakDetector.userWarning());
+			view.put("contactShareRestricted", true);
 		}
 		UUID otherId = senderId.equals(booking.getSeekerId()) ? booking.getCompanionId() : booking.getSeekerId();
 		users.findById(otherId).ifPresent(other -> {
@@ -126,7 +124,4 @@ public class ChatService {
 		});
 	}
 
-	private static String maskPhone(String body) {
-		return body.replaceAll("\\b\\d{10}\\b", "**********");
-	}
 }

@@ -30,13 +30,14 @@ Before marking Check 2 `[x]`:
 3. Confirm `postman/flows/README.md` lists the phase folder.
 4. Do **not** treat springdoc alone as enough — Postman flow suite is required (Peopleboards pattern).
 5. **Semgrep** `./scripts/git/semgrep-gate.sh` → **0 findings**.
-6. **Style:** touched Java/TS files match neighbours (no mixed indent/Lombok/`@Value` islands); lint/compile clean on touched surfaces (`thebuddies-code-style.mdc`).
-7. **Copy:** if any user-facing static text changed, complete skill **`thebuddies-copy`** checklist and note **copy pass** on the phase file. Do not push brochure/AI-sounding legal, Help, empty states, or banners.
-8. **Table design:** if schema or list endpoints changed, confirm Flyway indexes + DB-side caps per **`thebuddies-table-design.mdc`** (no new unbounded `findAll` product lists).
+6. **Build gate:** API `mvn compile` (+ AuthZ tests if Java changed) and web `npm run lint` + `npm run build` if `apps/web` changed — see `thebuddies-build-gate.mdc` / `./scripts/git/build-gate.sh`. **No push with compile errors.**
+7. **Style:** touched Java/TS files match neighbours (no mixed indent/Lombok/`@Value` islands); lint/compile clean on touched surfaces (`thebuddies-code-style.mdc`).
+8. **Copy:** if any user-facing static text changed, complete skill **`thebuddies-copy`** checklist and note **copy pass** on the phase file. Do not push brochure/AI-sounding legal, Help, empty states, or banners.
+9. **Table design:** if schema or list endpoints changed, confirm Flyway indexes + DB-side caps per **`thebuddies-table-design.mdc`** (no new unbounded `findAll` product lists).
 
 ```text
-✅ Functional APIs + Postman + Semgrep 0 + style OK + copy pass (when strings changed)
-❌ Push while style is inconsistent or user copy still reads AI-generated
+✅ Functional APIs + Postman + Semgrep 0 + build gate + style OK + copy pass (when strings changed)
+❌ Push while style is inconsistent, compile broken, or user copy still reads AI-generated
 ```
 
 Record all three checks in the phase file under **`## Triple-check before GitHub push`**. Only when all three are `[x]` may you push phase completion work.
@@ -46,11 +47,11 @@ Record all three checks in the phase file under **`## Triple-check before GitHub
 ```text
 ✅ Local commits OK when the owner asks (WIP on an open phase)
 ✅ git push for phase completion ONLY after Check 1+2+3 = pass
-✅ Check 2 includes functional test + Postman + Semgrep 0 + style + copy pass
-✅ Semgrep gate still mandatory before every push (0 findings)
+✅ Check 2 includes functional test + Postman + Semgrep 0 + build gate + style + copy pass
+✅ Semgrep + compile/lint/build gate mandatory before every apps push
 ❌ Push “phase done” while any Must is open
 ❌ Push without Postman coverage for that phase’s new/changed APIs
-❌ Push with inconsistent code style or AI-sounding user copy
+❌ Push with compile errors or inconsistent code style or AI-sounding user copy
 ❌ Skip a check because “it looks finished”
 ❌ Start P(n+1) before P(n) triple-check is recorded
 ```

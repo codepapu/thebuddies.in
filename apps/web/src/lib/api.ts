@@ -435,6 +435,9 @@ export type CallToken = {
   recordingEnabled: boolean;
   recordingConsentRequired: boolean;
   platonicBanner: string;
+  contactShareBanner?: string;
+  nsfwBanner?: string;
+  safetyRules?: Record<string, unknown>;
   crisisLinks: { name: string; url: string; phone: string }[];
   roomClosesAt: string;
   audioOnlyFallback: boolean;

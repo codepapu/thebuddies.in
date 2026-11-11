@@ -443,6 +443,7 @@ Kill switch: if sexual solicitation reports &gt; threshold → freeze offline, r
 | NEXT-STEPS.md | What is done / missing / coding sequence |
 | SEMGREP.md | SAST gate before push |
 | **[checklist/](./checklist/)** | **Phase-by-phase must-do checklists (do not skip functions)** |
+| **[journeys/](./journeys/)** | **E2E user journeys (gender × tier × state) + Notion sign-off CSV** |
 
 ---
 
