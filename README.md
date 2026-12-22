@@ -31,4 +31,4 @@
 docker compose up -d
 ```
 
-**Next:** [`docs/checklist/`](./docs/checklist/) (phase-by-phase) · [`docs/NEXT-STEPS.md`](./docs/NEXT-STEPS.md) · [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
+
