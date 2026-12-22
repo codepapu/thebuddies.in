@@ -9,14 +9,6 @@
 **Cut from v1:** mobile **SMS OTP**, **missed-call / flash-call**, and any **phone-call verification** (all cost money)  
 **Build status:** **DO NOT CODE** until the owner explicitly says to start development — plan / understanding only  
 
-**Full feature inventory (FRND + rentafriend.rent + coins/subscription/rental/onboarding psych):** [`FEATURES-FROM-FRND-AND-RENTAFRIEND.md`](./FEATURES-FROM-FRND-AND-RENTAFRIEND.md)  
-**Approval checklists + price segments + subscription rules:** [`APPROVAL-AND-PRICING.md`](./APPROVAL-AND-PRICING.md)  
-**Gaps filled beyond original scope (cancel/no-show/dispute/SOS/calendar/legal/…):** [`GAPS-AND-MISSING.md`](./GAPS-AND-MISSING.md)  
-**Final master checklist (covered + second-pass fills — “don’t miss anything”):** [`MASTER-CHECKLIST.md`](./MASTER-CHECKLIST.md)  
-**App name + domain shortlist (~₹3k / 3yr):** [`DOMAIN-NAME-IDEAS.md`](./DOMAIN-NAME-IDEAS.md)  
-**Latest best open-source tech stack:** [`TECH-STACK.md`](./TECH-STACK.md)  
-**Cloned stack repos (category-wise):** [`../resource/thebuddies-resources/`](../resource/thebuddies-resources/) *(local only — gitignored)*  
-
 **The Buddies** fills the gap between viral “rent a boyfriend” posters and unsafe/illegal escort-adjacent apps — a platonic buddy marketplace Indian Gen Z (and next gen) will actually use, without breaking Indian law.
 
 ---
