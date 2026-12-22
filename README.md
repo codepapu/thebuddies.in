@@ -6,8 +6,6 @@
 |--|--|
 | Brand | The Buddies |
 | Domain | `thebuddies.in` |
-| Plan docs | [`docs/`](./docs/) |
-| Agent guide | [`AGENTS.md`](./AGENTS.md) |
 | Stack | Next.js 15 + Spring Boot 3 + Postgres + LiveKit + OSM/Leaflet |
 
 **Hard rule:** do not commit `resource/` (local bookmarks / OSS clones). See `.gitignore`.
