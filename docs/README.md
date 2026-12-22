@@ -16,8 +16,6 @@
 **App name + domain shortlist (~₹3k / 3yr):** [`DOMAIN-NAME-IDEAS.md`](./DOMAIN-NAME-IDEAS.md)  
 **Latest best open-source tech stack:** [`TECH-STACK.md`](./TECH-STACK.md)  
 **Cloned stack repos (category-wise):** [`../resource/thebuddies-resources/`](../resource/thebuddies-resources/) *(local only — gitignored)*  
-**Cursor skills / agent guide:** [`../AGENTS.md`](../AGENTS.md) · [`SKILLS-FROM-BOOKMARKS.md`](./SKILLS-FROM-BOOKMARKS.md) · [`PEOPLEBOARDS-SKILLS-MAP.md`](./PEOPLEBOARDS-SKILLS-MAP.md) · `../.cursor/skills/thebuddies-*` · `../.cursor/rules/thebuddies-*.mdc`  
-**SAST (Semgrep):** [`SEMGREP.md`](./SEMGREP.md) · `./scripts/git/semgrep-gate.sh` before push
 
 **The Buddies** fills the gap between viral “rent a boyfriend” posters and unsafe/illegal escort-adjacent apps — a platonic buddy marketplace Indian Gen Z (and next gen) will actually use, without breaking Indian law.
 
@@ -251,8 +249,6 @@ Spring Boot 3 API (Java 21)
    ├── WebSocket chat · LiveKit rooms
    └── PostgreSQL + Redis + MinIO
 ```
-
-No paid SaaS in v1. Not Peopleboards / Liferay.
 
 | Need | Paid later | OSS now |
 |------|------------|---------|
